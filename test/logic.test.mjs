@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, seededRandom,
   emptyProgress, togglePin, isPinned, recordQuizAnswer, awardMedals, repairProgress, pickReward,
-  toggleSelected, selectionRange,
+  toggleSelected, selectionRange, gapOptions, splitExample,
 } from '../src/logic.js';
 
 const raw = JSON.parse(readFileSync(new URL('../public/lektion-1.json', import.meta.url)));
@@ -87,4 +87,24 @@ test('Mehrere Teile wählen', () => {
   assert.equal(selectionRange([3], 30), '25–30');
   assert.deepEqual(toggleSelected([1], 1), [1]); // letzter Teil bleibt gewählt
   assert.deepEqual(repairProgress({}).selected, [0]);
+});
+
+test('Lückensatz: Beispiele, Lücken und Antwortmöglichkeiten', () => {
+  for (const file of ['lektion-1', 'seite-248']) {
+    const l = normalizeLesson(file, JSON.parse(readFileSync(new URL(`../public/${file}.json`, import.meta.url))));
+    const gaps = l.words.filter((w) => w.gap);
+    assert.ok(gaps.length >= 19, file);
+    const rand = seededRandom(7);
+    for (const w of gaps) {
+      assert.ok(w.example.includes(w.gap));
+      const opts = gapOptions(w, gaps.slice(0, 3), l.words, rand);
+      assert.equal(opts.length, 4);
+      assert.equal(new Set(opts.map((o) => o.toLowerCase())).size, 4);
+      assert.ok(opts.includes(w.gap));
+      const caps = opts.map((o) => o[0] === o[0].toUpperCase());
+      assert.ok(caps.every((c) => c === caps[0]), `${w.en}: ${opts}`);
+    }
+  }
+  assert.deepEqual(splitExample('I said yes and nodded my head.', 'nodded'), { pre: 'I said yes and ', word: 'nodded', post: ' my head.' });
+  assert.deepEqual(splitExample('fast ↔ slow', ''), { pre: 'fast ↔ slow', word: '', post: '' });
 });

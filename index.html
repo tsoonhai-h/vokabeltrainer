@@ -28,7 +28,7 @@
         </div>
         <span x-show="counter" class="pr-3 text-[15px] font-extrabold text-muted" x-text="counter"></span>
       </div>
-      <template x-if="screen === 'cards' || screen === 'quiz'">
+      <template x-if="screen === 'cards' || screen === 'quiz' || screen === 'gap'">
         <div class="mx-6 h-2 overflow-hidden rounded-full bg-line">
           <div class="h-2 rounded-full bg-brand transition-all" :style="{ width: progressPercent }"></div>
         </div>
@@ -106,7 +106,7 @@
       <button type="button" @click="startCards()" class="h-14 rounded-2xl bg-white text-lg font-black text-brand">Los geht's</button>
     </div>
 
-    <div class="grid grid-cols-2 gap-2.5">
+    <div class="grid grid-cols-3 gap-2.5">
       <button type="button" @click="startCards()" class="flex min-h-22 flex-col items-center gap-1.5 rounded-2xl border-2 border-line bg-white p-2.5">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2459D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
         <span class="text-sm font-extrabold">Karteikarten</span>
@@ -114,6 +114,10 @@
       <button type="button" @click="startQuiz()" class="flex min-h-22 flex-col items-center gap-1.5 rounded-2xl border-2 border-line bg-white p-2.5">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2459D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
         <span class="text-sm font-extrabold">Quiz</span>
+      </button>
+      <button type="button" @click="startGap()" :disabled="!gapWords.length" class="flex min-h-22 flex-col items-center gap-1.5 rounded-2xl border-2 border-line bg-white p-2.5 disabled:opacity-50">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2459D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5M16 7h5M3 12h3M18 12h3M3 17h7M14 17h7"/><rect x="9" y="5" width="6" height="4" rx="1"/><rect x="7" y="10" width="10" height="4" rx="1"/></svg>
+        <span class="text-sm font-extrabold">Lückensatz</span>
       </button>
     </div>
 
@@ -179,6 +183,22 @@
           <div class="w-full rounded-2xl bg-brand-soft px-3 py-2.5 text-left">
             <p class="text-xs font-black tracking-wider text-brand-dark">ESELSBRÜCKE</p>
             <p class="text-[15px] font-bold leading-snug" x-text="current.esel"></p>
+          </div>
+        </template>
+        <template x-if="flipped && current.example && !showExample">
+          <button type="button" @click.stop="showExample = true" class="rounded-full border-2 border-line bg-white px-4 py-1.5 text-sm font-extrabold text-brand">Beispiel</button>
+        </template>
+        <template x-if="flipped && current.example && showExample">
+          <div class="flex w-full items-start gap-2 rounded-2xl border-2 border-line bg-white px-3 py-2.5 text-left">
+            <div class="flex-1">
+              <p class="text-xs font-black tracking-wider text-muted">BEISPIEL</p>
+              <p class="text-[15px] leading-snug"><span x-text="exampleParts.pre"></span><strong x-text="exampleParts.word"></strong><span x-text="exampleParts.post"></span></p>
+            </div>
+            <template x-if="current.gap">
+              <button type="button" @click.stop="speakSentence(current)" aria-label="Beispielsatz anhören" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              </button>
+            </template>
           </div>
         </template>
       </div>
@@ -260,6 +280,37 @@
   </section>
   </template>
 
+  <!-- ===== Lückensatz ===== -->
+  <template x-if="screen === 'gap' && current">
+  <section class="flex flex-col gap-3 px-6 pt-4 pb-6">
+    <div class="flex flex-col gap-3 rounded-[28px] bg-white p-5 shadow-[0_6px_20px_rgba(23,32,51,0.06)]">
+      <p class="text-[15px] font-bold text-muted">Welches Wort fehlt?</p>
+      <p class="text-[22px] leading-snug font-extrabold">
+        <span x-text="gapParts.pre"></span><template x-if="picked === null"><span class="mx-0.5 inline-block min-w-16 border-b-[3px] border-brand align-baseline">&nbsp;</span></template><template x-if="picked !== null"><span class="rounded-md px-1" :class="picked === current.gap ? 'bg-brand-soft text-brand-dark' : 'bg-warm-soft text-warm-dark'" x-text="current.gap"></span></template><span x-text="gapParts.post"></span>
+      </p>
+      <p class="text-[15px] font-bold text-muted" x-text="`Tipp: ${current.de}`"></p>
+    </div>
+    <div class="grid grid-cols-2 gap-2.5">
+      <template x-for="o in options" :key="o">
+        <button type="button" @click="pickGap(o)"
+          class="min-h-14 rounded-2xl border-[3px] px-3 py-2 text-[17px] font-extrabold"
+          :class="{
+            'border-line bg-white': gapState(o) === 'idle',
+            'border-brand bg-brand-soft': gapState(o) === 'right',
+            'border-warm bg-warm-soft': gapState(o) === 'wrong'
+          }" x-text="o"></button>
+      </template>
+    </div>
+    <template x-if="picked !== null">
+      <div class="flex flex-col gap-3">
+        <p class="text-center text-base font-extrabold" :class="picked === current.gap ? 'text-brand-dark' : 'text-warm-dark'"
+          x-text="picked === current.gap ? 'Super, richtig!' : `Richtig ist: ${current.gap}`"></p>
+        <button type="button" @click="nextGap()" class="h-14 rounded-2xl bg-brand text-lg font-black text-white">Weiter</button>
+      </div>
+    </template>
+  </section>
+  </template>
+
   <!-- ===== Fertig ===== -->
   <template x-if="screen === 'done' && lesson">
   <section class="flex flex-1 flex-col items-center gap-4 px-6 pt-12 pb-6 text-center">
@@ -326,7 +377,7 @@
         <div class="flex gap-2.5 rounded-2xl border-2 bg-white py-3 pr-2.5 pl-3.5" :class="pinned(w) ? 'border-warm-line' : 'border-white'">
           <span class="w-10 text-center text-[34px] leading-tight" x-text="w.img"></span>
           <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-            <div><p class="text-[17px] font-black" x-text="w.en"></p><p class="text-sm text-muted" x-text="w.de"></p></div>
+            <p class="text-[17px] leading-snug"><span class="font-black" x-text="w.en"></span><span class="px-1.5 font-black text-brand" aria-hidden="true">→</span><span class="font-bold" x-text="w.de"></span></p>
             <template x-if="w.spell">
               <div class="rounded-xl bg-spell-soft px-3 py-2"><p class="text-[11px] font-black tracking-wider text-spell-dark">SCHREIBWEISE</p><p class="text-sm font-bold" x-text="w.spell"></p></div>
             </template>

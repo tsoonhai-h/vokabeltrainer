@@ -1,7 +1,7 @@
 import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, shuffle,
   emptyProgress, repairProgress, isPinned, togglePin, recordQuizAnswer, awardMedals, pickReward,
-  toggleSelected, selectionRange,
+  toggleSelected, selectionRange, gapOptions, splitExample,
 } from './logic.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
@@ -46,7 +46,8 @@ export function vokabeltrainer() {
     sessionLabel: '',
     index: 0,
     flipped: false,
-    revealed: false, // Rückseite schon einmal gesehen → Antwort-Knöpfe zeigen
+    revealed: false,
+    showExample: false, // Rückseite schon einmal gesehen → Antwort-Knöpfe zeigen
     dir: 'en', // en = Englisch → Deutsch, de = Deutsch → Englisch
     options: [],
     picked: null,
@@ -110,16 +111,16 @@ export function vokabeltrainer() {
     },
     get subtitle() {
       if (!this.lesson) return '';
-      if (this.screen === 'cards' || this.screen === 'quiz') return `${this.lesson.name} · ${this.sessionLabel}`;
+      if (['cards', 'quiz', 'gap'].includes(this.screen)) return `${this.lesson.name} · ${this.sessionLabel}`;
       if (['done', 'medal', 'list', 'pins'].includes(this.screen)) return this.lesson.name;
       return '';
     },
     get counter() {
-      if ((this.screen === 'cards' || this.screen === 'quiz') && this.session.length) return `${this.index + 1} / ${this.session.length}`;
+      if (['cards', 'quiz', 'gap'].includes(this.screen) && this.session.length) return `${this.index + 1} / ${this.session.length}`;
       return '';
     },
     get title() {
-      const t = { cards: 'Karteikarten', quiz: 'Quiz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
+      const t = { cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
       return this.screen === 'lesson' ? this.lesson?.name : t[this.screen] || '';
     },
 
@@ -196,6 +197,7 @@ export function vokabeltrainer() {
       this.index = 0;
       this.flipped = false;
       this.revealed = false;
+      this.showExample = false;
       this.picked = null;
       this.score = 0;
       this.total = 0;
@@ -214,12 +216,69 @@ export function vokabeltrainer() {
       this.prepareQuestion();
       this.go('quiz');
     },
+    // Lückensatz (zählt nicht für Orden)
+    get gapWords() {
+      return this.partWords.filter((w) => w.gap);
+    },
+    startGap() {
+      if (!this.gapWords.length) return;
+      this.startSession('part', this.gapWords);
+      this.prepareGap();
+      this.go('gap');
+    },
+    prepareGap() {
+      this.picked = null;
+      this.options = gapOptions(this.current, this.session, this.lesson.words);
+    },
+    get gapParts() {
+      const w = this.current;
+      return w ? splitExample(w.example, w.gap) : { pre: '', word: '', post: '' };
+    },
+    pickGap(option) {
+      if (this.picked !== null) return;
+      this.picked = option;
+      this.total += 1;
+      if (option === this.current.gap) this.score += 1;
+      this.speakSentence(this.current);
+    },
+    gapState(option) {
+      if (this.picked === null) return 'idle';
+      if (option === this.current.gap) return 'right';
+      if (option === this.picked) return 'wrong';
+      return 'idle';
+    },
+    nextGap() {
+      if (this.index < this.session.length - 1) {
+        this.index += 1;
+        this.prepareGap();
+      } else {
+        this.newParts = [];
+        this.go('done');
+      }
+    },
+
+    // Beispiel auf der Karteikarte
+    get exampleParts() {
+      const w = this.current;
+      return w ? splitExample(w.example, w.gap) : { pre: '', word: '', post: '' };
+    },
+    speakSentence(word) {
+      if (!word || !word.gap) return;
+      try {
+        const u = new SpeechSynthesisUtterance(word.example);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch { /* kein Ton verfügbar */ }
+    },
+
     get current() {
       return this.session[this.index] || null;
     },
     get progressPercent() {
       if (!this.session.length) return '0%';
-      const done = this.index + (this.screen === 'quiz' && this.picked !== null ? 1 : 0);
+      const done = this.index + ((this.screen === 'quiz' || this.screen === 'gap') && this.picked !== null ? 1 : 0);
       return `${Math.round((done / this.session.length) * 100)}%`;
     },
 
@@ -253,6 +312,7 @@ export function vokabeltrainer() {
         this.index += 1;
         this.flipped = false;
         this.revealed = false;
+        this.showExample = false;
       } else {
         this.go('done');
       }

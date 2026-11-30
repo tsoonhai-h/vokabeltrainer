@@ -13,6 +13,8 @@ export function normalizeLesson(id, raw) {
     move: w.bewegung || '',
     esel: w.eselsbruecke || '',
     spell: w.schreibweise || '',
+    example: w.beispiel || '',
+    gap: w.luecke && w.beispiel && w.beispiel.includes(w.luecke) ? w.luecke : '',
   })).filter((w) => w.en && w.de);
   return {
     id,
@@ -67,16 +69,33 @@ export function shuffle(list, rand = Math.random) {
  * Vier Antwortmöglichkeiten (deutsche Bedeutungen) für ein Quizwort.
  * Falsche Antworten kommen bevorzugt aus der aktuellen Übungsrunde, sonst aus der ganzen Lektion.
  */
-export function quizOptions(word, sessionWords, allWords, rand = Math.random) {
-  const seen = new Set([word.de]);
+export function quizOptions(word, sessionWords, allWords, rand = Math.random, field = 'de') {
+  const seen = new Set([word[field].toLowerCase()]);
   const pick = (pool) => shuffle(pool, rand).filter((w) => {
-    if (seen.has(w.de)) return false;
-    seen.add(w.de);
+    const key = (w[field] || '').toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
   let wrong = pick(sessionWords.filter((w) => w.id !== word.id));
   if (wrong.length < 3) wrong = wrong.concat(pick(allWords.filter((w) => w.id !== word.id)));
-  return shuffle([word.de, ...wrong.slice(0, 3).map((w) => w.de)], rand);
+  return shuffle([word[field], ...wrong.slice(0, 3).map((w) => w[field])], rand);
+}
+
+/** Antwortmöglichkeiten für den Lückensatz: Wortformen aus anderen Beispielsätzen. */
+export function gapOptions(word, sessionWords, allWords, rand = Math.random) {
+  const withGap = (list) => list.filter((w) => w.gap);
+  const opts = quizOptions(word, withGap(sessionWords), withGap(allWords), rand, 'gap');
+  // Groß-/Kleinschreibung angleichen, damit ein großer Anfangsbuchstabe die Lösung nicht verrät
+  const upper = word.gap[0] === word.gap[0].toUpperCase() && word.gap[0] !== word.gap[0].toLowerCase();
+  return opts.map((o) => (o === word.gap ? o : (upper ? o[0].toUpperCase() : o[0].toLowerCase()) + o.slice(1)));
+}
+
+/** Beispielsatz in drei Stücke teilen, damit das Lernwort hervorgehoben werden kann. */
+export function splitExample(example, gap) {
+  const i = gap ? example.indexOf(gap) : -1;
+  if (i < 0) return { pre: example, word: '', post: '' };
+  return { pre: example.slice(0, i), word: gap, post: example.slice(i + gap.length) };
 }
 
 /** Leerer Lernstand für eine Lektion. */
