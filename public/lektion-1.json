@@ -29,14 +29,12 @@
       "en": "fast",
       "de": "schnell",
       "bild": "🏃",
-      "bewegung": "Renn auf der Stelle, so schnell du kannst.",
       "eselsbruecke": "Vorsicht: fast heißt nicht „fast“! Wer schnell ist, ist fast schon da."
     },
     {
       "en": "arm",
       "de": "der Arm",
-      "bild": "💪",
-      "bewegung": "Zeig deinen Arm und spann den Muskel an."
+      "bild": "💪"
     },
     {
       "en": "more interesting",
@@ -64,7 +62,6 @@
       "en": "to shake, shook",
       "de": "schütteln; zittern",
       "bild": "🥶",
-      "bewegung": "Schüttel dich, als wäre dir eiskalt.",
       "eselsbruecke": "Ein Milchshake ist geschüttelte Milch. shake – shook.",
       "schreibweise": "shook schreibt man mit oo."
     },
@@ -72,7 +69,6 @@
       "en": "to answer",
       "de": "beantworten; antworten",
       "bild": "🙋",
-      "bewegung": "Streck die Hand hoch wie in der Schule.",
       "eselsbruecke": "Das w spricht man nicht: „ahn-ser“.",
       "schreibweise": "Das w schreibt man, spricht es aber nicht: answer."
     },
@@ -94,14 +90,12 @@
       "en": "loudly",
       "de": "laut",
       "bild": "📢",
-      "bewegung": "Halt die Hände wie ein Megafon an den Mund.",
       "eselsbruecke": "„loud“ klingt fast wie „laut“."
     },
     {
       "en": "quietly",
       "de": "ruhig; leise; still",
       "bild": "🤫",
-      "bewegung": "Leg den Finger auf die Lippen: Pssst.",
       "eselsbruecke": "Nicht mit „quite“ (ziemlich) verwechseln: leise ist qui-E-T.",
       "schreibweise": "Erst i, dann e: qu-i-e-t-ly."
     },
@@ -109,7 +103,6 @@
       "en": "something",
       "de": "etwas",
       "bild": "🎁",
-      "bewegung": "Halt ein unsichtbares Geschenk hoch.",
       "eselsbruecke": "some + thing = irgendein Ding = etwas.",
       "schreibweise": "Zusammen in einem Wort: something."
     },
@@ -117,7 +110,6 @@
       "en": "ear",
       "de": "das Ohr",
       "bild": "👂",
-      "bewegung": "Zieh sanft an deinem Ohrläppchen.",
       "eselsbruecke": "In „hear“ (hören) steckt „ear“ – mit dem Ohr hört man."
     },
     {
@@ -131,8 +123,7 @@
     {
       "en": "any",
       "de": "irgendwelche",
-      "bild": "🤷",
-      "bewegung": "Zuck mit beiden Schultern."
+      "bild": "🤷"
     },
     {
       "en": "back",
@@ -145,14 +136,12 @@
       "en": "leg",
       "de": "das Bein",
       "bild": "🦵",
-      "bewegung": "Heb ein Bein und steh wie ein Storch.",
       "eselsbruecke": "Leg dich hin und streck die Beine aus."
     },
     {
       "en": "nose",
       "de": "die Nase",
-      "bild": "👃",
-      "bewegung": "Tipp dir auf die Nasenspitze."
+      "bild": "👃"
     },
     {
       "en": "shoulder",
@@ -166,7 +155,6 @@
       "en": "neck",
       "de": "der Hals; der Nacken; das Genick",
       "bild": "🦒",
-      "bewegung": "Streck den Hals lang wie eine Giraffe.",
       "eselsbruecke": "„neck“ klingt wie „Nacken“.",
       "schreibweise": "Am Ende ck wie im Deutschen: neck."
     },
@@ -174,21 +162,18 @@
       "en": "mouth",
       "de": "der Mund",
       "bild": "👄",
-      "bewegung": "Mach den Mund weit auf: Aaah.",
       "eselsbruecke": "„mouth“ klingt wie „Maus“: Eine Maus im Mund – igitt!",
       "schreibweise": "ou + th: m-ou-th."
     },
     {
       "en": "finger",
       "de": "der Finger",
-      "bild": "☝️",
-      "bewegung": "Wackel mit allen zehn Fingern."
+      "bild": "☝️"
     },
     {
       "en": "knee",
       "de": "das Knie",
       "bild": "🧎",
-      "bewegung": "Beug die Knie und geh in die Hocke.",
       "eselsbruecke": "Das k spricht man nicht: „nie“.",
       "schreibweise": "Stummes k vorne, zwei e hinten: knee."
     },
@@ -196,7 +181,6 @@
       "en": "toe",
       "de": "der Zeh",
       "bild": "🦶",
-      "bewegung": "Stell dich auf die Zehenspitzen und wackel mit den Zehen.",
       "eselsbruecke": "Eine Tomate fällt dir auf den Zeh: „to(e)!“",
       "schreibweise": "Mit e am Ende: toe."
     },
@@ -211,7 +195,6 @@
       "en": "thought",
       "de": "dachte (simple past von to think)",
       "bild": "💭",
-      "bewegung": "Leg den Zeigefinger an die Schläfe und denk nach.",
       "eselsbruecke": "think – thought: Aus „ink“ wird „ought“.",
       "schreibweise": "Das gh hört man nicht: t-h-o-u-g-h-t."
     },
@@ -219,14 +202,12 @@
       "en": "to point (at)",
       "de": "zeigen (auf)",
       "bild": "👉",
-      "bewegung": "Zeig mit dem Finger auf etwas im Raum.",
       "eselsbruecke": "Du zeigst auf einen Punkt – point."
     },
     {
       "en": "to wave",
       "de": "winken",
       "bild": "👋",
-      "bewegung": "Wink mit der ganzen Hand.",
       "eselsbruecke": "wave heißt auch Welle: Winken sieht aus wie eine Welle.",
       "schreibweise": "Mit e am Ende: wave."
     },
@@ -234,7 +215,6 @@
       "en": "to clap",
       "de": "klatschen",
       "bild": "👏",
-      "bewegung": "Klatsch dreimal in die Hände.",
       "eselsbruecke": "„clap“ klingt wie „klapp“: Hände zusammenklappen."
     }
   ]
