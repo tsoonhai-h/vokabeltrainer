@@ -8,14 +8,18 @@
       "bild": "😎",
       "bewegung": "Stell dich breit hin, Hände in die Hüften, Brust raus.",
       "eselsbruecke": "In „confident“ steckt „dent“ wie Dentist: Ein Zahnarzt bohrt ganz selbstsicher.",
-      "schreibweise": "Mit c am Anfang, nicht k: confident."
+      "schreibweise": "Mit c am Anfang, nicht k: confident.",
+      "beispiel": "I don't feel confident when I'm in the spotlight.",
+      "luecke": "confident"
     },
     {
       "en": "to speak, spoke",
       "de": "sprechen",
       "bild": "🗣️",
       "bewegung": "Lass deine Hand vor dem Mund auf- und zuklappen wie ein Plappermaul.",
-      "eselsbruecke": "„spoke“ klingt wie „Spuk“: Gestern sprach ein Gespenst mit mir – it spoke!"
+      "eselsbruecke": "„spoke“ klingt wie „Spuk“: Gestern sprach ein Gespenst mit mir – it spoke!",
+      "beispiel": "Speak slowly and stay calm.",
+      "luecke": "Speak"
     },
     {
       "en": "clearly",
@@ -23,18 +27,23 @@
       "bild": "🔍",
       "bewegung": "Halte die Hände wie eine Brille vor die Augen.",
       "eselsbruecke": "„clear“ klingt fast wie „klar“.",
-      "schreibweise": "clear + ly – das ea bleibt: clearly."
+      "schreibweise": "clear + ly – das ea bleibt: clearly.",
+      "beispiel": "Speak clearly and listen carefully.",
+      "luecke": "clearly"
     },
     {
       "en": "fast",
       "de": "schnell",
       "bild": "🏃",
-      "eselsbruecke": "Vorsicht: fast heißt nicht „fast“! Wer schnell ist, ist fast schon da."
+      "eselsbruecke": "Vorsicht: fast heißt nicht „fast“! Wer schnell ist, ist fast schon da.",
+      "beispiel": "fast ↔ slow"
     },
     {
       "en": "arm",
       "de": "der Arm",
-      "bild": "💪"
+      "bild": "💪",
+      "beispiel": "My hand is on my arm.",
+      "luecke": "arm"
     },
     {
       "en": "more interesting",
@@ -42,7 +51,9 @@
       "bild": "🤩",
       "bewegung": "Beug dich neugierig nach vorn und mach große Augen.",
       "eselsbruecke": "Lange Wörter steigert man mit „more“: more interesting, nie „interestinger“.",
-      "schreibweise": "interesting = inter + est + ing."
+      "schreibweise": "interesting = inter + est + ing.",
+      "beispiel": "That book is more interesting than this one.",
+      "luecke": "more interesting"
     },
     {
       "en": "carefully",
@@ -50,61 +61,75 @@
       "bild": "🥚",
       "bewegung": "Trag ein unsichtbares rohes Ei ganz vorsichtig mit beiden Händen.",
       "eselsbruecke": "care = Sorge. Wer sich Sorgen macht, ist vorsichtig.",
-      "schreibweise": "care + ful + ly – am Ende zwei l: carefully."
+      "schreibweise": "care + ful + ly – am Ende zwei l: carefully.",
+      "beispiel": "Listen carefully when someone speaks.",
+      "luecke": "carefully"
     },
     {
       "en": "to nod",
       "de": "nicken",
       "bild": "🙂",
-      "bewegung": "Nick dreimal langsam mit dem Kopf."
+      "bewegung": "Nick dreimal langsam mit dem Kopf.",
+      "beispiel": "I said yes and nodded my head.",
+      "luecke": "nodded"
     },
     {
       "en": "to shake, shook",
       "de": "schütteln; zittern",
       "bild": "🥶",
       "eselsbruecke": "Ein Milchshake ist geschüttelte Milch. shake – shook.",
-      "schreibweise": "shook schreibt man mit oo."
+      "schreibweise": "shook schreibt man mit oo.",
+      "beispiel": "I said no and shook my head.",
+      "luecke": "shook"
     },
     {
       "en": "to answer",
       "de": "beantworten; antworten",
       "bild": "🙋",
       "eselsbruecke": "Das w spricht man nicht: „ahn-ser“.",
-      "schreibweise": "Das w schreibt man, spricht es aber nicht: answer."
+      "schreibweise": "Das w schreibt man, spricht es aber nicht: answer.",
+      "beispiel": "to answer → answer"
     },
     {
       "en": "to wait",
       "de": "warten",
       "bild": "⏳",
       "bewegung": "Verschränk die Arme und tipp ungeduldig mit dem Fuß.",
-      "eselsbruecke": "„wait“ klingt wie „weit“: Der Bus ist noch so weit weg – ich muss warten."
+      "eselsbruecke": "„wait“ klingt wie „weit“: Der Bus ist noch so weit weg – ich muss warten.",
+      "beispiel": "I waited for two hours. Where were you?",
+      "luecke": "waited"
     },
     {
       "en": "to finish",
       "de": "aufhören; enden; beenden",
       "bild": "🏁",
       "bewegung": "Reiß die Arme hoch, als ob du durchs Ziel läufst.",
-      "eselsbruecke": "Finish wie Finale: Im Finale ist alles zu Ende."
+      "eselsbruecke": "Finish wie Finale: Im Finale ist alles zu Ende.",
+      "beispiel": "Nisha wanted to finish her game.",
+      "luecke": "finish"
     },
     {
       "en": "loudly",
       "de": "laut",
       "bild": "📢",
-      "eselsbruecke": "„loud“ klingt fast wie „laut“."
+      "eselsbruecke": "„loud“ klingt fast wie „laut“.",
+      "beispiel": "loudly → loud"
     },
     {
       "en": "quietly",
       "de": "ruhig; leise; still",
       "bild": "🤫",
       "eselsbruecke": "Nicht mit „quite“ (ziemlich) verwechseln: leise ist qui-E-T.",
-      "schreibweise": "Erst i, dann e: qu-i-e-t-ly."
+      "schreibweise": "Erst i, dann e: qu-i-e-t-ly.",
+      "beispiel": "quietly ↔ loudly"
     },
     {
       "en": "something",
       "de": "etwas",
       "bild": "🎁",
       "eselsbruecke": "some + thing = irgendein Ding = etwas.",
-      "schreibweise": "Zusammen in einem Wort: something."
+      "schreibweise": "Zusammen in einem Wort: something.",
+      "beispiel": "some: something, someone"
     },
     {
       "en": "ear",
@@ -118,12 +143,16 @@
       "bild": "❌",
       "bewegung": "Schlag dir die Hand an die Stirn: Ups!",
       "eselsbruecke": "„Mist!“, ein Fehler – mis-take.",
-      "schreibweise": "mis + take, mit k: mistake."
+      "schreibweise": "mis + take, mit k: mistake.",
+      "beispiel": "Don't be embarrassed if you make a mistake.",
+      "luecke": "mistake"
     },
     {
       "en": "any",
       "de": "irgendwelche",
-      "bild": "🤷"
+      "bild": "🤷",
+      "beispiel": "Do you have any questions?",
+      "luecke": "any"
     },
     {
       "en": "back",
@@ -136,7 +165,9 @@
       "en": "leg",
       "de": "das Bein",
       "bild": "🦵",
-      "eselsbruecke": "Leg dich hin und streck die Beine aus."
+      "eselsbruecke": "Leg dich hin und streck die Beine aus.",
+      "beispiel": "Your foot is on your leg.",
+      "luecke": "leg"
     },
     {
       "en": "nose",
@@ -149,14 +180,18 @@
       "bild": "🦜",
       "bewegung": "Kreise langsam mit beiden Schultern.",
       "eselsbruecke": "Der Pirat hat seinen Papagei auf der shoulder.",
-      "schreibweise": "Mit ou wie in house: shoulder."
+      "schreibweise": "Mit ou wie in house: shoulder.",
+      "beispiel": "He looked over his shoulder.",
+      "luecke": "shoulder"
     },
     {
       "en": "neck",
       "de": "der Hals; der Nacken; das Genick",
       "bild": "🦒",
       "eselsbruecke": "„neck“ klingt wie „Nacken“.",
-      "schreibweise": "Am Ende ck wie im Deutschen: neck."
+      "schreibweise": "Am Ende ck wie im Deutschen: neck.",
+      "beispiel": "Your neck is between your head and your shoulders.",
+      "luecke": "neck"
     },
     {
       "en": "mouth",
@@ -168,7 +203,8 @@
     {
       "en": "finger",
       "de": "der Finger",
-      "bild": "☝️"
+      "bild": "☝️",
+      "beispiel": "Achtung Aussprache!"
     },
     {
       "en": "knee",
@@ -182,40 +218,51 @@
       "de": "der Zeh",
       "bild": "🦶",
       "eselsbruecke": "Eine Tomate fällt dir auf den Zeh: „to(e)!“",
-      "schreibweise": "Mit e am Ende: toe."
+      "schreibweise": "Mit e am Ende: toe.",
+      "beispiel": "Your toes are on your feet.",
+      "luecke": "toes"
     },
     {
       "en": "to pick up",
       "de": "aufheben; abholen",
       "bild": "🐔",
       "bewegung": "Bück dich und heb etwas vom Boden auf.",
-      "eselsbruecke": "Das Huhn pickt die Körner auf – pick up."
+      "eselsbruecke": "Das Huhn pickt die Körner auf – pick up.",
+      "beispiel": "The man picked up the bottle.",
+      "luecke": "picked up"
     },
     {
       "en": "thought",
       "de": "dachte (simple past von to think)",
       "bild": "💭",
       "eselsbruecke": "think – thought: Aus „ink“ wird „ought“.",
-      "schreibweise": "Das gh hört man nicht: t-h-o-u-g-h-t."
+      "schreibweise": "Das gh hört man nicht: t-h-o-u-g-h-t.",
+      "beispiel": "I thought = ich dachte / ich habe gedacht"
     },
     {
       "en": "to point (at)",
       "de": "zeigen (auf)",
       "bild": "👉",
-      "eselsbruecke": "Du zeigst auf einen Punkt – point."
+      "eselsbruecke": "Du zeigst auf einen Punkt – point.",
+      "beispiel": "Look at the photo and point at the park.",
+      "luecke": "point at"
     },
     {
       "en": "to wave",
       "de": "winken",
       "bild": "👋",
       "eselsbruecke": "wave heißt auch Welle: Winken sieht aus wie eine Welle.",
-      "schreibweise": "Mit e am Ende: wave."
+      "schreibweise": "Mit e am Ende: wave.",
+      "beispiel": "My mum waved so I could see her.",
+      "luecke": "waved"
     },
     {
       "en": "to clap",
       "de": "klatschen",
       "bild": "👏",
-      "eselsbruecke": "„clap“ klingt wie „klapp“: Hände zusammenklappen."
+      "eselsbruecke": "„clap“ klingt wie „klapp“: Hände zusammenklappen.",
+      "beispiel": "Everyone clapped after the show.",
+      "luecke": "clapped"
     }
   ]
 }
