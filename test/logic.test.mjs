@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, seededRandom,
   emptyProgress, togglePin, isPinned, recordQuizAnswer, awardMedals, repairProgress, pickReward,
-  toggleSelected, selectionRange, gapOptions, splitExample,
+  toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
 } from '../src/logic.js';
 
 const raw = JSON.parse(readFileSync(new URL('../public/lektion-1.json', import.meta.url)));
@@ -107,4 +107,19 @@ test('Lückensatz: Beispiele, Lücken und Antwortmöglichkeiten', () => {
   }
   assert.deepEqual(splitExample('I said yes and nodded my head.', 'nodded'), { pre: 'I said yes and ', word: 'nodded', post: ' my head.' });
   assert.deepEqual(splitExample('fast ↔ slow', ''), { pre: 'fast ↔ slow', word: '', post: '' });
+});
+
+test('Übungen in Lektion 3', () => {
+  const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
+  assert.equal(l.exercises.length, 9);
+  for (const u of l.exercises) {
+    if (u.type === 'regel') assert.ok(u.rules.every((r) => r.left && r.right && r.de));
+    for (const a of u.items) {
+      assert.ok(a.sentences.length > 0, `${u.id}: Sätze fehlen`);
+      assert.ok(a.sentences.every((s) => s.en && s.de), `${u.id}: Übersetzung fehlt`);
+      if (u.type === 'auswahl') assert.equal(new Set(a.options).size, 4);
+    }
+  }
+  assert.equal(speakableText('small → smaller, dark → darker'), 'small , smaller, dark , darker');
+  assert.deepEqual(normalizeLesson('x', { woerter: [] }).exercises, []);
 });

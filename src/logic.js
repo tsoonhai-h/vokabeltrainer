@@ -22,7 +22,35 @@ export function normalizeLesson(id, raw) {
     emoji: raw.emoji || '📘',
     reward: typeof raw.belohnung === 'string' ? { bild: '🏆', text: raw.belohnung } : (raw.belohnung || null),
     words,
+    exercises: normalizeExercises(raw.uebungen),
   };
+}
+
+/** Übungen aus der Lektionsdatei (Regeln, Auswahl, freie Aufgaben). */
+export function normalizeExercises(list) {
+  if (!Array.isArray(list)) return [];
+  const pair = (s) => ({ en: String(s.en || ''), de: String(s.de || '') });
+  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext'].includes(u.typ)).map((u) => ({
+    id: u.id,
+    title: u.titel || u.id,
+    type: u.typ,
+    hint: u.hinweis || '',
+    note: u.merke || '',
+    rules: (u.regeln || []).map((x) => ({ left: x.links || '', right: x.rechts || '', de: x.de || '' })),
+    items: (u.aufgaben || []).map((a) => ({
+      prompt: a.frage || '',
+      word: a.wort || '',
+      points: Array.isArray(a.punkte) ? a.punkte : [],
+      options: Array.isArray(a.optionen) ? a.optionen : [],
+      answer: a.richtig || '',
+      sentences: (a.saetze || []).map(pair),
+    })).filter((a) => u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2)),
+  })).filter((u) => u.type === 'regel' ? u.rules.length > 0 : u.items.length > 0);
+}
+
+/** Text für die Sprachausgabe aufbereiten (Pfeile und Striche als Pause). */
+export function speakableText(text) {
+  return String(text).replace(/[→↔|]/g, ', ').replace(/ – /g, ', ').replace(/_{2,}/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 /** Wörter in Teile zu je PART_SIZE aufteilen. */
@@ -100,7 +128,7 @@ export function splitExample(example, gap) {
 
 /** Leerer Lernstand für eine Lektion. */
 export function emptyProgress() {
-  return { pins: [], quizRight: [], partMedals: [], medal: false, selected: [0] };
+  return { pins: [], quizRight: [], partMedals: [], medal: false, selected: [0], exercisesDone: [] };
 }
 
 /** Fehlende Felder ergänzen (z. B. nach einem Update der App). */
@@ -113,6 +141,7 @@ export function repairProgress(p) {
     partMedals: Array.isArray(p.partMedals) ? p.partMedals : base.partMedals,
     medal: !!p.medal,
     selected: Array.isArray(p.selected) && p.selected.length ? p.selected : base.selected,
+    exercisesDone: Array.isArray(p.exercisesDone) ? p.exercisesDone : base.exercisesDone,
   };
 }
 

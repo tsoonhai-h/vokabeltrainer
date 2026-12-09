@@ -1,7 +1,7 @@
 import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, shuffle,
   emptyProgress, repairProgress, isPinned, togglePin, recordQuizAnswer, awardMedals, pickReward,
-  toggleSelected, selectionRange, gapOptions, splitExample,
+  toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
 } from './logic.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
@@ -47,7 +47,14 @@ export function vokabeltrainer() {
     index: 0,
     flipped: false,
     revealed: false,
-    showExample: false, // Rückseite schon einmal gesehen → Antwort-Knöpfe zeigen
+    showExample: false,
+    exercise: null,
+    exItem: 0,
+    exPicked: null,
+    exReveal: false,
+    exOptions: [],
+    exScore: 0,
+    exResult: '', // Rückseite schon einmal gesehen → Antwort-Knöpfe zeigen
     dir: 'en', // en = Englisch → Deutsch, de = Deutsch → Englisch
     options: [],
     picked: null,
@@ -102,7 +109,8 @@ export function vokabeltrainer() {
       window.scrollTo(0, 0);
     },
     back() {
-      if (['lesson'].includes(this.screen)) this.go('start');
+      if (this.screen === 'lesson') this.go('start');
+      else if (this.screen === 'exercise') this.go('exercises');
       else this.go('lesson');
     },
     openLesson(lesson) {
@@ -112,15 +120,17 @@ export function vokabeltrainer() {
     get subtitle() {
       if (!this.lesson) return '';
       if (['cards', 'quiz', 'gap'].includes(this.screen)) return `${this.lesson.name} · ${this.sessionLabel}`;
-      if (['done', 'medal', 'list', 'pins'].includes(this.screen)) return this.lesson.name;
+      if (['done', 'medal', 'list', 'pins', 'exercises', 'exercise'].includes(this.screen)) return this.lesson.name;
       return '';
     },
     get counter() {
+      if (this.screen === 'exercise' && this.exercise && this.exercise.items.length > 1) return `${this.exItem + 1} / ${this.exercise.items.length}`;
       if (['cards', 'quiz', 'gap'].includes(this.screen) && this.session.length) return `${this.index + 1} / ${this.session.length}`;
       return '';
     },
     get title() {
-      const t = { cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
+      if (this.screen === 'exercise') return this.exercise?.title || 'Übung';
+      const t = { exercises: 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
       return this.screen === 'lesson' ? this.lesson?.name : t[this.screen] || '';
     },
 
@@ -255,6 +265,79 @@ export function vokabeltrainer() {
         this.newParts = [];
         this.go('done');
       }
+    },
+
+    // Übungen (Regeln, Auswahl, freie Aufgaben)
+    get exercises() {
+      return this.lesson ? this.lesson.exercises : [];
+    },
+    exerciseDone(u) {
+      return this.progress.exercisesDone.includes(u.id);
+    },
+    get exercisesDoneCount() {
+      return this.exercises.filter((u) => this.exerciseDone(u)).length;
+    },
+    openExercise(u) {
+      this.exercise = u;
+      this.exItem = 0;
+      this.exScore = 0;
+      this.exResult = '';
+      this.prepareExItem();
+      this.go('exercise');
+    },
+    get exCurrent() {
+      return this.exercise ? this.exercise.items[this.exItem] || null : null;
+    },
+    prepareExItem() {
+      this.exPicked = null;
+      this.exReveal = false;
+      const it = this.exCurrent;
+      this.exOptions = it && it.options.length ? shuffle(it.options) : [];
+    },
+    get exPromptParts() {
+      const p = this.exCurrent ? this.exCurrent.prompt : '';
+      const i = p.indexOf('____');
+      return i < 0 ? { pre: p, gap: false, post: '' } : { pre: p.slice(0, i), gap: true, post: p.slice(i + 4) };
+    },
+    exPick(o) {
+      if (this.exPicked !== null) return;
+      this.exPicked = o;
+      this.exReveal = true;
+      if (o === this.exCurrent.answer) this.exScore += 1;
+      const s = this.exCurrent.sentences[0];
+      if (s) this.speakText(s.en);
+    },
+    exState(o) {
+      if (this.exPicked === null) return 'idle';
+      if (o === this.exCurrent.answer) return 'right';
+      if (o === this.exPicked) return 'wrong';
+      return 'idle';
+    },
+    get exIsLast() {
+      return !this.exercise || this.exItem >= this.exercise.items.length - 1;
+    },
+    exNext() {
+      if (!this.exIsLast) {
+        this.exItem += 1;
+        this.prepareExItem();
+        return;
+      }
+      this.finishExercise();
+    },
+    finishExercise() {
+      const u = this.exercise;
+      if (!this.exerciseDone(u)) this.setProgress({ ...this.progress, exercisesDone: [...this.progress.exercisesDone, u.id] });
+      this.exResult = u.type === 'auswahl' ? `${u.title}: ${this.exScore} von ${u.items.length} richtig` : `${u.title}: geschafft`;
+      this.go('exercises');
+    },
+    speakText(text) {
+      try {
+        const u = new SpeechSynthesisUtterance(speakableText(text));
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch { /* kein Ton verfügbar */ }
     },
 
     // Beispiel auf der Karteikarte

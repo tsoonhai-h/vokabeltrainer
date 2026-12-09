@@ -453,5 +453,675 @@
       "de": "Es handelt von …",
       "bild": "📖"
     }
+  ],
+  "uebungen": [
+    {
+      "id": "regeln-steigern",
+      "titel": "Regeln: Vergleichen mit -er und more",
+      "typ": "regel",
+      "hinweis": "Lies die Regeln und hör dir die Beispiele an.",
+      "regeln": [
+        {
+          "links": "kurz: + er",
+          "rechts": "small → smaller, dark → darker, warm → warmer, cold → colder, old → older",
+          "de": "klein → kleiner, dunkel → dunkler, warm → wärmer, kalt → kälter, alt → älter"
+        },
+        {
+          "links": "auf -y: → -ier",
+          "rechts": "happy → happier, dirty → dirtier, cheeky → cheekier",
+          "de": "glücklich → glücklicher, schmutzig → schmutziger, frech → frecher"
+        },
+        {
+          "links": "lang: more + Wort",
+          "rechts": "confident → more confident, beautiful → more beautiful, colourful → more colourful, comfortable → more comfortable, expensive → more expensive, famous → more famous",
+          "de": "selbstbewusst → selbstbewusster, schön → schöner, bunt → bunter, bequem → bequemer, teuer → teurer, berühmt → berühmter"
+        },
+        {
+          "links": "unregelmäßig",
+          "rechts": "good → better, bad → worse",
+          "de": "gut → besser, schlecht → schlechter"
+        }
+      ]
+    },
+    {
+      "id": "steigern",
+      "titel": "Steigern: -er / -est oder more / most",
+      "typ": "auswahl",
+      "hinweis": "Welche Steigerung ist richtig?",
+      "aufgaben": [
+        {
+          "frage": "cool",
+          "optionen": [
+            "cooler – the coolest",
+            "more cool – the most cool",
+            "cooler – the most cool",
+            "coolier – the cooliest"
+          ],
+          "richtig": "cooler – the coolest",
+          "saetze": [
+            {
+              "en": "cool – cooler – the coolest",
+              "de": "cool – cooler – am coolsten"
+            }
+          ]
+        },
+        {
+          "frage": "calm",
+          "optionen": [
+            "calmer – the calmest",
+            "more calm – the most calm",
+            "calmier – the calmiest",
+            "calmer – the most calm"
+          ],
+          "richtig": "calmer – the calmest",
+          "saetze": [
+            {
+              "en": "calm – calmer – the calmest",
+              "de": "ruhig – ruhiger – am ruhigsten"
+            }
+          ]
+        },
+        {
+          "frage": "hard",
+          "optionen": [
+            "harder – the hardest",
+            "more hard – the most hard",
+            "hardier – the hardiest",
+            "harder – the most hard"
+          ],
+          "richtig": "harder – the hardest",
+          "saetze": [
+            {
+              "en": "hard – harder – the hardest",
+              "de": "hart – härter – am härtesten"
+            }
+          ]
+        },
+        {
+          "frage": "expensive",
+          "optionen": [
+            "more expensive – the most expensive",
+            "expensiver – the expensivest",
+            "more expensive – the expensivest",
+            "expensiver – the most expensive"
+          ],
+          "richtig": "more expensive – the most expensive",
+          "saetze": [
+            {
+              "en": "expensive – more expensive – the most expensive",
+              "de": "teuer – teurer – am teuersten"
+            }
+          ]
+        },
+        {
+          "frage": "beautiful",
+          "optionen": [
+            "more beautiful – the most beautiful",
+            "beautifuller – the beautifullest",
+            "more beautiful – the beautifullest",
+            "beautifuller – the most beautiful"
+          ],
+          "richtig": "more beautiful – the most beautiful",
+          "saetze": [
+            {
+              "en": "beautiful – more beautiful – the most beautiful",
+              "de": "schön – schöner – am schönsten"
+            }
+          ]
+        },
+        {
+          "frage": "good",
+          "optionen": [
+            "better – the best",
+            "gooder – the goodest",
+            "more good – the most good",
+            "better – the goodest"
+          ],
+          "richtig": "better – the best",
+          "saetze": [
+            {
+              "en": "good – better – the best",
+              "de": "gut – besser – am besten"
+            }
+          ]
+        },
+        {
+          "frage": "bad",
+          "optionen": [
+            "worse – the worst",
+            "badder – the baddest",
+            "more bad – the most bad",
+            "worse – the baddest"
+          ],
+          "richtig": "worse – the worst",
+          "saetze": [
+            {
+              "en": "bad – worse – the worst",
+              "de": "schlecht – schlechter – am schlechtesten"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raetsel",
+      "titel": "Rätsel: Welches Wort ist gemeint?",
+      "typ": "auswahl",
+      "hinweis": "Lies die Erklärung und such das passende Wort.",
+      "aufgaben": [
+        {
+          "frage": "clothes for actors in a film or play",
+          "optionen": [
+            "costume",
+            "outfit",
+            "dress",
+            "coat"
+          ],
+          "richtig": "costume",
+          "saetze": [
+            {
+              "en": "clothes for actors in a film or play: costume",
+              "de": "Kleidung für Schauspieler in einem Film oder Theaterstück: das Kostüm"
+            }
+          ]
+        },
+        {
+          "frage": "how big or small something is",
+          "optionen": [
+            "size",
+            "long",
+            "small",
+            "bigger"
+          ],
+          "richtig": "size",
+          "saetze": [
+            {
+              "en": "how big or small something is: size",
+              "de": "wie groß oder klein etwas ist: die Größe"
+            }
+          ]
+        },
+        {
+          "frage": "when you wear the right clothes, they are …",
+          "optionen": [
+            "suitable",
+            "comfortable",
+            "expensive",
+            "dirty"
+          ],
+          "richtig": "suitable",
+          "saetze": [
+            {
+              "en": "When you wear the right clothes, they are suitable.",
+              "de": "Wenn du die richtige Kleidung trägst, ist sie passend."
+            }
+          ]
+        },
+        {
+          "frage": "beautiful",
+          "optionen": [
+            "attractive",
+            "awful",
+            "famous",
+            "scary"
+          ],
+          "richtig": "attractive",
+          "saetze": [
+            {
+              "en": "beautiful: attractive",
+              "de": "schön: attraktiv, hübsch"
+            }
+          ]
+        },
+        {
+          "frage": "when something has a lot of colours on it",
+          "optionen": [
+            "colourful",
+            "purple",
+            "dark",
+            "unique"
+          ],
+          "richtig": "colourful",
+          "saetze": [
+            {
+              "en": "when something has a lot of colours on it: colourful",
+              "de": "wenn etwas viele Farben hat: bunt"
+            }
+          ]
+        },
+        {
+          "frage": "terrible",
+          "optionen": [
+            "horrible",
+            "pretty",
+            "amazing",
+            "calm"
+          ],
+          "richtig": "horrible",
+          "saetze": [
+            {
+              "en": "terrible: horrible",
+              "de": "schrecklich: schrecklich, furchtbar"
+            }
+          ]
+        },
+        {
+          "frage": "different from everything else",
+          "optionen": [
+            "unusual",
+            "terrible",
+            "happy",
+            "cool"
+          ],
+          "richtig": "unusual",
+          "saetze": [
+            {
+              "en": "different from everything else: unusual",
+              "de": "anders als alles andere: ungewöhnlich"
+            }
+          ]
+        },
+        {
+          "frage": "to have clothes on",
+          "optionen": [
+            "wear",
+            "need",
+            "look",
+            "get"
+          ],
+          "richtig": "wear",
+          "saetze": [
+            {
+              "en": "to have clothes on: to wear",
+              "de": "Kleidung anhaben: tragen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morgan",
+      "titel": "Aufgabe 3b: Drei nette Sätze über Morgan",
+      "typ": "freitext",
+      "hinweis": "Sag oder schreib drei nette Sätze über Morgans Kleidung. Dann vergleich mit der Beispiel-Lösung.",
+      "aufgaben": [
+        {
+          "frage": "Morgan trägt einen blauen Mantel, rote Handschuhe, einen langen blauen Rock und einen weißen Gürtel.",
+          "saetze": [
+            {
+              "en": "I really like your blue coat. It looks warm.",
+              "de": "Ich mag deinen blauen Mantel wirklich. Er sieht warm aus."
+            },
+            {
+              "en": "I like your red gloves. They go well with your coat.",
+              "de": "Ich mag deine roten Handschuhe. Sie passen gut zu deinem Mantel."
+            },
+            {
+              "en": "Your skirt is really beautiful.",
+              "de": "Dein Rock ist wirklich schön."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mediation",
+      "titel": "Aufgabe 4: Mediation",
+      "typ": "freitext",
+      "hinweis": "Erkläre auf Englisch, was Erik in seiner Nachricht schreibt.",
+      "merke": "Nicht Wort für Wort übersetzen. Nur das Wichtige auf Englisch erklären, in der 3. Person (He wants …, He asks …).",
+      "aufgaben": [
+        {
+          "frage": "Das Wichtige aus Eriks Nachricht:",
+          "punkte": [
+            "Er braucht Hilfe, was er zu Zoes Party anziehen soll.",
+            "Outfit 1: der coole Pullover aus Korea – passt er zur braunen Hose?",
+            "Outfit 2: das Shirt in Lila und Blau mit der bunten Hose – passt die Sonnenbrille dazu?",
+            "Zu beiden Outfits: weiße Turnschuhe.",
+            "Er will cool aussehen und fragt: Welches Outfit ist besser?"
+          ],
+          "saetze": [
+            {
+              "en": "Erik needs help.",
+              "de": "Erik braucht Hilfe."
+            },
+            {
+              "en": "He wants to know what to wear to Zoe's party.",
+              "de": "Er will wissen, was er zu Zoes Party anziehen soll."
+            },
+            {
+              "en": "His cousin brought him a really cool sweater from Korea.",
+              "de": "Sein Cousin hat ihm einen richtig coolen Pullover aus Korea mitgebracht."
+            },
+            {
+              "en": "Does it go with his brown trousers?",
+              "de": "Passt er zu seiner braunen Hose?"
+            },
+            {
+              "en": "Or should he wear the purple and blue shirt with the colourful trousers?",
+              "de": "Oder soll er das lila-blaue Shirt mit der bunten Hose anziehen?"
+            },
+            {
+              "en": "Do the sunglasses go with it?",
+              "de": "Passt die Sonnenbrille dazu?"
+            },
+            {
+              "en": "He wants to look cool.",
+              "de": "Er will cool aussehen."
+            },
+            {
+              "en": "He wants to wear white trainers with both outfits.",
+              "de": "Zu beiden Outfits will er weiße Turnschuhe tragen."
+            },
+            {
+              "en": "Which outfit do you think is better?",
+              "de": "Welches Outfit findest du besser?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vergleiche",
+      "titel": "Aufgabe 6: Vergleiche mit -er oder more",
+      "typ": "auswahl",
+      "hinweis": "Welche Form passt in die Lücke? Wörter: good, colourful, dirty, comfortable, cold, warm",
+      "aufgaben": [
+        {
+          "frage": "Elliot's shoes are ____ Joshua's shoes.",
+          "optionen": [
+            "dirtier than",
+            "more dirty than",
+            "dirtyer than",
+            "the dirtiest"
+          ],
+          "richtig": "dirtier than",
+          "saetze": [
+            {
+              "en": "Elliot's shoes are dirtier than Joshua's shoes.",
+              "de": "Elliots Schuhe sind schmutziger als Joshuas Schuhe."
+            }
+          ]
+        },
+        {
+          "frage": "Nisha's scarf is ____ Katie's scarf.",
+          "optionen": [
+            "warmer than",
+            "more warm than",
+            "warmer then",
+            "the warmest"
+          ],
+          "richtig": "warmer than",
+          "saetze": [
+            {
+              "en": "Nisha's scarf is warmer than Katie's scarf.",
+              "de": "Nishas Schal ist wärmer als Katies Schal."
+            }
+          ]
+        },
+        {
+          "frage": "My chair is ____ your chair.",
+          "optionen": [
+            "more comfortable than",
+            "comfortabler than",
+            "more comfortable then",
+            "the most comfortable"
+          ],
+          "richtig": "more comfortable than",
+          "saetze": [
+            {
+              "en": "My chair is more comfortable than your chair.",
+              "de": "Mein Stuhl ist bequemer als dein Stuhl."
+            }
+          ]
+        },
+        {
+          "frage": "Katie's tea is ____ Elliot's tea.",
+          "optionen": [
+            "colder than",
+            "more cold than",
+            "colder then",
+            "the coldest"
+          ],
+          "richtig": "colder than",
+          "saetze": [
+            {
+              "en": "Katie's tea is colder than Elliot's tea.",
+              "de": "Katies Tee ist kälter als Elliots Tee."
+            }
+          ]
+        },
+        {
+          "frage": "Your dress is ____ my trousers.",
+          "optionen": [
+            "more colourful than",
+            "colourfuller than",
+            "more colourful then",
+            "the most colourful"
+          ],
+          "richtig": "more colourful than",
+          "saetze": [
+            {
+              "en": "Your dress is more colourful than my trousers.",
+              "de": "Dein Kleid ist bunter als meine Hose."
+            }
+          ]
+        },
+        {
+          "frage": "Holidays are ____ Sundays.",
+          "optionen": [
+            "better than",
+            "gooder than",
+            "more good than",
+            "the best"
+          ],
+          "richtig": "better than",
+          "saetze": [
+            {
+              "en": "Holidays are better than Sundays.",
+              "de": "Ferien sind besser als Sonntage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saetze-vergleich",
+      "titel": "Aufgabe 7: Sätze mit Vergleichen",
+      "typ": "freitext",
+      "hinweis": "Bilde aus den drei Teilen einen Satz mit Vergleich. Dann vergleich mit der Lösung.",
+      "merke": "Mehrzahl (ideas, actors, cats) → are, Einzahl → is.",
+      "aufgaben": [
+        {
+          "frage": "Mrs Bashir | Nisha | old",
+          "saetze": [
+            {
+              "en": "Mrs Bashir is older than Nisha.",
+              "de": "Frau Bashir ist älter als Nisha."
+            }
+          ]
+        },
+        {
+          "frage": "chocolate | sugar | expensive",
+          "saetze": [
+            {
+              "en": "Chocolate is more expensive than sugar.",
+              "de": "Schokolade ist teurer als Zucker."
+            }
+          ]
+        },
+        {
+          "frage": "my ideas | your ideas | bad",
+          "saetze": [
+            {
+              "en": "My ideas are worse than your ideas.",
+              "de": "Meine Ideen sind schlechter als deine Ideen."
+            }
+          ]
+        },
+        {
+          "frage": "actors | teachers | famous",
+          "saetze": [
+            {
+              "en": "Actors are more famous than teachers.",
+              "de": "Schauspieler sind berühmter als Lehrer."
+            }
+          ]
+        },
+        {
+          "frage": "free time | homework | good",
+          "saetze": [
+            {
+              "en": "Free time is better than homework.",
+              "de": "Freizeit ist besser als Hausaufgaben."
+            }
+          ]
+        },
+        {
+          "frage": "cats | dogs | cheeky",
+          "saetze": [
+            {
+              "en": "Cats are cheekier than dogs.",
+              "de": "Katzen sind frecher als Hunde."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "titel": "Aufgabe 9: Animals",
+      "typ": "auswahl",
+      "hinweis": "Welche Form mit the …-est oder the most … passt?",
+      "aufgaben": [
+        {
+          "frage": "The spider is ____ animal.",
+          "wort": "scary",
+          "optionen": [
+            "the scariest",
+            "the most scary",
+            "scarier",
+            "the scaryest"
+          ],
+          "richtig": "the scariest",
+          "saetze": [
+            {
+              "en": "The spider is the scariest animal.",
+              "de": "Die Spinne ist das gruseligste Tier."
+            }
+          ]
+        },
+        {
+          "frage": "The cat has ____ bed.",
+          "wort": "comfortable",
+          "optionen": [
+            "the most comfortable",
+            "the comfortablest",
+            "more comfortable",
+            "the most comfortablest"
+          ],
+          "richtig": "the most comfortable",
+          "saetze": [
+            {
+              "en": "The cat has the most comfortable bed.",
+              "de": "Die Katze hat das bequemste Bett."
+            }
+          ]
+        },
+        {
+          "frage": "The kangaroo has ____ legs.",
+          "wort": "long",
+          "optionen": [
+            "the longest",
+            "the most long",
+            "longer",
+            "the longiest"
+          ],
+          "richtig": "the longest",
+          "saetze": [
+            {
+              "en": "The kangaroo has the longest legs.",
+              "de": "Das Känguru hat die längsten Beine."
+            }
+          ]
+        },
+        {
+          "frage": "The bird makes ____ sounds.",
+          "wort": "beautiful",
+          "optionen": [
+            "the most beautiful",
+            "the beautifullest",
+            "more beautiful",
+            "the most beautifullest"
+          ],
+          "richtig": "the most beautiful",
+          "saetze": [
+            {
+              "en": "The bird makes the most beautiful sounds.",
+              "de": "Der Vogel macht die schönsten Geräusche."
+            }
+          ]
+        },
+        {
+          "frage": "The lion is one of ____ animals.",
+          "wort": "dangerous",
+          "optionen": [
+            "the most dangerous",
+            "the dangerousest",
+            "more dangerous",
+            "the most dangerousest"
+          ],
+          "richtig": "the most dangerous",
+          "saetze": [
+            {
+              "en": "The lion is one of the most dangerous animals.",
+              "de": "Der Löwe ist eines der gefährlichsten Tiere."
+            }
+          ]
+        },
+        {
+          "frage": "The dog is ____ pet.",
+          "wort": "good",
+          "optionen": [
+            "the best",
+            "the goodest",
+            "better",
+            "the most good"
+          ],
+          "richtig": "the best",
+          "saetze": [
+            {
+              "en": "The dog is the best pet.",
+              "de": "Der Hund ist das beste Haustier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals-eigene",
+      "titel": "Aufgabe 9b: Eigene Sätze über Tiere",
+      "typ": "freitext",
+      "hinweis": "Denk dir eigene Sätze über Tiere aus, mit the …-est oder the most …",
+      "aufgaben": [
+        {
+          "frage": "Welches Tier ist das größte, schnellste, kleinste …?",
+          "saetze": [
+            {
+              "en": "The elephant is the biggest animal.",
+              "de": "Der Elefant ist das größte Tier."
+            },
+            {
+              "en": "The cheetah is the fastest animal.",
+              "de": "Der Gepard ist das schnellste Tier."
+            },
+            {
+              "en": "The mouse is one of the smallest animals.",
+              "de": "Die Maus ist eines der kleinsten Tiere."
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
