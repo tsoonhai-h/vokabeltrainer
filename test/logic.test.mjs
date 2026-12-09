@@ -113,7 +113,7 @@ test('Übungen in Lektion 3', () => {
   const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
   assert.equal(l.exercises.length, 9);
   for (const u of l.exercises) {
-    if (u.type === 'regel') assert.ok(u.rules.every((r) => r.left && r.right && r.de));
+    if (u.type === 'regel') assert.ok(u.rules.every((r) => r.left && r.examples.length && r.examples.every((e) => e.en && e.de)));
     for (const a of u.items) {
       assert.ok(a.sentences.length > 0, `${u.id}: Sätze fehlen`);
       assert.ok(a.sentences.every((s) => s.en && s.de), `${u.id}: Übersetzung fehlt`);

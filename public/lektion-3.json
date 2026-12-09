@@ -462,24 +462,88 @@
       "hinweis": "Lies die Regeln und hör dir die Beispiele an.",
       "regeln": [
         {
-          "links": "kurz: + er",
-          "rechts": "small → smaller, dark → darker, warm → warmer, cold → colder, old → older",
-          "de": "klein → kleiner, dunkel → dunkler, warm → wärmer, kalt → kälter, alt → älter"
+          "links": "Kurze Wörter: + er",
+          "beispiele": [
+            {
+              "en": "small → smaller",
+              "de": "klein → kleiner"
+            },
+            {
+              "en": "dark → darker",
+              "de": "dunkel → dunkler"
+            },
+            {
+              "en": "warm → warmer",
+              "de": "warm → wärmer"
+            },
+            {
+              "en": "cold → colder",
+              "de": "kalt → kälter"
+            },
+            {
+              "en": "old → older",
+              "de": "alt → älter"
+            }
+          ]
         },
         {
-          "links": "auf -y: → -ier",
-          "rechts": "happy → happier, dirty → dirtier, cheeky → cheekier",
-          "de": "glücklich → glücklicher, schmutzig → schmutziger, frech → frecher"
+          "links": "Wörter auf -y: y wird zu -ier",
+          "beispiele": [
+            {
+              "en": "happy → happier",
+              "de": "glücklich → glücklicher"
+            },
+            {
+              "en": "dirty → dirtier",
+              "de": "schmutzig → schmutziger"
+            },
+            {
+              "en": "cheeky → cheekier",
+              "de": "frech → frecher"
+            }
+          ]
         },
         {
-          "links": "lang: more + Wort",
-          "rechts": "confident → more confident, beautiful → more beautiful, colourful → more colourful, comfortable → more comfortable, expensive → more expensive, famous → more famous",
-          "de": "selbstbewusst → selbstbewusster, schön → schöner, bunt → bunter, bequem → bequemer, teuer → teurer, berühmt → berühmter"
+          "links": "Lange Wörter: more + Wort",
+          "beispiele": [
+            {
+              "en": "confident → more confident",
+              "de": "selbstbewusst → selbstbewusster"
+            },
+            {
+              "en": "beautiful → more beautiful",
+              "de": "schön → schöner"
+            },
+            {
+              "en": "colourful → more colourful",
+              "de": "bunt → bunter"
+            },
+            {
+              "en": "comfortable → more comfortable",
+              "de": "bequem → bequemer"
+            },
+            {
+              "en": "expensive → more expensive",
+              "de": "teuer → teurer"
+            },
+            {
+              "en": "famous → more famous",
+              "de": "berühmt → berühmter"
+            }
+          ]
         },
         {
-          "links": "unregelmäßig",
-          "rechts": "good → better, bad → worse",
-          "de": "gut → besser, schlecht → schlechter"
+          "links": "Unregelmäßig: auswendig lernen",
+          "beispiele": [
+            {
+              "en": "good → better",
+              "de": "gut → besser"
+            },
+            {
+              "en": "bad → worse",
+              "de": "schlecht → schlechter"
+            }
+          ]
         }
       ]
     },
@@ -1102,19 +1166,32 @@
       "id": "animals-eigene",
       "titel": "Aufgabe 9b: Eigene Sätze über Tiere",
       "typ": "freitext",
-      "hinweis": "Denk dir eigene Sätze über Tiere aus, mit the …-est oder the most …",
+      "hinweis": "Bilde zu jeder Frage einen englischen Satz mit the …-est. Muster: The (Tier) is the (Wort)-est animal.",
       "aufgaben": [
         {
-          "frage": "Welches Tier ist das größte, schnellste, kleinste …?",
+          "frage": "Welches Tier ist am größten?",
+          "wort": "big",
           "saetze": [
             {
               "en": "The elephant is the biggest animal.",
               "de": "Der Elefant ist das größte Tier."
-            },
+            }
+          ]
+        },
+        {
+          "frage": "Welches Tier ist am schnellsten?",
+          "wort": "fast",
+          "saetze": [
             {
               "en": "The cheetah is the fastest animal.",
               "de": "Der Gepard ist das schnellste Tier."
-            },
+            }
+          ]
+        },
+        {
+          "frage": "Welches Tier gehört zu den kleinsten?",
+          "wort": "small",
+          "saetze": [
             {
               "en": "The mouse is one of the smallest animals.",
               "de": "Die Maus ist eines der kleinsten Tiere."

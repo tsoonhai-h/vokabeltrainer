@@ -36,7 +36,10 @@ export function normalizeExercises(list) {
     type: u.typ,
     hint: u.hinweis || '',
     note: u.merke || '',
-    rules: (u.regeln || []).map((x) => ({ left: x.links || '', right: x.rechts || '', de: x.de || '' })),
+    rules: (u.regeln || []).map((x) => ({
+      left: x.links || '',
+      examples: Array.isArray(x.beispiele) ? x.beispiele.map(pair) : (x.rechts ? [{ en: x.rechts, de: x.de || '' }] : []),
+    })),
     items: (u.aufgaben || []).map((a) => ({
       prompt: a.frage || '',
       word: a.wort || '',
@@ -45,7 +48,7 @@ export function normalizeExercises(list) {
       answer: a.richtig || '',
       sentences: (a.saetze || []).map(pair),
     })).filter((a) => u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2)),
-  })).filter((u) => u.type === 'regel' ? u.rules.length > 0 : u.items.length > 0);
+  })).filter((u) => u.type === 'regel' ? u.rules.some((x) => x.examples.length) : u.items.length > 0);
 }
 
 /** Text für die Sprachausgabe aufbereiten (Pfeile und Striche als Pause). */
