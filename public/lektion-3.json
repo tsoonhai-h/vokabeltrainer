@@ -1,0 +1,457 @@
+{
+  "name": "Lektion 3",
+  "emoji": "👗",
+  "woerter": [
+    {
+      "en": "costume",
+      "de": "Kostüm (Kleidung für Schauspieler)",
+      "bild": "🎭",
+      "eselsbruecke": "costume klingt fast wie Kostüm.",
+      "schreibweise": "Mit c und ohne ü: costume."
+    },
+    {
+      "en": "size",
+      "de": "Größe",
+      "bild": "📏",
+      "bewegung": "Zeig mit den Händen, wie groß etwas ist.",
+      "schreibweise": "Mit z am Ende: size."
+    },
+    {
+      "en": "to wear",
+      "de": "tragen (Kleidung anhaben)",
+      "bild": "👚",
+      "bewegung": "Zieh dir eine unsichtbare Jacke an.",
+      "eselsbruecke": "wear – „wär“: Was wär, wenn du nichts anhättest?",
+      "schreibweise": "Mit ea: wear."
+    },
+    {
+      "en": "outfit",
+      "de": "Outfit",
+      "bild": "👗",
+      "eselsbruecke": "out + fit: Draußen willst du in deinem Outfit fit aussehen."
+    },
+    {
+      "en": "sweater",
+      "de": "Pullover",
+      "bild": "🧶",
+      "bewegung": "Zieh dir einen dicken Pulli über den Kopf.",
+      "eselsbruecke": "sweat heißt schwitzen – im Pulli schwitzt man.",
+      "schreibweise": "sweat + er: s-w-e-a-t-e-r."
+    },
+    {
+      "en": "trousers",
+      "de": "Hose",
+      "bild": "👖",
+      "eselsbruecke": "Im Englischen immer Mehrzahl: My trousers are …",
+      "schreibweise": "Mit ou: trousers."
+    },
+    {
+      "en": "jeans",
+      "de": "Jeans",
+      "bild": "👖",
+      "eselsbruecke": "Auch immer Mehrzahl: My jeans are …"
+    },
+    {
+      "en": "shirt",
+      "de": "Hemd",
+      "bild": "👔",
+      "eselsbruecke": "T-Shirt kennst du schon – ohne T ist es das Hemd.",
+      "schreibweise": "Mit ir: shirt."
+    },
+    {
+      "en": "T-shirt",
+      "de": "T-Shirt",
+      "bild": "👕",
+      "schreibweise": "Großes T, Bindestrich: T-shirt."
+    },
+    {
+      "en": "jacket",
+      "de": "Jacke",
+      "bild": "🧥",
+      "eselsbruecke": "jacket klingt wie Jacke mit „it“.",
+      "schreibweise": "Mit ck: jacket."
+    },
+    {
+      "en": "coat",
+      "de": "Mantel",
+      "bild": "🥼",
+      "bewegung": "Knöpf einen langen Mantel bis oben zu.",
+      "schreibweise": "Mit oa: coat."
+    },
+    {
+      "en": "skirt",
+      "de": "Rock",
+      "bild": "💃",
+      "eselsbruecke": "skirt und shirt reimen sich fast – unten der Rock, oben das Hemd.",
+      "schreibweise": "Mit ir: skirt."
+    },
+    {
+      "en": "dress",
+      "de": "Kleid",
+      "bild": "👗",
+      "eselsbruecke": "Ein Kleid ziehst du dir an – dress up!",
+      "schreibweise": "Doppel-s: dress."
+    },
+    {
+      "en": "scarf",
+      "de": "Schal",
+      "bild": "🧣",
+      "eselsbruecke": "scarf – „Scharf“: Bei scharfem Wind trägst du einen Schal."
+    },
+    {
+      "en": "gloves",
+      "de": "Handschuhe",
+      "bild": "🧤",
+      "bewegung": "Zieh dir Finger für Finger Handschuhe an.",
+      "eselsbruecke": "love steckt drin: g-love-s – Handschuhe hat man lieb, wenn es kalt ist.",
+      "schreibweise": "g + love + s."
+    },
+    {
+      "en": "shoes",
+      "de": "Schuhe",
+      "bild": "👞",
+      "eselsbruecke": "shoes – „Schuhs“: fast wie Schuhe.",
+      "schreibweise": "Mit oe: shoes."
+    },
+    {
+      "en": "trainers",
+      "de": "Turnschuhe",
+      "bild": "👟",
+      "bewegung": "Lauf ein paar Schritte auf der Stelle.",
+      "eselsbruecke": "Mit trainers trainierst du."
+    },
+    {
+      "en": "socks",
+      "de": "Socken",
+      "bild": "🧦",
+      "eselsbruecke": "socks – Socken, fast gleich.",
+      "schreibweise": "Mit ck: socks."
+    },
+    {
+      "en": "sunglasses",
+      "de": "Sonnenbrille",
+      "bild": "🕶️",
+      "eselsbruecke": "sun + glasses = Sonne + Gläser.",
+      "schreibweise": "Zusammen in einem Wort, Doppel-s: sunglasses."
+    },
+    {
+      "en": "bag",
+      "de": "Tasche",
+      "bild": "👜",
+      "bewegung": "Häng dir eine Tasche über die Schulter."
+    },
+    {
+      "en": "colourful",
+      "de": "bunt",
+      "bild": "🌈",
+      "eselsbruecke": "colour = Farbe, -ful = voll: voller Farbe.",
+      "schreibweise": "Britisch mit ou, am Ende nur ein l: colourful."
+    },
+    {
+      "en": "purple",
+      "de": "lila",
+      "bild": "🟣",
+      "eselsbruecke": "„purple“ – ein lila Pudel.",
+      "schreibweise": "p-u-r-p-l-e."
+    },
+    {
+      "en": "unique",
+      "de": "einzigartig",
+      "bild": "🦄",
+      "eselsbruecke": "uni = eins: Davon gibt es nur eins.",
+      "schreibweise": "Endet auf -que, gesprochen „juniek“."
+    },
+    {
+      "en": "pretty",
+      "de": "hübsch",
+      "bild": "🌸",
+      "schreibweise": "Doppel-t: pretty."
+    },
+    {
+      "en": "beautiful",
+      "de": "schön",
+      "bild": "🌅",
+      "eselsbruecke": "beauty = Schönheit, -ful = voll davon.",
+      "schreibweise": "b-e-a-u-t-i-f-u-l, am Ende nur ein l."
+    },
+    {
+      "en": "awful",
+      "de": "schrecklich",
+      "bild": "😖",
+      "bewegung": "Verzieh das Gesicht, als ob etwas furchtbar schmeckt.",
+      "eselsbruecke": "„Au, voll schlimm!“ – awful.",
+      "schreibweise": "Nur ein l am Ende: awful."
+    },
+    {
+      "en": "terrible",
+      "de": "schrecklich",
+      "bild": "😱",
+      "eselsbruecke": "terrible wie Terror – schrecklich!",
+      "schreibweise": "Doppel-r: terrible."
+    },
+    {
+      "en": "comfortable",
+      "de": "bequem",
+      "bild": "🛋️",
+      "eselsbruecke": "Komfort = Bequemlichkeit.",
+      "schreibweise": "comfort + able: c-o-m-f-o-r-t-a-b-l-e."
+    },
+    {
+      "en": "amazing",
+      "de": "toll, erstaunlich",
+      "bild": "🤩",
+      "schreibweise": "Mit z: amazing."
+    },
+    {
+      "en": "great",
+      "de": "super, großartig",
+      "bild": "🙌",
+      "schreibweise": "Mit ea, gesprochen „greit“."
+    },
+    {
+      "en": "cool",
+      "de": "cool",
+      "bild": "😎",
+      "eselsbruecke": "Gleich wie im Deutschen.",
+      "schreibweise": "Doppel-o: cool."
+    },
+    {
+      "en": "small",
+      "de": "klein",
+      "bild": "🐭",
+      "bewegung": "Mach dich ganz klein und duck dich.",
+      "schreibweise": "Doppel-l: small."
+    },
+    {
+      "en": "dark",
+      "de": "dunkel",
+      "bild": "🌑",
+      "bewegung": "Halt dir die Augen zu."
+    },
+    {
+      "en": "confident",
+      "de": "selbstbewusst",
+      "bild": "🦸",
+      "eselsbruecke": "In „confident“ steckt „dent“ wie Dentist: Ein Zahnarzt bohrt ganz selbstbewusst.",
+      "schreibweise": "Mit c am Anfang: confident."
+    },
+    {
+      "en": "happy",
+      "de": "glücklich",
+      "bild": "😄",
+      "bewegung": "Spring vor Freude in die Luft.",
+      "schreibweise": "Doppel-p: happy."
+    },
+    {
+      "en": "dirty",
+      "de": "schmutzig",
+      "bild": "🐷",
+      "bewegung": "Wisch dir angeekelt Dreck von der Hose.",
+      "eselsbruecke": "dirt = Dreck.",
+      "schreibweise": "Mit ir: dirty."
+    },
+    {
+      "en": "warm",
+      "de": "warm",
+      "bild": "☀️",
+      "bewegung": "Reib dir die Hände und halt sie wie an einen Ofen.",
+      "eselsbruecke": "Gleich wie im Deutschen, nur „worm“ gesprochen."
+    },
+    {
+      "en": "cold",
+      "de": "kalt",
+      "bild": "🥶",
+      "bewegung": "Reib dir fröstelnd die Arme.",
+      "eselsbruecke": "cold – „kalt“: fast gleich."
+    },
+    {
+      "en": "old",
+      "de": "alt",
+      "bild": "👴",
+      "bewegung": "Geh gebückt ein paar Schritte wie mit Stock.",
+      "eselsbruecke": "old – alt, fast gleich."
+    },
+    {
+      "en": "calm",
+      "de": "ruhig",
+      "bild": "😌",
+      "bewegung": "Atme tief ein und langsam wieder aus.",
+      "schreibweise": "Das l hört man nicht: calm."
+    },
+    {
+      "en": "hard",
+      "de": "hart, schwer",
+      "bild": "🪨",
+      "bewegung": "Klopf mit der Faust auf den Tisch.",
+      "eselsbruecke": "hard – hart, fast gleich."
+    },
+    {
+      "en": "expensive",
+      "de": "teuer",
+      "bild": "💰",
+      "schreibweise": "e-x-p-e-n-s-i-v-e, mit x."
+    },
+    {
+      "en": "famous",
+      "de": "berühmt",
+      "bild": "🌟",
+      "eselsbruecke": "fame = Ruhm – famos!",
+      "schreibweise": "Mit ou: famous."
+    },
+    {
+      "en": "cheeky",
+      "de": "frech",
+      "bild": "😜",
+      "eselsbruecke": "cheek = Wange.",
+      "schreibweise": "Doppel-e: cheeky."
+    },
+    {
+      "en": "scary",
+      "de": "gruselig",
+      "bild": "👻",
+      "eselsbruecke": "scare = erschrecken.",
+      "schreibweise": "Ohne e: scare → scary."
+    },
+    {
+      "en": "long",
+      "de": "lang",
+      "bild": "🐍",
+      "bewegung": "Zieh die Hände weit auseinander.",
+      "eselsbruecke": "long – lang, fast gleich."
+    },
+    {
+      "en": "dangerous",
+      "de": "gefährlich",
+      "bild": "⚠️",
+      "eselsbruecke": "danger = Gefahr.",
+      "schreibweise": "danger + ous: dangerous."
+    },
+    {
+      "en": "exciting",
+      "de": "spannend",
+      "bild": "🎢",
+      "schreibweise": "Mit xc: e-x-c-i-t-i-n-g."
+    },
+    {
+      "en": "good – better – the best",
+      "de": "gut – besser – am besten",
+      "bild": "🥇",
+      "eselsbruecke": "Unregelmäßig – auswendig lernen!",
+      "schreibweise": "better mit Doppel-t."
+    },
+    {
+      "en": "bad – worse – the worst",
+      "de": "schlecht – schlechter – am schlechtesten",
+      "bild": "👎",
+      "eselsbruecke": "Unregelmäßig – auswendig lernen!",
+      "schreibweise": "worse mit e, worst ohne e."
+    },
+    {
+      "en": "than",
+      "de": "als (beim Vergleich)",
+      "bild": "⚖️",
+      "eselsbruecke": "than mit a vergleicht: bigger than me. then mit e heißt dann.",
+      "schreibweise": "Nicht verwechseln: than (als) – then (dann)."
+    },
+    {
+      "en": "the most …",
+      "de": "am meisten / der/die/das …ste",
+      "bild": "🏔️",
+      "eselsbruecke": "Lange Wörter: the most beautiful = der/die/das schönste."
+    },
+    {
+      "en": "spider",
+      "de": "Spinne",
+      "bild": "🕷️",
+      "schreibweise": "Mit i und e: spider."
+    },
+    {
+      "en": "kangaroo",
+      "de": "Känguru",
+      "bild": "🦘",
+      "schreibweise": "Doppel-o am Ende: kangaroo."
+    },
+    {
+      "en": "lion",
+      "de": "Löwe",
+      "bild": "🦁",
+      "eselsbruecke": "lion – „Lei-en“: Der Löwe liegt faul herum."
+    },
+    {
+      "en": "pet",
+      "de": "Haustier",
+      "bild": "🐶",
+      "bewegung": "Streichle ein unsichtbares Haustier auf deinem Schoß."
+    },
+    {
+      "en": "sound",
+      "de": "Geräusch, Laut",
+      "bild": "🔊",
+      "bewegung": "Leg die Hand hinters Ohr und lausche.",
+      "eselsbruecke": "Sound kennst du vom Handy.",
+      "schreibweise": "Mit ou: sound."
+    },
+    {
+      "en": "It looks …",
+      "de": "Es sieht … aus",
+      "bild": "👀"
+    },
+    {
+      "en": "It really suits you.",
+      "de": "Es steht dir wirklich.",
+      "bild": "👌",
+      "eselsbruecke": "suit = Anzug – ein Anzug muss dir stehen.",
+      "schreibweise": "suits mit ui."
+    },
+    {
+      "en": "It goes well with …",
+      "de": "Es passt gut zu …",
+      "bild": "🤝"
+    },
+    {
+      "en": "Where did you get …?",
+      "de": "Wo hast du … her?",
+      "bild": "🛍️",
+      "schreibweise": "Where mit h: wh."
+    },
+    {
+      "en": "I really like your …",
+      "de": "Ich mag dein/e … wirklich",
+      "bild": "👍",
+      "schreibweise": "really mit Doppel-l."
+    },
+    {
+      "en": "I love your …",
+      "de": "Ich liebe dein/e …",
+      "bild": "😍"
+    },
+    {
+      "en": "Are they comfortable?",
+      "de": "Sind sie bequem?",
+      "bild": "🤔"
+    },
+    {
+      "en": "to need help",
+      "de": "Hilfe brauchen",
+      "bild": "🆘",
+      "bewegung": "Wink mit beiden Armen über dem Kopf, als ob du Hilfe rufst.",
+      "schreibweise": "need mit Doppel-e."
+    },
+    {
+      "en": "Which outfit do you like better?",
+      "de": "Welches Outfit findest du besser?",
+      "bild": "🤷",
+      "schreibweise": "Which mit wh und ch."
+    },
+    {
+      "en": "It is called …",
+      "de": "Er/Sie/Es heißt …",
+      "bild": "🏷️"
+    },
+    {
+      "en": "It is about …",
+      "de": "Es handelt von …",
+      "bild": "📖"
+    }
+  ]
+}

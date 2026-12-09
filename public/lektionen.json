@@ -1,6 +1,10 @@
 {
   "lektionen": [
     {
+      "id": "lektion-3",
+      "datei": "lektion-3.json"
+    },
+    {
       "id": "seite-248",
       "datei": "seite-248.json"
     },
