@@ -49,6 +49,7 @@ export function vokabeltrainer() {
     revealed: false,
     showExample: false,
     exercise: null,
+    exSet: 'uebungen', // 'uebungen' oder 'probe' (Fit für die Klassenarbeit)
     exItem: 0,
     exPicked: null,
     exReveal: false,
@@ -130,7 +131,7 @@ export function vokabeltrainer() {
     },
     get title() {
       if (this.screen === 'exercise') return this.exercise?.title || 'Übung';
-      const t = { exercises: 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
+      const t = { exercises: this.exSet === 'probe' ? 'Fit für die Klassenarbeit' : 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
       return this.screen === 'lesson' ? this.lesson?.name : t[this.screen] || '';
     },
 
@@ -269,7 +270,16 @@ export function vokabeltrainer() {
 
     // Übungen (Regeln, Auswahl, freie Aufgaben)
     get exercises() {
-      return this.lesson ? this.lesson.exercises : [];
+      if (!this.lesson) return [];
+      return this.exSet === 'probe' ? this.lesson.testExercises : this.lesson.exercises;
+    },
+    doneCountOf(list) {
+      return (list || []).filter((u) => this.exerciseDone(u)).length;
+    },
+    openSet(set) {
+      this.exSet = set;
+      this.exResult = '';
+      this.go('exercises');
     },
     exerciseDone(u) {
       return this.progress.exercisesDone.includes(u.id);

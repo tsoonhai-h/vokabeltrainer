@@ -1200,5 +1200,1031 @@
         }
       ]
     }
+  ],
+  "probearbeit": [
+    {
+      "id": "pa-1-bilder",
+      "titel": "Was siehst du auf den Bildern?",
+      "typ": "auswahl",
+      "hinweis": "What can you see in the pictures? Welches Wort passt zum Bild?",
+      "aufgaben": [
+        {
+          "frage": "Ariana is a great ____.",
+          "optionen": [
+            "singer",
+            "dancer",
+            "actor",
+            "writer"
+          ],
+          "richtig": "singer",
+          "saetze": [
+            {
+              "en": "Ariana is a great singer.",
+              "de": "Ariana ist eine tolle Sängerin."
+            }
+          ],
+          "bild": "🎤"
+        },
+        {
+          "frage": "I listen to the ____.",
+          "optionen": [
+            "radio",
+            "screen",
+            "sound",
+            "show"
+          ],
+          "richtig": "radio",
+          "saetze": [
+            {
+              "en": "I listen to the radio.",
+              "de": "Ich höre Radio."
+            }
+          ],
+          "bild": "📻"
+        },
+        {
+          "frage": "Our cinema has a big ____.",
+          "optionen": [
+            "screen",
+            "room",
+            "stage",
+            "sound"
+          ],
+          "richtig": "screen",
+          "saetze": [
+            {
+              "en": "Our cinema has a big screen.",
+              "de": "Unser Kino hat eine große Leinwand."
+            }
+          ],
+          "bild": "🎦"
+        },
+        {
+          "frage": "Ben and Lea are great ____.",
+          "optionen": [
+            "dancers",
+            "singers",
+            "actors",
+            "dances"
+          ],
+          "richtig": "dancers",
+          "saetze": [
+            {
+              "en": "Ben and Lea are great dancers.",
+              "de": "Ben und Lea sind tolle Tänzer."
+            }
+          ],
+          "bild": "💃🕺"
+        }
+      ]
+    },
+    {
+      "id": "pa-2-woerter",
+      "titel": "Setze die fehlenden Wörter ein",
+      "typ": "auswahl",
+      "hinweis": "Put in the missing words: show, streamed, theatre, sound, online, chatted",
+      "aufgaben": [
+        {
+          "frage": "Yesterday I went to the ____ with my parents to watch a funny play.",
+          "optionen": [
+            "theatre",
+            "show",
+            "sound",
+            "online"
+          ],
+          "richtig": "theatre",
+          "saetze": [
+            {
+              "en": "Yesterday I went to the theatre with my parents to watch a funny play.",
+              "de": "Gestern bin ich mit meinen Eltern ins Theater gegangen, um ein lustiges Stück anzusehen."
+            }
+          ]
+        },
+        {
+          "frage": "It was a great ____. I liked it.",
+          "optionen": [
+            "show",
+            "sound",
+            "theatre",
+            "chatted"
+          ],
+          "richtig": "show",
+          "saetze": [
+            {
+              "en": "It was a great show. I liked it.",
+              "de": "Es war eine tolle Vorstellung. Sie hat mir gefallen."
+            }
+          ]
+        },
+        {
+          "frage": "They also ____ the play ____, so my friend Alice watched it at home.",
+          "optionen": [
+            "streamed … online",
+            "chatted … online",
+            "streamed … sound",
+            "show … online"
+          ],
+          "richtig": "streamed … online",
+          "saetze": [
+            {
+              "en": "They also streamed the play online, so my friend Alice watched it at home.",
+              "de": "Sie haben das Stück auch online gestreamt, deshalb hat meine Freundin Alice es zu Hause angeschaut."
+            }
+          ]
+        },
+        {
+          "frage": "Later I ____ with Alice about it on the phone.",
+          "optionen": [
+            "chatted",
+            "streamed",
+            "showed",
+            "sounded"
+          ],
+          "richtig": "chatted",
+          "saetze": [
+            {
+              "en": "Later I chatted with Alice about it on the phone.",
+              "de": "Später habe ich mit Alice am Telefon darüber geredet."
+            }
+          ]
+        },
+        {
+          "frage": "But there was a problem with the ____ and I couldn't hear her very well.",
+          "optionen": [
+            "sound",
+            "show",
+            "theatre",
+            "online"
+          ],
+          "richtig": "sound",
+          "saetze": [
+            {
+              "en": "But there was a problem with the sound and I couldn't hear her very well.",
+              "de": "Aber es gab ein Problem mit dem Ton, und ich konnte sie nicht gut hören."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-3-koerper",
+      "titel": "Wie heißen die Körperteile?",
+      "typ": "auswahl",
+      "hinweis": "What are the body parts called? Im Heft zeigen Pfeile auf ein Foto, hier zeigt das Bild das Körperteil.",
+      "aufgaben": [
+        {
+          "frage": "Wie heißt das auf Englisch?",
+          "optionen": [
+            "ear",
+            "nose",
+            "neck",
+            "knee"
+          ],
+          "richtig": "ear",
+          "saetze": [
+            {
+              "en": "ear",
+              "de": "das Ohr"
+            }
+          ],
+          "bild": "👂"
+        },
+        {
+          "frage": "Wie heißt das auf Englisch?",
+          "optionen": [
+            "nose",
+            "mouth",
+            "ear",
+            "toe"
+          ],
+          "richtig": "nose",
+          "saetze": [
+            {
+              "en": "nose",
+              "de": "die Nase"
+            }
+          ],
+          "bild": "👃"
+        },
+        {
+          "frage": "Wie heißt das auf Englisch?",
+          "optionen": [
+            "arm",
+            "leg",
+            "back",
+            "finger"
+          ],
+          "richtig": "arm",
+          "saetze": [
+            {
+              "en": "arm",
+              "de": "der Arm"
+            }
+          ],
+          "bild": "💪"
+        },
+        {
+          "frage": "Wie heißt das auf Englisch?",
+          "optionen": [
+            "leg",
+            "arm",
+            "neck",
+            "shoulder"
+          ],
+          "richtig": "leg",
+          "saetze": [
+            {
+              "en": "leg",
+              "de": "das Bein"
+            }
+          ],
+          "bild": "🦵"
+        },
+        {
+          "frage": "Wie heißt das auf Englisch?",
+          "optionen": [
+            "shoulder",
+            "back",
+            "knee",
+            "neck"
+          ],
+          "richtig": "shoulder",
+          "saetze": [
+            {
+              "en": "shoulder",
+              "de": "die Schulter"
+            }
+          ],
+          "bild": "🤷"
+        }
+      ]
+    },
+    {
+      "id": "pa-4-praesentation",
+      "titel": "Eine Präsentation",
+      "typ": "auswahl",
+      "hinweis": "A presentation. Put in the correct words. Welches der beiden Wörter passt?",
+      "aufgaben": [
+        {
+          "frage": "People listen ____ when you start with an interesting fact.",
+          "optionen": [
+            "carefully",
+            "loudly"
+          ],
+          "richtig": "carefully",
+          "saetze": [
+            {
+              "en": "People listen carefully when you start with an interesting fact.",
+              "de": "Die Leute hören aufmerksam zu, wenn du mit einer interessanten Tatsache anfängst."
+            }
+          ]
+        },
+        {
+          "frage": "Please speak ____ so that everyone can hear you.",
+          "optionen": [
+            "clearly",
+            "quietly"
+          ],
+          "richtig": "clearly",
+          "saetze": [
+            {
+              "en": "Please speak clearly so that everyone can hear you.",
+              "de": "Bitte sprich deutlich, damit dich alle hören können."
+            }
+          ]
+        },
+        {
+          "frage": "Don't get nervous if your classmates talk to each other and don't listen ____.",
+          "optionen": [
+            "quietly",
+            "slowly"
+          ],
+          "richtig": "quietly",
+          "saetze": [
+            {
+              "en": "Don't get nervous if your classmates talk to each other and don't listen quietly.",
+              "de": "Werde nicht nervös, wenn deine Mitschüler miteinander reden und nicht leise zuhören."
+            }
+          ]
+        },
+        {
+          "frage": "If your classmates talk too ____, ask them to be quiet.",
+          "optionen": [
+            "loudly",
+            "fast"
+          ],
+          "richtig": "loudly",
+          "saetze": [
+            {
+              "en": "If your classmates talk too loudly, ask them to be quiet.",
+              "de": "Wenn deine Mitschüler zu laut reden, bitte sie, leise zu sein."
+            }
+          ]
+        },
+        {
+          "frage": "Don't talk too fast – talk ____.",
+          "optionen": [
+            "slowly",
+            "quietly"
+          ],
+          "richtig": "slowly",
+          "saetze": [
+            {
+              "en": "Don't talk too fast – talk slowly.",
+              "de": "Sprich nicht zu schnell – sprich langsam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-5-zusammen",
+      "titel": "Welche Wörter gehören zusammen?",
+      "typ": "auswahl",
+      "hinweis": "Which words go together? Links: stand, breathe, feel, finish, make, shake, dance. Rechts: your sentence, more comfortable, up, slowly, your head, a mistake.",
+      "merke": "Beispiel: Many people feel nervous when they give a presentation.",
+      "aufgaben": [
+        {
+          "frage": "When you start your presentation, you must ____.",
+          "optionen": [
+            "stand up",
+            "shake up",
+            "make up",
+            "dance slowly"
+          ],
+          "richtig": "stand up",
+          "saetze": [
+            {
+              "en": "When you start your presentation, you must stand up.",
+              "de": "Wenn du mit deiner Präsentation anfängst, musst du aufstehen."
+            }
+          ]
+        },
+        {
+          "frage": "Stay calm and ____.",
+          "optionen": [
+            "breathe slowly",
+            "stand slowly",
+            "make a mistake",
+            "shake your head"
+          ],
+          "richtig": "breathe slowly",
+          "saetze": [
+            {
+              "en": "Stay calm and breathe slowly.",
+              "de": "Bleib ruhig und atme langsam."
+            }
+          ]
+        },
+        {
+          "frage": "Look at your friend – it can make you ____.",
+          "optionen": [
+            "feel more comfortable",
+            "finish more comfortable",
+            "stand up",
+            "breathe slowly"
+          ],
+          "richtig": "feel more comfortable",
+          "saetze": [
+            {
+              "en": "Look at your friend – it can make you feel more comfortable.",
+              "de": "Schau deine Freundin oder deinen Freund an – dann fühlst du dich wohler."
+            }
+          ]
+        },
+        {
+          "frage": "Always ____ before you start a new one.",
+          "optionen": [
+            "finish your sentence",
+            "make your sentence",
+            "shake your sentence",
+            "feel your sentence"
+          ],
+          "richtig": "finish your sentence",
+          "saetze": [
+            {
+              "en": "Always finish your sentence before you start a new one.",
+              "de": "Beende immer deinen Satz, bevor du einen neuen anfängst."
+            }
+          ]
+        },
+        {
+          "frage": "Don't be embarrassed when you ____.",
+          "optionen": [
+            "make a mistake",
+            "finish a mistake",
+            "feel a mistake",
+            "shake a mistake"
+          ],
+          "richtig": "make a mistake",
+          "saetze": [
+            {
+              "en": "Don't be embarrassed when you make a mistake.",
+              "de": "Sei nicht verlegen, wenn du einen Fehler machst."
+            }
+          ]
+        },
+        {
+          "frage": "When you answer yes and no, nod or ____.",
+          "optionen": [
+            "shake your head",
+            "make your head",
+            "stand your head",
+            "finish your head"
+          ],
+          "richtig": "shake your head",
+          "saetze": [
+            {
+              "en": "When you answer yes and no, nod or shake your head.",
+              "de": "Wenn du mit Ja oder Nein antwortest, nicke oder schüttle den Kopf."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-6-show",
+      "titel": "Setze die Wörter ein",
+      "typ": "auswahl",
+      "hinweis": "Put in the words: clap, wait, nod, smile, confident, calm, pick. Zwei Wörter brauchst du nicht.",
+      "aufgaben": [
+        {
+          "frage": "We hope you're happy and ____ when you watch our show.",
+          "optionen": [
+            "smile",
+            "pick",
+            "clap",
+            "wait"
+          ],
+          "richtig": "smile",
+          "saetze": [
+            {
+              "en": "We hope you're happy and smile when you watch our show.",
+              "de": "Wir hoffen, dass ihr glücklich seid und lächelt, wenn ihr unsere Show anschaut."
+            }
+          ]
+        },
+        {
+          "frage": "Please be quiet and ____ until the show finishes.",
+          "optionen": [
+            "calm",
+            "clap",
+            "nod",
+            "pick"
+          ],
+          "richtig": "calm",
+          "saetze": [
+            {
+              "en": "Please be quiet and calm until the show finishes.",
+              "de": "Bitte seid leise und ruhig, bis die Show zu Ende ist."
+            }
+          ]
+        },
+        {
+          "frage": "After the show, ____ until the lights go on.",
+          "optionen": [
+            "wait",
+            "calm",
+            "nod",
+            "confident"
+          ],
+          "richtig": "wait",
+          "saetze": [
+            {
+              "en": "After the show, wait until the lights go on.",
+              "de": "Wartet nach der Show, bis das Licht angeht."
+            }
+          ]
+        },
+        {
+          "frage": "If there is popcorn on the ground, please ____ it up.",
+          "optionen": [
+            "pick",
+            "clap",
+            "wait",
+            "smile"
+          ],
+          "richtig": "pick",
+          "saetze": [
+            {
+              "en": "If there is popcorn on the ground, please pick it up.",
+              "de": "Wenn Popcorn auf dem Boden liegt, hebt es bitte auf."
+            }
+          ]
+        },
+        {
+          "frage": "You liked the show? Then ____ your hands!",
+          "optionen": [
+            "clap",
+            "nod",
+            "pick",
+            "wait"
+          ],
+          "richtig": "clap",
+          "saetze": [
+            {
+              "en": "You liked the show? Then clap your hands!",
+              "de": "Hat euch die Show gefallen? Dann klatscht in die Hände!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-7-definitionen",
+      "titel": "Wörter und ihre Erklärungen",
+      "typ": "auswahl",
+      "hinweis": "Match the words with their definitions: set, costumes, act, check, lighting, script. Welches Wort passt zur Erklärung?",
+      "aufgaben": [
+        {
+          "frage": "what you do when you are in a film or play",
+          "optionen": [
+            "act",
+            "check",
+            "set",
+            "script"
+          ],
+          "richtig": "act",
+          "saetze": [
+            {
+              "en": "what you do when you are in a film or play: act",
+              "de": "was du machst, wenn du in einem Film oder Theaterstück bist: spielen"
+            }
+          ]
+        },
+        {
+          "frage": "the text or lines that actors say",
+          "optionen": [
+            "script",
+            "set",
+            "lighting",
+            "costumes"
+          ],
+          "richtig": "script",
+          "saetze": [
+            {
+              "en": "the text or lines that actors say: script",
+              "de": "der Text, den Schauspieler sprechen: das Drehbuch"
+            }
+          ]
+        },
+        {
+          "frage": "the place where they make a film",
+          "optionen": [
+            "set",
+            "script",
+            "check",
+            "lighting"
+          ],
+          "richtig": "set",
+          "saetze": [
+            {
+              "en": "the place where they make a film: set",
+              "de": "der Ort, an dem ein Film gedreht wird: das Set"
+            }
+          ]
+        },
+        {
+          "frage": "clothes that actors wear in a film or play",
+          "optionen": [
+            "costumes",
+            "lighting",
+            "set",
+            "act"
+          ],
+          "richtig": "costumes",
+          "saetze": [
+            {
+              "en": "clothes that actors wear in a film or play: costumes",
+              "de": "Kleidung, die Schauspieler in einem Film oder Stück tragen: die Kostüme"
+            }
+          ]
+        },
+        {
+          "frage": "what you do when you make sure everything is right",
+          "optionen": [
+            "check",
+            "act",
+            "script",
+            "costumes"
+          ],
+          "richtig": "check",
+          "saetze": [
+            {
+              "en": "what you do when you make sure everything is right: check",
+              "de": "was du machst, wenn du sicherstellst, dass alles stimmt: überprüfen"
+            }
+          ]
+        },
+        {
+          "frage": "the lamps on a film set or in a theatre",
+          "optionen": [
+            "lighting",
+            "set",
+            "costumes",
+            "check"
+          ],
+          "richtig": "lighting",
+          "saetze": [
+            {
+              "en": "the lamps on a film set or in a theatre: lighting",
+              "de": "die Lampen an einem Filmset oder im Theater: die Beleuchtung"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-8-richtiges-wort",
+      "titel": "Das richtige Wort",
+      "typ": "auswahl",
+      "hinweis": "Underline the right words. Welches Wort ist richtig?",
+      "aufgaben": [
+        {
+          "frage": "My shoes go ____ with my new dress.",
+          "optionen": [
+            "cool",
+            "well",
+            "nice"
+          ],
+          "richtig": "well",
+          "saetze": [
+            {
+              "en": "My shoes go well with my new dress.",
+              "de": "Meine Schuhe passen gut zu meinem neuen Kleid."
+            }
+          ]
+        },
+        {
+          "frage": "I would like to ____ them at the party next week.",
+          "optionen": [
+            "write",
+            "want",
+            "wear"
+          ],
+          "richtig": "wear",
+          "saetze": [
+            {
+              "en": "I would like to wear them at the party next week.",
+              "de": "Ich würde sie gern nächste Woche auf der Party tragen."
+            }
+          ]
+        },
+        {
+          "frage": "I can show them to the ____.",
+          "optionen": [
+            "others",
+            "worst",
+            "best"
+          ],
+          "richtig": "others",
+          "saetze": [
+            {
+              "en": "I can show them to the others.",
+              "de": "Ich kann sie den anderen zeigen."
+            }
+          ]
+        },
+        {
+          "frage": "But they are too big, I need a smaller ____.",
+          "optionen": [
+            "size",
+            "skirt",
+            "shirt"
+          ],
+          "richtig": "size",
+          "saetze": [
+            {
+              "en": "But they are too big, I need a smaller size.",
+              "de": "Aber sie sind zu groß, ich brauche eine kleinere Größe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-9-brief",
+      "titel": "Ellas Brief: Wörter für die Bilder",
+      "typ": "auswahl",
+      "hinweis": "Ella schreibt Anne von den Kostümen für das Schultheater. Welches Wort passt zum Bild?",
+      "aufgaben": [
+        {
+          "frage": "I have the most beautiful ____. It's yellow …",
+          "optionen": [
+            "dress",
+            "skirt",
+            "coat",
+            "scarf"
+          ],
+          "richtig": "dress",
+          "saetze": [
+            {
+              "en": "I have the most beautiful dress. It's yellow …",
+              "de": "Ich habe das schönste Kleid. Es ist gelb …"
+            }
+          ],
+          "bild": "👗"
+        },
+        {
+          "frage": "… and comes with a nice ____.",
+          "optionen": [
+            "scarf",
+            "gloves",
+            "bag",
+            "shirt"
+          ],
+          "richtig": "scarf",
+          "saetze": [
+            {
+              "en": "It's yellow and comes with a nice scarf.",
+              "de": "Es ist gelb, und dazu gibt es einen schönen Schal."
+            }
+          ],
+          "bild": "🧣"
+        },
+        {
+          "frage": "Aidan is not happy with his costume. He got some blue ____ …",
+          "optionen": [
+            "trousers",
+            "socks",
+            "shoes",
+            "gloves"
+          ],
+          "richtig": "trousers",
+          "saetze": [
+            {
+              "en": "Aidan is not happy with his costume. He got some blue trousers …",
+              "de": "Aidan ist nicht zufrieden mit seinem Kostüm. Er hat eine blaue Hose bekommen …"
+            }
+          ],
+          "bild": "👖"
+        },
+        {
+          "frage": "… and a green ____.",
+          "optionen": [
+            "jacket",
+            "dress",
+            "skirt",
+            "scarf"
+          ],
+          "richtig": "jacket",
+          "saetze": [
+            {
+              "en": "He got some blue trousers and a green jacket.",
+              "de": "Er hat eine blaue Hose und eine grüne Jacke bekommen."
+            }
+          ],
+          "bild": "🧥"
+        },
+        {
+          "frage": "The worst thing for me is that I have to wear a heavy ____. It's really hot.",
+          "optionen": [
+            "coat",
+            "T-shirt",
+            "skirt",
+            "bag"
+          ],
+          "richtig": "coat",
+          "saetze": [
+            {
+              "en": "The worst thing for me is that I have to wear a heavy coat. It's really hot.",
+              "de": "Das Schlimmste für mich ist, dass ich einen schweren Mantel tragen muss. Er ist richtig warm."
+            }
+          ],
+          "bild": "🥼"
+        },
+        {
+          "frage": "Now I want to find some ____ for my nice dress. Can you help me?",
+          "optionen": [
+            "shoes",
+            "trousers",
+            "gloves",
+            "jeans"
+          ],
+          "richtig": "shoes",
+          "saetze": [
+            {
+              "en": "Now I want to find some shoes for my nice dress. Can you help me?",
+              "de": "Jetzt möchte ich Schuhe für mein schönes Kleid finden. Kannst du mir helfen?"
+            }
+          ],
+          "bild": "👠"
+        }
+      ]
+    },
+    {
+      "id": "pa-10-mall",
+      "titel": "Grammatik: Steigern im Text",
+      "typ": "auswahl",
+      "hinweis": "Complete the sentences. Use the comparative (-er / more) or superlative (the -est / the most).",
+      "merke": "Beispiel: The Mall is one of the most famous streets in London. It's near Buckingham Palace.",
+      "aufgaben": [
+        {
+          "frage": "Some people think the ____ place for shopping is Oxford Street.",
+          "optionen": [
+            "best",
+            "better",
+            "goodest",
+            "most good"
+          ],
+          "richtig": "best",
+          "saetze": [
+            {
+              "en": "Some people think the best place for shopping is Oxford Street.",
+              "de": "Manche Leute finden, dass die Oxford Street der beste Ort zum Einkaufen ist."
+            }
+          ],
+          "wort": "good, superlative"
+        },
+        {
+          "frage": "Oxford Street is ____ than the Mall.",
+          "optionen": [
+            "longer",
+            "the longest",
+            "more long",
+            "longest"
+          ],
+          "richtig": "longer",
+          "saetze": [
+            {
+              "en": "Oxford Street is longer than the Mall.",
+              "de": "Die Oxford Street ist länger als die Mall."
+            }
+          ],
+          "wort": "long, comparative"
+        },
+        {
+          "frage": "But the shops on Oxford Street are ____ than on the Mall.",
+          "optionen": [
+            "more expensive",
+            "expensiver",
+            "the most expensive",
+            "most expensive"
+          ],
+          "richtig": "more expensive",
+          "saetze": [
+            {
+              "en": "But the shops on Oxford Street are more expensive than on the Mall.",
+              "de": "Aber die Geschäfte in der Oxford Street sind teurer als an der Mall."
+            }
+          ],
+          "wort": "expensive, comparative"
+        },
+        {
+          "frage": "This makes the Mall ____ for some people.",
+          "optionen": [
+            "more attractive",
+            "attractiver",
+            "the most attractive",
+            "most attractive"
+          ],
+          "richtig": "more attractive",
+          "saetze": [
+            {
+              "en": "This makes the Mall more attractive for some people.",
+              "de": "Das macht die Mall für manche Leute attraktiver."
+            }
+          ],
+          "wort": "attractive, comparative"
+        },
+        {
+          "frage": "In a second-hand shop you can find ____ clothes than in the big shops.",
+          "optionen": [
+            "more unusual",
+            "unusualer",
+            "the most unusual",
+            "most unusual"
+          ],
+          "richtig": "more unusual",
+          "saetze": [
+            {
+              "en": "In a second-hand shop you can find more unusual clothes than in the big shops.",
+              "de": "In einem Secondhandladen findest du ungewöhnlichere Kleidung als in den großen Geschäften."
+            }
+          ],
+          "wort": "unusual, comparative"
+        }
+      ]
+    },
+    {
+      "id": "pa-11-kreuzwort",
+      "titel": "Kreuzworträtsel",
+      "typ": "auswahl",
+      "hinweis": "Write the words in the crossword puzzle. Welches Wort fehlt?",
+      "aufgaben": [
+        {
+          "frage": "This shirt doesn't suit you. It looks ____.",
+          "optionen": [
+            "horrible",
+            "beautiful",
+            "comfortable",
+            "pretty"
+          ],
+          "richtig": "horrible",
+          "saetze": [
+            {
+              "en": "This shirt doesn't suit you. It looks horrible.",
+              "de": "Dieses Hemd steht dir nicht. Es sieht schrecklich aus."
+            }
+          ]
+        },
+        {
+          "frage": "I hope we find a ____ present for Tom here.",
+          "optionen": [
+            "suitable",
+            "dirty",
+            "scary",
+            "dangerous"
+          ],
+          "richtig": "suitable",
+          "saetze": [
+            {
+              "en": "I hope we find a suitable present for Tom here.",
+              "de": "Ich hoffe, wir finden hier ein passendes Geschenk für Tom."
+            }
+          ]
+        },
+        {
+          "frage": "What an exciting dress! It's really ____.",
+          "optionen": [
+            "unusual",
+            "boring",
+            "dirty",
+            "cheeky"
+          ],
+          "richtig": "unusual",
+          "saetze": [
+            {
+              "en": "What an exciting dress! It's really unusual.",
+              "de": "Was für ein spannendes Kleid! Es ist wirklich ungewöhnlich."
+            }
+          ]
+        },
+        {
+          "frage": "I want to go for a walk in the snow. Where are my ____?",
+          "optionen": [
+            "gloves",
+            "sunglasses",
+            "T-shirts",
+            "skirts"
+          ],
+          "richtig": "gloves",
+          "saetze": [
+            {
+              "en": "I want to go for a walk in the snow. Where are my gloves?",
+              "de": "Ich will im Schnee spazieren gehen. Wo sind meine Handschuhe?"
+            }
+          ]
+        },
+        {
+          "frage": "I don't like black and grey. I want something ____.",
+          "optionen": [
+            "colourful",
+            "dark",
+            "old",
+            "dirty"
+          ],
+          "richtig": "colourful",
+          "saetze": [
+            {
+              "en": "I don't like black and grey. I want something colourful.",
+              "de": "Ich mag kein Schwarz und Grau. Ich möchte etwas Buntes."
+            }
+          ]
+        },
+        {
+          "frage": "Is this scarf ____ or is it Betty's? Mine is here!",
+          "optionen": [
+            "yours",
+            "your",
+            "mine",
+            "my"
+          ],
+          "richtig": "yours",
+          "saetze": [
+            {
+              "en": "Is this scarf yours or is it Betty's? Mine is here!",
+              "de": "Ist das dein Schal oder gehört er Betty? Meiner ist hier!"
+            }
+          ]
+        },
+        {
+          "frage": "My trousers are too big, I need a ____.",
+          "optionen": [
+            "belt",
+            "scarf",
+            "coat",
+            "bag"
+          ],
+          "richtig": "belt",
+          "saetze": [
+            {
+              "en": "My trousers are too big, I need a belt.",
+              "de": "Meine Hose ist zu groß, ich brauche einen Gürtel."
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

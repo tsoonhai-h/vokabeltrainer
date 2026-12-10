@@ -23,6 +23,7 @@ export function normalizeLesson(id, raw) {
     reward: typeof raw.belohnung === 'string' ? { bild: '🏆', text: raw.belohnung } : (raw.belohnung || null),
     words,
     exercises: normalizeExercises(raw.uebungen),
+    testExercises: normalizeExercises(raw.probearbeit),
   };
 }
 
@@ -42,6 +43,7 @@ export function normalizeExercises(list) {
     })),
     items: (u.aufgaben || []).map((a) => ({
       prompt: a.frage || '',
+      image: a.bild || '',
       word: a.wort || '',
       points: Array.isArray(a.punkte) ? a.punkte : [],
       options: Array.isArray(a.optionen) ? a.optionen : [],

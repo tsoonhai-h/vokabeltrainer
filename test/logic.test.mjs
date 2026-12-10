@@ -123,3 +123,20 @@ test('Übungen in Lektion 3', () => {
   assert.equal(speakableText('small → smaller, dark → darker'), 'small , smaller, dark , darker');
   assert.deepEqual(normalizeLesson('x', { woerter: [] }).exercises, []);
 });
+
+test('Fit für die Klassenarbeit: eigener Bereich in Lektion 3', () => {
+  const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
+  assert.equal(l.testExercises.length, 11);
+  const ids = new Set(l.exercises.map((u) => u.id));
+  for (const u of l.testExercises) {
+    assert.ok(!ids.has(u.id), 'nicht mit Übungen vermischt');
+    assert.equal(u.type, 'auswahl');
+    for (const it of u.items) {
+      assert.ok(it.options.includes(it.answer));
+      assert.equal(new Set(it.options).size, it.options.length);
+      assert.ok(it.sentences.length && it.sentences.every((s) => s.en && s.de), 'Übersetzung fehlt');
+    }
+  }
+  assert.equal(l.testExercises.reduce((n, u) => n + u.items.length, 0), 58);
+  assert.deepEqual(normalizeLesson('x', { woerter: [] }).testExercises, []);
+});
