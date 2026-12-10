@@ -43,7 +43,7 @@ function normalizeOne(u, pair) {
     const left = Array.isArray(u.links) ? u.links : [];
     const right = Array.isArray(u.rechts) ? u.rechts : [];
     return {
-      id: u.id, title: u.titel || u.id, type: 'zuordnen', hint: u.hinweis || '', note: u.merke || '',
+      id: u.id, title: u.titel || u.id, type: 'zuordnen', hint: u.hinweis || '', note: u.merke || '', example: u.beispiel && u.beispiel.en ? { en: String(u.beispiel.en), de: String(u.beispiel.de || '') } : null,
       rules: [], left, right,
       items: (u.paare || []).filter((x) => left.includes(x.links) && right.includes(x.rechts))
         .map((x) => ({ prompt: x.links, answer: x.rechts, word: '', image: '', points: [], options: [], sentences: (x.saetze || []).map(pair) })),
@@ -52,7 +52,7 @@ function normalizeOne(u, pair) {
   if (u.typ === 'wortkasten') {
     const bank = Array.isArray(u.woerter) ? u.woerter : [];
     return {
-      id: u.id, title: u.titel || u.id, type: 'wortkasten', hint: u.hinweis || '', note: u.merke || '',
+      id: u.id, title: u.titel || u.id, type: 'wortkasten', hint: u.hinweis || '', note: u.merke || '', example: u.beispiel && u.beispiel.en ? { en: String(u.beispiel.en), de: String(u.beispiel.de || '') } : null,
       rules: [], bank,
       items: (u.aufgaben || []).map((a) => {
         const gaps = Array.isArray(a.luecken) ? a.luecken : [];
@@ -65,7 +65,7 @@ function normalizeOne(u, pair) {
     title: u.titel || u.id,
     type: u.typ,
     hint: u.hinweis || '',
-    note: u.merke || '',
+    note: u.merke || '', example: u.beispiel && u.beispiel.en ? { en: String(u.beispiel.en), de: String(u.beispiel.de || '') } : null,
     rules: (u.regeln || []).map((x) => ({
       left: x.links || '',
       examples: Array.isArray(x.beispiele) ? x.beispiele.map(pair) : (x.rechts ? [{ en: x.rechts, de: x.de || '' }] : []),

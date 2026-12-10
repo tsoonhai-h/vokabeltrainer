@@ -1609,14 +1609,17 @@
             }
           ]
         }
-      ]
+      ],
+      "beispiel": {
+        "en": "Many people feel nervous when they give a presentation.",
+        "de": "Viele Menschen sind nervös, wenn sie eine Präsentation halten."
+      }
     },
     {
       "id": "pa-5-saetze",
       "titel": "Setze die Wortpaare ein",
       "typ": "wortkasten",
       "hinweis": "Use the word pairs in the sentences. Tippe das passende Wortpaar an.",
-      "merke": "Beispiel: Many people feel nervous when they give a presentation.",
       "woerter": [
         "stand up",
         "breathe slowly",
@@ -1698,7 +1701,11 @@
             }
           ]
         }
-      ]
+      ],
+      "beispiel": {
+        "en": "Many people feel nervous when they give a presentation.",
+        "de": "Viele Menschen sind nervös, wenn sie eine Präsentation halten."
+      }
     },
     {
       "id": "pa-6-kasten",
@@ -2044,7 +2051,6 @@
       "titel": "Grammatik: Steigern im Text",
       "typ": "auswahl",
       "hinweis": "Complete the sentences. Use the comparative (-er / more) or superlative (the -est / the most).",
-      "merke": "Beispiel: The Mall is one of the most famous streets in London. It's near Buckingham Palace.",
       "aufgaben": [
         {
           "frage": "Some people think the ____ place for shopping is Oxford Street.",
@@ -2131,7 +2137,11 @@
           ],
           "wort": "unusual, comparative"
         }
-      ]
+      ],
+      "beispiel": {
+        "en": "The Mall is one of the most famous streets in London. It's near Buckingham Palace.",
+        "de": "Die Mall ist eine der berühmtesten Straßen in London. Sie liegt in der Nähe des Buckingham Palace."
+      }
     },
     {
       "id": "pa-11-kreuzwort",

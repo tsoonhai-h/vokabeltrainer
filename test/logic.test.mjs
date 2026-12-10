@@ -160,3 +160,9 @@ test('Ergebnis einer Übung: richtig/falsch merken, falsche nachholen', async ()
   assert.deepEqual(p.exerciseScores['pa-1'].wrong, []);
   assert.deepEqual(repairProgress({ pins: [] }).exerciseScores, {});
 });
+
+test('Beispielsatz mit Übersetzung beim Verbinden', () => {
+  const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
+  const z = l.testExercises.find((u) => u.id === 'pa-5-verbinden');
+  assert.ok(z.example.en.includes('feel nervous') && z.example.de);
+});
