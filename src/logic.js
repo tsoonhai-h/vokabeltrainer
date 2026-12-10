@@ -133,7 +133,7 @@ export function splitExample(example, gap) {
 
 /** Leerer Lernstand für eine Lektion. */
 export function emptyProgress() {
-  return { pins: [], quizRight: [], partMedals: [], medal: false, selected: [0], exercisesDone: [] };
+  return { pins: [], quizRight: [], partMedals: [], medal: false, selected: [0], exercisesDone: [], exerciseScores: {} };
 }
 
 /** Fehlende Felder ergänzen (z. B. nach einem Update der App). */
@@ -147,7 +147,26 @@ export function repairProgress(p) {
     medal: !!p.medal,
     selected: Array.isArray(p.selected) && p.selected.length ? p.selected : base.selected,
     exercisesDone: Array.isArray(p.exercisesDone) ? p.exercisesDone : base.exercisesDone,
+    exerciseScores: p.exerciseScores && typeof p.exerciseScores === 'object' ? p.exerciseScores : base.exerciseScores,
   };
+}
+
+/**
+ * Ergebnis einer Auswahl-Übung speichern.
+ * answers: [{ idx, right }] – idx ist die Nummer der Frage in der ganzen Übung.
+ * Bei `retry` (nur die falschen nochmal) bleiben die vorher richtigen Fragen richtig.
+ */
+export function recordExerciseResult(progress, id, total, answers, retry = false) {
+  const prev = progress.exerciseScores[id];
+  const nowWrong = answers.filter((a) => !a.right).map((a) => a.idx);
+  let wrong = nowWrong;
+  if (retry && prev) {
+    const asked = new Set(answers.map((a) => a.idx));
+    wrong = [...prev.wrong.filter((i) => !asked.has(i)), ...nowWrong];
+  }
+  wrong = [...new Set(wrong)].sort((a, b) => a - b);
+  const done = progress.exercisesDone.includes(id) ? progress.exercisesDone : [...progress.exercisesDone, id];
+  return { ...progress, exercisesDone: done, exerciseScores: { ...progress.exerciseScores, [id]: { total, wrong } } };
 }
 
 export function isPinned(progress, word) {

@@ -2,6 +2,7 @@ import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, shuffle,
   emptyProgress, repairProgress, isPinned, togglePin, recordQuizAnswer, awardMedals, pickReward,
   toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
+  recordExerciseResult,
 } from './logic.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
@@ -55,6 +56,9 @@ export function vokabeltrainer() {
     exReveal: false,
     exOptions: [],
     exScore: 0,
+    exAnswers: [], // [{ idx, right }] der laufenden Übung
+    exBase: null, // ganze Übung, wenn nur die falschen geübt werden
+    exLast: null, // Ergebnis für den Ergebnis-Bildschirm
     exResult: '', // Rückseite schon einmal gesehen → Antwort-Knöpfe zeigen
     dir: 'en', // en = Englisch → Deutsch, de = Deutsch → Englisch
     options: [],
@@ -111,7 +115,7 @@ export function vokabeltrainer() {
     },
     back() {
       if (this.screen === 'lesson') this.go('start');
-      else if (this.screen === 'exercise') this.go('exercises');
+      else if (this.screen === 'exercise' || this.screen === 'exresult') this.go('exercises');
       else this.go('lesson');
     },
     openLesson(lesson) {
@@ -121,7 +125,7 @@ export function vokabeltrainer() {
     get subtitle() {
       if (!this.lesson) return '';
       if (['cards', 'quiz', 'gap'].includes(this.screen)) return `${this.lesson.name} · ${this.sessionLabel}`;
-      if (['done', 'medal', 'list', 'pins', 'exercises', 'exercise'].includes(this.screen)) return this.lesson.name;
+      if (['done', 'medal', 'list', 'pins', 'exercises', 'exercise', 'exresult'].includes(this.screen)) return this.lesson.name;
       return '';
     },
     get counter() {
@@ -130,7 +134,7 @@ export function vokabeltrainer() {
       return '';
     },
     get title() {
-      if (this.screen === 'exercise') return this.exercise?.title || 'Übung';
+      if (this.screen === 'exercise' || this.screen === 'exresult') return this.exercise?.title || 'Übung';
       const t = { exercises: this.exSet === 'probe' ? 'Fit für die Klassenarbeit' : 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
       return this.screen === 'lesson' ? this.lesson?.name : t[this.screen] || '';
     },
@@ -276,6 +280,9 @@ export function vokabeltrainer() {
     doneCountOf(list) {
       return (list || []).filter((u) => this.exerciseDone(u)).length;
     },
+    perfectCountOf(list) {
+      return (list || []).filter((u) => this.isPerfect(u)).length;
+    },
     openSet(set) {
       this.exSet = set;
       this.exResult = '';
@@ -287,8 +294,16 @@ export function vokabeltrainer() {
     get exercisesDoneCount() {
       return this.exercises.filter((u) => this.exerciseDone(u)).length;
     },
-    openExercise(u) {
-      this.exercise = u;
+    openExercise(u, onlyWrong = false) {
+      const sc = this.scoreOf(u);
+      if (onlyWrong && sc && sc.wrong.length) {
+        this.exBase = u;
+        this.exercise = { ...u, items: sc.wrong.map((i) => ({ ...u.items[i], idx: i })).filter((it) => it.prompt !== undefined) };
+      } else {
+        this.exBase = null;
+        this.exercise = { ...u, items: u.items.map((it, i) => ({ ...it, idx: i })) };
+      }
+      this.exAnswers = [];
       this.exItem = 0;
       this.exScore = 0;
       this.exResult = '';
@@ -313,7 +328,9 @@ export function vokabeltrainer() {
       if (this.exPicked !== null) return;
       this.exPicked = o;
       this.exReveal = true;
-      if (o === this.exCurrent.answer) this.exScore += 1;
+      const right = o === this.exCurrent.answer;
+      if (right) this.exScore += 1;
+      this.exAnswers.push({ idx: this.exCurrent.idx, right, item: this.exCurrent, picked: o });
       const s = this.exCurrent.sentences[0];
       if (s) this.speakText(s.en);
     },
@@ -336,9 +353,45 @@ export function vokabeltrainer() {
     },
     finishExercise() {
       const u = this.exercise;
-      if (!this.exerciseDone(u)) this.setProgress({ ...this.progress, exercisesDone: [...this.progress.exercisesDone, u.id] });
-      this.exResult = u.type === 'auswahl' ? `${u.title}: ${this.exScore} von ${u.items.length} richtig` : `${u.title}: geschafft`;
-      this.go('exercises');
+      if (u.type !== 'auswahl') {
+        if (!this.exerciseDone(u)) this.setProgress({ ...this.progress, exercisesDone: [...this.progress.exercisesDone, u.id] });
+        this.exResult = `${u.title}: geschafft`;
+        this.go('exercises');
+        return;
+      }
+      const full = this.exBase || u;
+      this.setProgress(recordExerciseResult(this.progress, u.id, full.items.length, this.exAnswers, !!this.exBase));
+      const sc = this.scoreOf(full);
+      this.exLast = {
+        exercise: full,
+        right: this.exScore,
+        asked: this.exAnswers.length,
+        mistakes: this.exAnswers.filter((a) => !a.right),
+        retry: !!this.exBase,
+        total: sc.total,
+        totalRight: sc.total - sc.wrong.length,
+      };
+      this.exResult = '';
+      this.go('exresult');
+    },
+    scoreOf(u) {
+      const sc = this.progress.exerciseScores?.[u.id];
+      if (!sc) return null;
+      // Falls die Übung inzwischen weniger Fragen hat
+      const wrong = sc.wrong.filter((i) => i < u.items.length);
+      return { total: u.items.length, wrong };
+    },
+    isPerfect(u) {
+      const sc = this.scoreOf(u);
+      return u.type === 'auswahl' ? !!sc && sc.wrong.length === 0 : this.exerciseDone(u);
+    },
+    exListState(u) {
+      // Haken nur, wenn alles richtig (Klassenarbeit) bzw. erledigt (Übungen)
+      return this.exSet === 'probe' ? this.isPerfect(u) : this.exerciseDone(u);
+    },
+    exFilled(item) {
+      const i = item.prompt.indexOf('____');
+      return i < 0 ? item.prompt : item.prompt.slice(0, i) + item.answer + item.prompt.slice(i + 4);
     },
     speakText(text) {
       try {

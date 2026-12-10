@@ -140,3 +140,16 @@ test('Fit für die Klassenarbeit: eigener Bereich in Lektion 3', () => {
   assert.equal(l.testExercises.reduce((n, u) => n + u.items.length, 0), 58);
   assert.deepEqual(normalizeLesson('x', { woerter: [] }).testExercises, []);
 });
+
+test('Ergebnis einer Übung: richtig/falsch merken, falsche nachholen', async () => {
+  const { recordExerciseResult } = await import('../src/logic.js');
+  let p = emptyProgress();
+  p = recordExerciseResult(p, 'pa-1', 5, [0, 1, 2, 3, 4].map((idx) => ({ idx, right: idx % 2 === 0 })));
+  assert.deepEqual(p.exerciseScores['pa-1'], { total: 5, wrong: [1, 3] });
+  assert.ok(p.exercisesDone.includes('pa-1'));
+  p = recordExerciseResult(p, 'pa-1', 5, [{ idx: 1, right: true }, { idx: 3, right: false }], true);
+  assert.deepEqual(p.exerciseScores['pa-1'].wrong, [3]);
+  p = recordExerciseResult(p, 'pa-1', 5, [{ idx: 3, right: true }], true);
+  assert.deepEqual(p.exerciseScores['pa-1'].wrong, []);
+  assert.deepEqual(repairProgress({ pins: [] }).exerciseScores, {});
+});
