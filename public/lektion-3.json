@@ -1279,20 +1279,24 @@
       ]
     },
     {
-      "id": "pa-2-woerter",
+      "id": "pa-2-kasten",
       "titel": "Setze die fehlenden Wörter ein",
-      "typ": "auswahl",
-      "hinweis": "Put in the missing words: show, streamed, theatre, sound, online, chatted",
+      "typ": "wortkasten",
+      "hinweis": "Put in the missing words. Tippe das passende Wort an.",
+      "woerter": [
+        "show",
+        "streamed",
+        "theatre",
+        "sound",
+        "online",
+        "chatted"
+      ],
       "aufgaben": [
         {
           "frage": "Yesterday I went to the ____ with my parents to watch a funny play.",
-          "optionen": [
-            "theatre",
-            "show",
-            "sound",
-            "online"
+          "luecken": [
+            "theatre"
           ],
-          "richtig": "theatre",
           "saetze": [
             {
               "en": "Yesterday I went to the theatre with my parents to watch a funny play.",
@@ -1302,13 +1306,9 @@
         },
         {
           "frage": "It was a great ____. I liked it.",
-          "optionen": [
-            "show",
-            "sound",
-            "theatre",
-            "chatted"
+          "luecken": [
+            "show"
           ],
-          "richtig": "show",
           "saetze": [
             {
               "en": "It was a great show. I liked it.",
@@ -1318,13 +1318,10 @@
         },
         {
           "frage": "They also ____ the play ____, so my friend Alice watched it at home.",
-          "optionen": [
-            "streamed … online",
-            "chatted … online",
-            "streamed … sound",
-            "show … online"
+          "luecken": [
+            "streamed",
+            "online"
           ],
-          "richtig": "streamed … online",
           "saetze": [
             {
               "en": "They also streamed the play online, so my friend Alice watched it at home.",
@@ -1334,13 +1331,9 @@
         },
         {
           "frage": "Later I ____ with Alice about it on the phone.",
-          "optionen": [
-            "chatted",
-            "streamed",
-            "showed",
-            "sounded"
+          "luecken": [
+            "chatted"
           ],
-          "richtig": "chatted",
           "saetze": [
             {
               "en": "Later I chatted with Alice about it on the phone.",
@@ -1350,13 +1343,9 @@
         },
         {
           "frage": "But there was a problem with the ____ and I couldn't hear her very well.",
-          "optionen": [
-            "sound",
-            "show",
-            "theatre",
-            "online"
+          "luecken": [
+            "sound"
           ],
-          "richtig": "sound",
           "saetze": [
             {
               "en": "But there was a problem with the sound and I couldn't hear her very well.",
@@ -1538,21 +1527,110 @@
       ]
     },
     {
-      "id": "pa-5-zusammen",
+      "id": "pa-5-verbinden",
       "titel": "Welche Wörter gehören zusammen?",
-      "typ": "auswahl",
-      "hinweis": "Which words go together? Links: stand, breathe, feel, finish, make, shake, dance. Rechts: your sentence, more comfortable, up, slowly, your head, a mistake.",
+      "typ": "zuordnen",
+      "hinweis": "Which words go together? Tippe links ein Wort an und dann rechts das passende. Ein Wort links bleibt übrig.",
+      "links": [
+        "stand",
+        "breathe",
+        "feel",
+        "finish",
+        "make",
+        "shake",
+        "dance"
+      ],
+      "rechts": [
+        "your sentence",
+        "more comfortable",
+        "up",
+        "slowly",
+        "your head",
+        "a mistake"
+      ],
+      "paare": [
+        {
+          "links": "stand",
+          "rechts": "up",
+          "saetze": [
+            {
+              "en": "stand up",
+              "de": "aufstehen"
+            }
+          ]
+        },
+        {
+          "links": "breathe",
+          "rechts": "slowly",
+          "saetze": [
+            {
+              "en": "breathe slowly",
+              "de": "langsam atmen"
+            }
+          ]
+        },
+        {
+          "links": "feel",
+          "rechts": "more comfortable",
+          "saetze": [
+            {
+              "en": "feel more comfortable",
+              "de": "sich wohler fühlen"
+            }
+          ]
+        },
+        {
+          "links": "finish",
+          "rechts": "your sentence",
+          "saetze": [
+            {
+              "en": "finish your sentence",
+              "de": "seinen Satz beenden"
+            }
+          ]
+        },
+        {
+          "links": "make",
+          "rechts": "a mistake",
+          "saetze": [
+            {
+              "en": "make a mistake",
+              "de": "einen Fehler machen"
+            }
+          ]
+        },
+        {
+          "links": "shake",
+          "rechts": "your head",
+          "saetze": [
+            {
+              "en": "shake your head",
+              "de": "den Kopf schütteln"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pa-5-saetze",
+      "titel": "Setze die Wortpaare ein",
+      "typ": "wortkasten",
+      "hinweis": "Use the word pairs in the sentences. Tippe das passende Wortpaar an.",
       "merke": "Beispiel: Many people feel nervous when they give a presentation.",
+      "woerter": [
+        "stand up",
+        "breathe slowly",
+        "feel more comfortable",
+        "finish your sentence",
+        "make a mistake",
+        "shake your head"
+      ],
       "aufgaben": [
         {
           "frage": "When you start your presentation, you must ____.",
-          "optionen": [
-            "stand up",
-            "shake up",
-            "make up",
-            "dance slowly"
+          "luecken": [
+            "stand up"
           ],
-          "richtig": "stand up",
           "saetze": [
             {
               "en": "When you start your presentation, you must stand up.",
@@ -1562,13 +1640,9 @@
         },
         {
           "frage": "Stay calm and ____.",
-          "optionen": [
-            "breathe slowly",
-            "stand slowly",
-            "make a mistake",
-            "shake your head"
+          "luecken": [
+            "breathe slowly"
           ],
-          "richtig": "breathe slowly",
           "saetze": [
             {
               "en": "Stay calm and breathe slowly.",
@@ -1578,13 +1652,9 @@
         },
         {
           "frage": "Look at your friend – it can make you ____.",
-          "optionen": [
-            "feel more comfortable",
-            "finish more comfortable",
-            "stand up",
-            "breathe slowly"
+          "luecken": [
+            "feel more comfortable"
           ],
-          "richtig": "feel more comfortable",
           "saetze": [
             {
               "en": "Look at your friend – it can make you feel more comfortable.",
@@ -1594,13 +1664,9 @@
         },
         {
           "frage": "Always ____ before you start a new one.",
-          "optionen": [
-            "finish your sentence",
-            "make your sentence",
-            "shake your sentence",
-            "feel your sentence"
+          "luecken": [
+            "finish your sentence"
           ],
-          "richtig": "finish your sentence",
           "saetze": [
             {
               "en": "Always finish your sentence before you start a new one.",
@@ -1610,13 +1676,9 @@
         },
         {
           "frage": "Don't be embarrassed when you ____.",
-          "optionen": [
-            "make a mistake",
-            "finish a mistake",
-            "feel a mistake",
-            "shake a mistake"
+          "luecken": [
+            "make a mistake"
           ],
-          "richtig": "make a mistake",
           "saetze": [
             {
               "en": "Don't be embarrassed when you make a mistake.",
@@ -1626,13 +1688,9 @@
         },
         {
           "frage": "When you answer yes and no, nod or ____.",
-          "optionen": [
-            "shake your head",
-            "make your head",
-            "stand your head",
-            "finish your head"
+          "luecken": [
+            "shake your head"
           ],
-          "richtig": "shake your head",
           "saetze": [
             {
               "en": "When you answer yes and no, nod or shake your head.",
@@ -1643,20 +1701,25 @@
       ]
     },
     {
-      "id": "pa-6-show",
+      "id": "pa-6-kasten",
       "titel": "Setze die Wörter ein",
-      "typ": "auswahl",
-      "hinweis": "Put in the words: clap, wait, nod, smile, confident, calm, pick. Zwei Wörter brauchst du nicht.",
+      "typ": "wortkasten",
+      "hinweis": "Put in the words. Zwei Wörter brauchst du nicht.",
+      "woerter": [
+        "clap",
+        "wait",
+        "nod",
+        "smile",
+        "confident",
+        "calm",
+        "pick"
+      ],
       "aufgaben": [
         {
           "frage": "We hope you're happy and ____ when you watch our show.",
-          "optionen": [
-            "smile",
-            "pick",
-            "clap",
-            "wait"
+          "luecken": [
+            "smile"
           ],
-          "richtig": "smile",
           "saetze": [
             {
               "en": "We hope you're happy and smile when you watch our show.",
@@ -1666,13 +1729,9 @@
         },
         {
           "frage": "Please be quiet and ____ until the show finishes.",
-          "optionen": [
-            "calm",
-            "clap",
-            "nod",
-            "pick"
+          "luecken": [
+            "calm"
           ],
-          "richtig": "calm",
           "saetze": [
             {
               "en": "Please be quiet and calm until the show finishes.",
@@ -1682,13 +1741,9 @@
         },
         {
           "frage": "After the show, ____ until the lights go on.",
-          "optionen": [
-            "wait",
-            "calm",
-            "nod",
-            "confident"
+          "luecken": [
+            "wait"
           ],
-          "richtig": "wait",
           "saetze": [
             {
               "en": "After the show, wait until the lights go on.",
@@ -1698,13 +1753,9 @@
         },
         {
           "frage": "If there is popcorn on the ground, please ____ it up.",
-          "optionen": [
-            "pick",
-            "clap",
-            "wait",
-            "smile"
+          "luecken": [
+            "pick"
           ],
-          "richtig": "pick",
           "saetze": [
             {
               "en": "If there is popcorn on the ground, please pick it up.",
@@ -1714,13 +1765,9 @@
         },
         {
           "frage": "You liked the show? Then ____ your hands!",
-          "optionen": [
-            "clap",
-            "nod",
-            "pick",
-            "wait"
+          "luecken": [
+            "clap"
           ],
-          "richtig": "clap",
           "saetze": [
             {
               "en": "You liked the show? Then clap your hands!",
@@ -1731,20 +1778,30 @@
       ]
     },
     {
-      "id": "pa-7-definitionen",
+      "id": "pa-7-verbinden",
       "titel": "Wörter und ihre Erklärungen",
-      "typ": "auswahl",
-      "hinweis": "Match the words with their definitions: set, costumes, act, check, lighting, script. Welches Wort passt zur Erklärung?",
-      "aufgaben": [
+      "typ": "zuordnen",
+      "hinweis": "Match the words with their definitions. Tippe links ein Wort an und dann rechts die passende Erklärung.",
+      "links": [
+        "set",
+        "costumes",
+        "act",
+        "check",
+        "lighting",
+        "script"
+      ],
+      "rechts": [
+        "what you do when you are in a film or play",
+        "the text or lines that actors say",
+        "the place where they make a film",
+        "clothes that actors wear in a film or play",
+        "what you do when you make sure everything is right",
+        "the lamps on a film set or in a theatre"
+      ],
+      "paare": [
         {
-          "frage": "what you do when you are in a film or play",
-          "optionen": [
-            "act",
-            "check",
-            "set",
-            "script"
-          ],
-          "richtig": "act",
+          "links": "act",
+          "rechts": "what you do when you are in a film or play",
           "saetze": [
             {
               "en": "what you do when you are in a film or play: act",
@@ -1753,14 +1810,8 @@
           ]
         },
         {
-          "frage": "the text or lines that actors say",
-          "optionen": [
-            "script",
-            "set",
-            "lighting",
-            "costumes"
-          ],
-          "richtig": "script",
+          "links": "script",
+          "rechts": "the text or lines that actors say",
           "saetze": [
             {
               "en": "the text or lines that actors say: script",
@@ -1769,14 +1820,8 @@
           ]
         },
         {
-          "frage": "the place where they make a film",
-          "optionen": [
-            "set",
-            "script",
-            "check",
-            "lighting"
-          ],
-          "richtig": "set",
+          "links": "set",
+          "rechts": "the place where they make a film",
           "saetze": [
             {
               "en": "the place where they make a film: set",
@@ -1785,14 +1830,8 @@
           ]
         },
         {
-          "frage": "clothes that actors wear in a film or play",
-          "optionen": [
-            "costumes",
-            "lighting",
-            "set",
-            "act"
-          ],
-          "richtig": "costumes",
+          "links": "costumes",
+          "rechts": "clothes that actors wear in a film or play",
           "saetze": [
             {
               "en": "clothes that actors wear in a film or play: costumes",
@@ -1801,14 +1840,8 @@
           ]
         },
         {
-          "frage": "what you do when you make sure everything is right",
-          "optionen": [
-            "check",
-            "act",
-            "script",
-            "costumes"
-          ],
-          "richtig": "check",
+          "links": "check",
+          "rechts": "what you do when you make sure everything is right",
           "saetze": [
             {
               "en": "what you do when you make sure everything is right: check",
@@ -1817,14 +1850,8 @@
           ]
         },
         {
-          "frage": "the lamps on a film set or in a theatre",
-          "optionen": [
-            "lighting",
-            "set",
-            "costumes",
-            "check"
-          ],
-          "richtig": "lighting",
+          "links": "lighting",
+          "rechts": "the lamps on a film set or in a theatre",
           "saetze": [
             {
               "en": "the lamps on a film set or in a theatre: lighting",

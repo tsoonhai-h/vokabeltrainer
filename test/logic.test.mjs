@@ -126,18 +126,25 @@ test('Übungen in Lektion 3', () => {
 
 test('Fit für die Klassenarbeit: eigener Bereich in Lektion 3', () => {
   const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
-  assert.equal(l.testExercises.length, 11);
+  const raw = JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))).probearbeit;
+  assert.equal(l.testExercises.length, raw.length, 'keine Aufgabe verloren');
   const ids = new Set(l.exercises.map((u) => u.id));
   for (const u of l.testExercises) {
     assert.ok(!ids.has(u.id), 'nicht mit Übungen vermischt');
-    assert.equal(u.type, 'auswahl');
+    const r = raw.find((x) => x.id === u.id);
+    assert.equal(u.items.length, (r.aufgaben || r.paare).length, `${u.id}: keine Frage verloren`);
     for (const it of u.items) {
-      assert.ok(it.options.includes(it.answer));
-      assert.equal(new Set(it.options).size, it.options.length);
+      if (u.type === 'auswahl') assert.ok(it.options.includes(it.answer) && new Set(it.options).size === it.options.length);
+      if (u.type === 'wortkasten') assert.ok(it.gaps.every((g) => u.bank.includes(g)));
+      if (u.type === 'zuordnen') assert.ok(u.left.includes(it.prompt) && u.right.includes(it.answer));
       assert.ok(it.sentences.length && it.sentences.every((s) => s.en && s.de), 'Übersetzung fehlt');
     }
+    if (u.type === 'wortkasten') {
+      const used = u.items.flatMap((it) => it.gaps);
+      assert.equal(new Set(used).size, used.length, `${u.id}: jedes Wort nur einmal`);
+    }
   }
-  assert.equal(l.testExercises.reduce((n, u) => n + u.items.length, 0), 58);
+  assert.deepEqual(l.testExercises.map((u) => u.type).filter((t) => t !== 'auswahl').sort(), ['wortkasten', 'wortkasten', 'wortkasten', 'zuordnen', 'zuordnen']);
   assert.deepEqual(normalizeLesson('x', { woerter: [] }).testExercises, []);
 });
 

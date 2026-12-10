@@ -31,7 +31,36 @@ export function normalizeLesson(id, raw) {
 export function normalizeExercises(list) {
   if (!Array.isArray(list)) return [];
   const pair = (s) => ({ en: String(s.en || ''), de: String(s.de || '') });
-  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext'].includes(u.typ)).map((u) => ({
+  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext', 'wortkasten', 'zuordnen'].includes(u.typ)).map((u) => normalizeOne(u, pair))
+    .filter((u) => u.type === 'regel' ? u.rules.some((x) => x.examples.length) : u.items.length > 0);
+}
+
+/** Übungsarten, bei denen richtig/falsch gezählt wird. */
+export const SCORED_TYPES = ['auswahl', 'wortkasten', 'zuordnen'];
+
+function normalizeOne(u, pair) {
+  if (u.typ === 'zuordnen') {
+    const left = Array.isArray(u.links) ? u.links : [];
+    const right = Array.isArray(u.rechts) ? u.rechts : [];
+    return {
+      id: u.id, title: u.titel || u.id, type: 'zuordnen', hint: u.hinweis || '', note: u.merke || '',
+      rules: [], left, right,
+      items: (u.paare || []).filter((x) => left.includes(x.links) && right.includes(x.rechts))
+        .map((x) => ({ prompt: x.links, answer: x.rechts, word: '', image: '', points: [], options: [], sentences: (x.saetze || []).map(pair) })),
+    };
+  }
+  if (u.typ === 'wortkasten') {
+    const bank = Array.isArray(u.woerter) ? u.woerter : [];
+    return {
+      id: u.id, title: u.titel || u.id, type: 'wortkasten', hint: u.hinweis || '', note: u.merke || '',
+      rules: [], bank,
+      items: (u.aufgaben || []).map((a) => {
+        const gaps = Array.isArray(a.luecken) ? a.luecken : [];
+        return { prompt: a.frage || '', gaps, answer: gaps.join(' … '), word: a.wort || '', image: a.bild || '', points: [], options: [], sentences: (a.saetze || []).map(pair) };
+      }).filter((a) => a.gaps.length && a.gaps.every((g) => bank.includes(g)) && a.prompt.split('____').length - 1 === a.gaps.length),
+    };
+  }
+  return {
     id: u.id,
     title: u.titel || u.id,
     type: u.typ,
@@ -50,7 +79,7 @@ export function normalizeExercises(list) {
       answer: a.richtig || '',
       sentences: (a.saetze || []).map(pair),
     })).filter((a) => u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2)),
-  })).filter((u) => u.type === 'regel' ? u.rules.some((x) => x.examples.length) : u.items.length > 0);
+  };
 }
 
 /** Text für die Sprachausgabe aufbereiten (Pfeile und Striche als Pause). */

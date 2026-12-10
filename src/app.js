@@ -2,7 +2,7 @@ import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, shuffle,
   emptyProgress, repairProgress, isPinned, togglePin, recordQuizAnswer, awardMedals, pickReward,
   toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
-  recordExerciseResult,
+  recordExerciseResult, SCORED_TYPES,
 } from './logic.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
@@ -59,6 +59,11 @@ export function vokabeltrainer() {
     exAnswers: [], // [{ idx, right }] der laufenden Übung
     exBase: null, // ganze Übung, wenn nur die falschen geübt werden
     exLast: null, // Ergebnis für den Ergebnis-Bildschirm
+    exFill: [], // Wörterkasten: [{ picked, right }] je Lücke der aktuellen Frage
+    exGone: [], // Wörterkasten: schon richtig benutzte Wörter
+    zSel: null, // Verbinden: gewähltes Wort links
+    zLinks: {}, // Verbinden: links → rechts
+    zChecked: false,
     exResult: '', // Rückseite schon einmal gesehen → Antwort-Knöpfe zeigen
     dir: 'en', // en = Englisch → Deutsch, de = Deutsch → Englisch
     options: [],
@@ -129,7 +134,7 @@ export function vokabeltrainer() {
       return '';
     },
     get counter() {
-      if (this.screen === 'exercise' && this.exercise && this.exercise.items.length > 1) return `${this.exItem + 1} / ${this.exercise.items.length}`;
+      if (this.screen === 'exercise' && this.exercise && this.exercise.type !== 'zuordnen' && this.exercise.items.length > 1) return `${this.exItem + 1} / ${this.exercise.items.length}`;
       if (['cards', 'quiz', 'gap'].includes(this.screen) && this.session.length) return `${this.index + 1} / ${this.session.length}`;
       return '';
     },
@@ -296,7 +301,7 @@ export function vokabeltrainer() {
     },
     openExercise(u, onlyWrong = false) {
       const sc = this.scoreOf(u);
-      if (onlyWrong && sc && sc.wrong.length) {
+      if (onlyWrong && sc && sc.wrong.length && u.type !== 'zuordnen') {
         this.exBase = u;
         this.exercise = { ...u, items: sc.wrong.map((i) => ({ ...u.items[i], idx: i })).filter((it) => it.prompt !== undefined) };
       } else {
@@ -304,6 +309,10 @@ export function vokabeltrainer() {
         this.exercise = { ...u, items: u.items.map((it, i) => ({ ...it, idx: i })) };
       }
       this.exAnswers = [];
+      this.exGone = []; // Wörterkasten: am Anfang sind alle Wörter da
+      this.zSel = null;
+      this.zLinks = {};
+      this.zChecked = false;
       this.exItem = 0;
       this.exScore = 0;
       this.exResult = '';
@@ -316,6 +325,7 @@ export function vokabeltrainer() {
     prepareExItem() {
       this.exPicked = null;
       this.exReveal = false;
+      this.exFill = this.exCurrent && this.exCurrent.gaps ? this.exCurrent.gaps.map(() => null) : [];
       const it = this.exCurrent;
       this.exOptions = it && it.options.length ? shuffle(it.options) : [];
     },
@@ -333,6 +343,86 @@ export function vokabeltrainer() {
       this.exAnswers.push({ idx: this.exCurrent.idx, right, item: this.exCurrent, picked: o });
       const s = this.exCurrent.sentences[0];
       if (s) this.speakText(s.en);
+    },
+    // ---------- Wörterkasten
+    get exBank() {
+      if (!this.exercise) return [];
+      const now = this.exFill.filter((f) => f && f.right).map((f) => f.picked);
+      return this.exercise.bank.filter((w) => !this.exGone.includes(w) && !now.includes(w));
+    },
+    get exGapIndex() {
+      return this.exFill.indexOf(null);
+    },
+    get exPromptPieces() {
+      // Satz in Text und Lücken zerlegen: [{ text }, { gap: 0 }, { text }, …]
+      const parts = (this.exCurrent ? this.exCurrent.prompt : '').split('____');
+      const out = [];
+      parts.forEach((t, i) => { if (t) out.push({ text: t }); if (i < parts.length - 1) out.push({ gap: i }); });
+      return out;
+    },
+    bankPick(w) {
+      const gi = this.exGapIndex;
+      if (gi < 0 || this.exPicked !== null) return;
+      const it = this.exCurrent;
+      const right = w === it.gaps[gi];
+      this.exFill = this.exFill.map((f, i) => (i === gi ? { picked: w, right } : f));
+      if (this.exFill.includes(null)) return;
+      // alle Lücken gefüllt → Frage auswerten
+      const allRight = this.exFill.every((f) => f.right);
+      this.exPicked = this.exFill.map((f) => f.picked).join(' … ');
+      this.exReveal = true;
+      if (allRight) this.exScore += 1;
+      this.exGone = [...this.exGone, ...this.exFill.filter((f) => f.right).map((f) => f.picked)];
+      this.exAnswers.push({ idx: it.idx, right: allRight, item: it, picked: this.exPicked });
+      if (it.sentences[0]) this.speakText(it.sentences[0].en);
+    },
+    // ---------- Verbinden
+    zNum(l) {
+      return this.exercise.left.indexOf(l) + 1;
+    },
+    zLeftOf(r) {
+      return Object.keys(this.zLinks).find((l) => this.zLinks[l] === r) || null;
+    },
+    zTapLeft(l) {
+      if (this.zChecked) return;
+      this.zSel = this.zSel === l ? null : l;
+    },
+    zTapRight(r) {
+      if (this.zChecked) return;
+      const links = { ...this.zLinks };
+      const prev = this.zLeftOf(r);
+      if (!this.zSel) {
+        if (prev) delete links[prev]; // ohne Auswahl: Verbindung lösen
+        this.zLinks = links;
+        return;
+      }
+      if (prev) delete links[prev];
+      links[this.zSel] = r;
+      this.zLinks = links;
+      this.zSel = null;
+    },
+    get zReady() {
+      return this.exercise && this.exercise.right.every((r) => this.zLeftOf(r));
+    },
+    zLeftState(l) {
+      if (!this.zChecked) return this.zSel === l ? 'sel' : (this.zLinks[l] ? 'linked' : 'idle');
+      const pair = this.exercise.items.find((it) => it.prompt === l);
+      if (!this.zLinks[l]) return pair ? 'wrong' : 'idle';
+      return pair && pair.answer === this.zLinks[l] ? 'right' : 'wrong';
+    },
+    zRightState(r) {
+      const l = this.zLeftOf(r);
+      if (!this.zChecked) return l ? 'linked' : 'idle';
+      return l && this.zLeftState(l) === 'right' ? 'right' : 'wrong';
+    },
+    zCheck() {
+      if (!this.zReady || this.zChecked) return;
+      this.zChecked = true;
+      this.exercise.items.forEach((it) => {
+        const right = this.zLinks[it.prompt] === it.answer;
+        if (right) this.exScore += 1;
+        this.exAnswers.push({ idx: it.idx, right, item: { ...it, answer: `${it.prompt} – ${it.answer}` }, picked: `${it.prompt} – ${this.zLinks[it.prompt] || '?'}` });
+      });
     },
     exState(o) {
       if (this.exPicked === null) return 'idle';
@@ -353,7 +443,7 @@ export function vokabeltrainer() {
     },
     finishExercise() {
       const u = this.exercise;
-      if (u.type !== 'auswahl') {
+      if (!SCORED_TYPES.includes(u.type)) {
         if (!this.exerciseDone(u)) this.setProgress({ ...this.progress, exercisesDone: [...this.progress.exercisesDone, u.id] });
         this.exResult = `${u.title}: geschafft`;
         this.go('exercises');
@@ -383,7 +473,10 @@ export function vokabeltrainer() {
     },
     isPerfect(u) {
       const sc = this.scoreOf(u);
-      return u.type === 'auswahl' ? !!sc && sc.wrong.length === 0 : this.exerciseDone(u);
+      return SCORED_TYPES.includes(u.type) ? !!sc && sc.wrong.length === 0 : this.exerciseDone(u);
+    },
+    isScored(u) {
+      return SCORED_TYPES.includes(u.type);
     },
     exListState(u) {
       // Haken nur, wenn alles richtig (Klassenarbeit) bzw. erledigt (Übungen)
