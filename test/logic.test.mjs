@@ -144,7 +144,7 @@ test('Fit für die Klassenarbeit: eigener Bereich in Lektion 3', () => {
       assert.equal(new Set(used).size, used.length, `${u.id}: jedes Wort nur einmal`);
     }
   }
-  assert.deepEqual(l.testExercises.map((u) => u.type).filter((t) => t !== 'auswahl').sort(), ['wortkasten', 'wortkasten', 'wortkasten', 'zuordnen', 'zuordnen']);
+  assert.deepEqual(l.testExercises.map((u) => u.type).filter((t) => t !== 'auswahl').sort(), ['schreiben', 'wortkasten', 'wortkasten', 'wortkasten', 'zuordnen', 'zuordnen']);
   assert.deepEqual(normalizeLesson('x', { woerter: [] }).testExercises, []);
 });
 
@@ -165,4 +165,16 @@ test('Beispielsatz mit Übersetzung beim Verbinden', () => {
   const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
   const z = l.testExercises.find((u) => u.id === 'pa-5-verbinden');
   assert.ok(z.example.en.includes('feel nervous') && z.example.de);
+});
+
+test('Schreiben: Antwort prüfen ohne Vorschläge', async () => {
+  const { typedMatches } = await import('../src/logic.js');
+  assert.ok(typedMatches(' Trousers ', 'trousers'));
+  assert.ok(typedMatches('scarf.', 'scarf'));
+  assert.ok(!typedMatches('trousres', 'trousers'));
+  assert.ok(!typedMatches('', 'dress'));
+  const l = normalizeLesson('lektion-3', JSON.parse(readFileSync(new URL('../public/lektion-3.json', import.meta.url))));
+  const u = l.testExercises.find((x) => x.type === 'schreiben');
+  assert.equal(u.items.length, 6);
+  assert.ok(u.items.every((it) => it.answer && it.image && it.options.length === 0));
 });

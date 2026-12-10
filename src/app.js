@@ -2,7 +2,7 @@ import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, shuffle,
   emptyProgress, repairProgress, isPinned, togglePin, recordQuizAnswer, awardMedals, pickReward,
   toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
-  recordExerciseResult, SCORED_TYPES,
+  recordExerciseResult, SCORED_TYPES, typedMatches,
 } from './logic.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
@@ -59,6 +59,7 @@ export function vokabeltrainer() {
     exAnswers: [], // [{ idx, right }] der laufenden Übung
     exBase: null, // ganze Übung, wenn nur die falschen geübt werden
     exLast: null, // Ergebnis für den Ergebnis-Bildschirm
+    exTyped: '', // Schreiben: was eingetippt wurde
     exFill: [], // Wörterkasten: [{ picked, right }] je Lücke der aktuellen Frage
     exGone: [], // Wörterkasten: schon richtig benutzte Wörter
     zSel: null, // Verbinden: gewähltes Wort links
@@ -325,6 +326,7 @@ export function vokabeltrainer() {
     prepareExItem() {
       this.exPicked = null;
       this.exReveal = false;
+      this.exTyped = '';
       this.exFill = this.exCurrent && this.exCurrent.gaps ? this.exCurrent.gaps.map(() => null) : [];
       const it = this.exCurrent;
       this.exOptions = it && it.options.length ? shuffle(it.options) : [];
@@ -343,6 +345,20 @@ export function vokabeltrainer() {
       this.exAnswers.push({ idx: this.exCurrent.idx, right, item: this.exCurrent, picked: o });
       const s = this.exCurrent.sentences[0];
       if (s) this.speakText(s.en);
+    },
+    // ---------- Schreiben
+    exCheckTyped() {
+      if (this.exPicked !== null || !this.exTyped.trim()) return;
+      const it = this.exCurrent;
+      const right = typedMatches(this.exTyped, it.answer);
+      this.exPicked = this.exTyped.trim();
+      this.exReveal = true;
+      if (right) this.exScore += 1;
+      this.exAnswers.push({ idx: it.idx, right, item: it, picked: this.exPicked });
+      if (it.sentences[0]) this.speakText(it.sentences[0].en);
+    },
+    get exTypedRight() {
+      return this.exPicked !== null && typedMatches(this.exPicked, this.exCurrent.answer);
     },
     // ---------- Wörterkasten
     get exBank() {

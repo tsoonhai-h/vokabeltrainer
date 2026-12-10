@@ -343,7 +343,7 @@
         <span class="flex min-w-0 flex-1 flex-col">
           <span class="text-[16px] leading-snug font-extrabold" x-text="u.title"></span>
           <template x-if="!isScored(u) || !scoreOf(u)">
-            <span class="text-sm font-bold text-muted" x-text="u.type === 'regel' ? 'Regeln lesen und anhören' : (u.type === 'auswahl' ? `${u.items.length} Fragen zum Auswählen` : (u.type === 'wortkasten' ? `${u.items.length} Sätze mit Wörterkasten` : (u.type === 'zuordnen' ? `${u.items.length} Paare verbinden` : 'Selbst überlegen, dann Lösung ansehen')))"></span>
+            <span class="text-sm font-bold text-muted" x-text="u.type === 'regel' ? 'Regeln lesen und anhören' : (u.type === 'auswahl' ? `${u.items.length} Fragen zum Auswählen` : (u.type === 'wortkasten' ? `${u.items.length} Sätze mit Wörterkasten` : (u.type === 'zuordnen' ? `${u.items.length} Paare verbinden` : (u.type === 'schreiben' ? `${u.items.length} Wörter selbst schreiben` : 'Selbst überlegen, dann Lösung ansehen'))))"></span>
           </template>
           <template x-if="isScored(u) && scoreOf(u)">
             <span class="flex flex-wrap items-center gap-x-2 text-sm font-extrabold">
@@ -481,6 +481,47 @@
             </div>
           </div>
         </template>
+            <button type="button" @click="exNext()" class="h-14 rounded-2xl bg-brand text-lg font-black text-white" x-text="exIsLast ? 'Fertig' : 'Weiter'"></button>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <!-- Schreiben -->
+    <template x-if="exercise.type === 'schreiben' && exCurrent">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-2 rounded-[28px] bg-white p-5 shadow-[0_6px_20px_rgba(23,32,51,0.06)]">
+          <template x-if="exCurrent.image">
+            <p class="text-center text-[64px] leading-none" x-text="exCurrent.image" aria-hidden="true"></p>
+          </template>
+          <p class="text-[22px] leading-snug font-extrabold">
+            <span x-text="exPromptParts.pre"></span><template x-if="exPromptParts.gap"><span class="mx-0.5 inline-block min-w-16 border-b-[3px] px-1 text-center align-baseline"
+              :class="exPicked === null ? 'border-brand' : (exTypedRight ? 'border-brand text-brand-dark' : 'border-warm text-warm-dark')"
+              x-text="exPicked === null ? '\u00a0' : exCurrent.answer"></span></template><span x-text="exPromptParts.post"></span>
+          </p>
+        </div>
+        <form @submit.prevent="exCheckTyped()" class="flex gap-2">
+          <input type="text" x-model="exTyped" :disabled="exPicked !== null" placeholder="Wort schreiben …"
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
+            class="h-14 min-w-0 flex-1 rounded-2xl border-[3px] bg-white px-4 text-[20px] font-extrabold outline-none focus:border-brand"
+            :class="exPicked === null ? 'border-line' : (exTypedRight ? 'border-brand bg-brand-soft' : 'border-warm bg-warm-soft line-through')">
+          <template x-if="exPicked === null">
+            <button type="submit" :disabled="!exTyped.trim()" class="h-14 rounded-2xl bg-brand px-5 text-lg font-black text-white disabled:opacity-40">Prüfen</button>
+          </template>
+        </form>
+        <template x-if="exPicked !== null">
+          <div class="flex flex-col gap-2.5">
+            <p class="text-center text-base font-extrabold" :class="exTypedRight ? 'text-brand-dark' : 'text-warm-dark'"
+              x-text="exTypedRight ? 'Super, richtig geschrieben!' : `Richtig geschrieben: ${exCurrent.answer}`"></p>
+            <template x-for="(s, si) in exCurrent.sentences" :key="si">
+              <div class="flex items-start gap-2.5 rounded-2xl bg-white px-3 py-2.5">
+                <button type="button" @click.stop="speakText(s.en)" aria-label="Vorlesen" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[16px] leading-snug font-extrabold" x-text="s.en"></p>
+                  <p class="text-[15px] leading-snug text-muted" x-text="s.de"></p>
+                </div>
+              </div>
+            </template>
             <button type="button" @click="exNext()" class="h-14 rounded-2xl bg-brand text-lg font-black text-white" x-text="exIsLast ? 'Fertig' : 'Weiter'"></button>
           </div>
         </template>

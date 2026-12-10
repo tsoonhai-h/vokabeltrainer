@@ -1937,19 +1937,13 @@
       ]
     },
     {
-      "id": "pa-9-brief",
+      "id": "pa-9-schreiben",
       "titel": "Ellas Brief: Wörter für die Bilder",
-      "typ": "auswahl",
-      "hinweis": "Ella schreibt Anne von den Kostümen für das Schultheater. Welches Wort passt zum Bild?",
+      "typ": "schreiben",
+      "hinweis": "Ella schreibt Anne von den Kostümen für das Schultheater. Schreib das Wort zum Bild – ohne Vorschläge, wie in der Arbeit.",
       "aufgaben": [
         {
           "frage": "I have the most beautiful ____. It's yellow …",
-          "optionen": [
-            "dress",
-            "skirt",
-            "coat",
-            "scarf"
-          ],
           "richtig": "dress",
           "saetze": [
             {
@@ -1961,12 +1955,6 @@
         },
         {
           "frage": "… and comes with a nice ____.",
-          "optionen": [
-            "scarf",
-            "gloves",
-            "bag",
-            "shirt"
-          ],
           "richtig": "scarf",
           "saetze": [
             {
@@ -1978,12 +1966,6 @@
         },
         {
           "frage": "Aidan is not happy with his costume. He got some blue ____ …",
-          "optionen": [
-            "trousers",
-            "socks",
-            "shoes",
-            "gloves"
-          ],
           "richtig": "trousers",
           "saetze": [
             {
@@ -1995,12 +1977,6 @@
         },
         {
           "frage": "… and a green ____.",
-          "optionen": [
-            "jacket",
-            "dress",
-            "skirt",
-            "scarf"
-          ],
           "richtig": "jacket",
           "saetze": [
             {
@@ -2012,12 +1988,6 @@
         },
         {
           "frage": "The worst thing for me is that I have to wear a heavy ____. It's really hot.",
-          "optionen": [
-            "coat",
-            "T-shirt",
-            "skirt",
-            "bag"
-          ],
           "richtig": "coat",
           "saetze": [
             {
@@ -2029,12 +1999,6 @@
         },
         {
           "frage": "Now I want to find some ____ for my nice dress. Can you help me?",
-          "optionen": [
-            "shoes",
-            "trousers",
-            "gloves",
-            "jeans"
-          ],
           "richtig": "shoes",
           "saetze": [
             {

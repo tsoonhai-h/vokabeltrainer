@@ -31,12 +31,18 @@ export function normalizeLesson(id, raw) {
 export function normalizeExercises(list) {
   if (!Array.isArray(list)) return [];
   const pair = (s) => ({ en: String(s.en || ''), de: String(s.de || '') });
-  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext', 'wortkasten', 'zuordnen'].includes(u.typ)).map((u) => normalizeOne(u, pair))
+  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext', 'wortkasten', 'zuordnen', 'schreiben'].includes(u.typ)).map((u) => normalizeOne(u, pair))
     .filter((u) => u.type === 'regel' ? u.rules.some((x) => x.examples.length) : u.items.length > 0);
 }
 
 /** Übungsarten, bei denen richtig/falsch gezählt wird. */
-export const SCORED_TYPES = ['auswahl', 'wortkasten', 'zuordnen'];
+export const SCORED_TYPES = ['auswahl', 'wortkasten', 'zuordnen', 'schreiben'];
+
+/** Geschriebene Antwort prüfen: Groß/klein, Leerzeichen und Satzzeichen am Ende egal. */
+export function typedMatches(typed, answer) {
+  const n = (x) => String(x || '').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?,;:]+$/, '').trim();
+  return n(typed) !== '' && n(typed) === n(answer);
+}
 
 function normalizeOne(u, pair) {
   if (u.typ === 'zuordnen') {
@@ -78,7 +84,7 @@ function normalizeOne(u, pair) {
       options: Array.isArray(a.optionen) ? a.optionen : [],
       answer: a.richtig || '',
       sentences: (a.saetze || []).map(pair),
-    })).filter((a) => u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2)),
+    })).filter((a) => (u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2)) && (u.typ !== 'schreiben' || a.answer)),
   };
 }
 
