@@ -204,7 +204,7 @@ test('Musiktest: Aufgaben nach der Checkliste', async () => {
     assert.equal(u.items.length, r.aufgaben.length, `${u.id}: keine Frage verloren`);
     assert.ok(u.section, `${u.id}: Abschnitt fehlt`);
     if (u.drawing) {
-      assert.ok(existsSync(new URL(`../public/${u.drawing.file}`, import.meta.url)));
+      assert.ok(existsSync(new URL(`../public/${u.drawing.file.split('?')[0]}`, import.meta.url)));
       for (const it of u.items) assert.ok(u.drawing.points[it.point], `${u.id}: Punkt ${it.point}`);
     }
     for (const it of u.items) {

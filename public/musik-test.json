@@ -12,7 +12,7 @@
       "typ": "wortkasten",
       "hinweis": "Welches Teil zeigt der orange Punkt? Tippe den Namen im Wörterkasten an.",
       "zeichnung": {
-        "datei": "musik/trompete.svg",
+        "datei": "musik/trompete.svg?v=a36b4b0f",
         "punkte": {
           "Mundstück": [
             5.0,
@@ -136,7 +136,7 @@
       "typ": "schreiben",
       "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das der orange Punkt zeigt.",
       "zeichnung": {
-        "datei": "musik/trompete.svg",
+        "datei": "musik/trompete.svg?v=a36b4b0f",
         "punkte": {
           "Mundstück": [
             5.0,
@@ -250,7 +250,7 @@
       "typ": "wortkasten",
       "hinweis": "Welches Teil zeigt der orange Punkt? Tippe den Namen im Wörterkasten an.",
       "zeichnung": {
-        "datei": "musik/geige.svg",
+        "datei": "musik/geige.svg?v=760023ce",
         "punkte": {
           "Schnecke": [
             50.0,
@@ -428,7 +428,7 @@
       "typ": "schreiben",
       "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das der orange Punkt zeigt.",
       "zeichnung": {
-        "datei": "musik/geige.svg",
+        "datei": "musik/geige.svg?v=760023ce",
         "punkte": {
           "Schnecke": [
             50.0,
