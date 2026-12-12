@@ -276,7 +276,7 @@
       "typ": "wortkasten",
       "hinweis": "Wie heißt das Teil, auf das die Linie zeigt? Tippe den Namen im Wörterkasten an.",
       "zeichnung": {
-        "datei": "musik/geige.svg?v=75fb943b",
+        "datei": "musik/geige.svg?v=84a892d6",
         "ansicht": "-205 0 730 780",
         "punkte": {
           "Schnecke": [
@@ -322,10 +322,10 @@
             566
           ],
           "Steg": [
-            160,
+            200,
             612,
             320,
-            626
+            640
           ],
           "Saitenhalter": [
             160,
@@ -473,7 +473,7 @@
       "typ": "schreiben",
       "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das die Linie zeigt.",
       "zeichnung": {
-        "datei": "musik/geige.svg?v=75fb943b",
+        "datei": "musik/geige.svg?v=84a892d6",
         "ansicht": "-205 0 730 780",
         "punkte": {
           "Schnecke": [
@@ -519,10 +519,10 @@
             566
           ],
           "Steg": [
-            160,
+            200,
             612,
             320,
-            626
+            640
           ],
           "Saitenhalter": [
             160,
