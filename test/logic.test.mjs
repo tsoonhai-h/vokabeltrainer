@@ -178,3 +178,15 @@ test('Schreiben: Antwort prüfen ohne Vorschläge', async () => {
   assert.equal(u.items.length, 6);
   assert.ok(u.items.every((it) => it.answer && it.image && it.options.length === 0));
 });
+
+test('Fächer: neues und altes Format von lektionen.json', async () => {
+  const { normalizeIndex } = await import('../src/logic.js');
+  const f = normalizeIndex(JSON.parse(readFileSync(new URL('../public/lektionen.json', import.meta.url))));
+  assert.equal(f[0].id, 'englisch');
+  assert.deepEqual(f[0].entries.map((e) => e.id), ['lektion-3', 'seite-248', 'lektion-1']);
+  assert.ok(f.some((x) => x.id === 'musik'));
+  const old = normalizeIndex({ lektionen: [{ id: 'a', datei: 'a.json' }] });
+  assert.equal(old.length, 1);
+  assert.equal(old[0].name, 'Englisch');
+  assert.equal(old[0].lang, 'en-GB');
+});

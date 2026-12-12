@@ -36,13 +36,37 @@
     </div>
   </template>
 
-  <!-- ===== Start: alle Lektionen ===== -->
+  <!-- ===== Start: Fächer ===== -->
   <section x-show="screen === 'start'" class="flex flex-col gap-4 px-6 pt-[calc(env(safe-area-inset-top)+28px)] pb-6">
     <h1 class="text-3xl font-black">Hallo!</h1>
-    <p class="text-[15px] font-extrabold text-muted">Meine Lektionen</p>
-    <p x-show="loading" class="text-muted">Lade Lektionen …</p>
+    <p class="text-[15px] font-extrabold text-muted">Meine Fächer</p>
+    <p x-show="loading" class="text-muted">Lade Fächer …</p>
     <p x-show="error" x-text="error" class="rounded-2xl bg-warm-soft p-4 font-bold text-warm-dark"></p>
-    <template x-for="l in lessons" :key="l.id">
+    <template x-for="f in subjects" :key="f.id">
+      <button type="button" @click="openSubject(f)" class="flex items-center gap-4 rounded-2xl bg-white p-5 text-left shadow-sm">
+        <span class="w-12 text-center text-[40px] leading-none" x-text="f.emoji"></span>
+        <span class="flex min-w-0 flex-1 flex-col gap-1">
+          <span class="truncate text-xl font-black" x-text="f.name"></span>
+          <span class="flex flex-wrap items-center gap-1.5 text-sm font-bold text-muted">
+            <span x-text="f.lessons.length === 0 ? 'Noch keine Lektion' : (f.lessons.length === 1 ? '1 Lektion' : `${f.lessons.length} Lektionen`)"></span>
+            <template x-if="pinCountOfSubject(f) > 0">
+              <span class="flex items-center gap-1 text-warm-dark">·
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#C2560C" stroke="#C2560C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+                <span x-text="`${pinCountOfSubject(f)} nochmal üben`"></span>
+              </span>
+            </template>
+          </span>
+        </span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </template>
+  </section>
+
+  <!-- ===== Fach: alle Lektionen ===== -->
+  <template x-if="screen === 'subject' && subject">
+  <section class="flex flex-col gap-4 px-6 pt-4 pb-6">
+    <p x-show="!subject.lessons.length" class="rounded-2xl bg-white p-4 font-bold text-muted">Hier kommen bald Lektionen.</p>
+    <template x-for="l in subject.lessons" :key="l.id">
       <button type="button" @click="openLesson(l)" class="flex items-center gap-3 rounded-2xl bg-white p-4 text-left shadow-sm">
         <span class="w-10 text-center text-3xl" x-text="l.emoji"></span>
         <span class="flex min-w-0 flex-1 flex-col gap-1">
@@ -66,6 +90,7 @@
       </button>
     </template>
   </section>
+  </template>
 
   <!-- ===== Lektion ===== -->
   <template x-if="lesson">

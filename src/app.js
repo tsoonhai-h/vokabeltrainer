@@ -2,7 +2,7 @@ import {
   normalizeLesson, splitParts, partRange, speakText, quizOptions, shuffle,
   emptyProgress, repairProgress, isPinned, togglePin, recordQuizAnswer, awardMedals, pickReward,
   toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
-  recordExerciseResult, SCORED_TYPES, typedMatches,
+  recordExerciseResult, SCORED_TYPES, typedMatches, normalizeIndex,
 } from './logic.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
@@ -34,10 +34,12 @@ async function fetchJson(path) {
 export function vokabeltrainer() {
   return {
     // ---------- Zustand
-    screen: 'start', // start | lesson | cards | quiz | done | medal | list | pins
+    screen: 'start', // start | subject | lesson | cards | quiz | done | medal | list | pins
     loading: true,
     error: '',
     lessons: [],
+    subjects: [], // Fächer: { id, name, emoji, lang, lessons }
+    subject: null,
     rewards: [],
     store: {},
     lesson: null,
@@ -86,16 +88,20 @@ export function vokabeltrainer() {
           fetchJson('belohnungen.json').catch(() => ({ belohnungen: [] })),
         ]);
         this.rewards = rewards.belohnungen || [];
-        const entries = index.lektionen || [];
-        const loaded = await Promise.all(entries.map(async (e) => {
-          try {
-            return normalizeLesson(e.id, await fetchJson(e.datei));
-          } catch {
-            return null;
-          }
+        const subjects = normalizeIndex(index);
+        this.subjects = await Promise.all(subjects.map(async (f) => {
+          const loaded = await Promise.all(f.entries.map(async (e) => {
+            try {
+              const l = normalizeLesson(e.id, await fetchJson(e.datei));
+              return { ...l, lang: l.lang || f.lang, subjectId: f.id };
+            } catch {
+              return null;
+            }
+          }));
+          return { id: f.id, name: f.name, emoji: f.emoji, lang: f.lang, lessons: loaded.filter(Boolean) };
         }));
-        this.lessons = loaded.filter(Boolean);
-        if (this.lessons.length === 0) this.error = 'Noch keine Lektion gefunden.';
+        this.lessons = this.subjects.flatMap((f) => f.lessons);
+        if (this.subjects.length === 0) this.error = 'Noch kein Fach gefunden.';
       } catch (err) {
         this.error = 'Die Lektionen konnten nicht geladen werden. Bitte Seite neu laden.';
       }
@@ -120,9 +126,20 @@ export function vokabeltrainer() {
       window.scrollTo(0, 0);
     },
     back() {
-      if (this.screen === 'lesson') this.go('start');
+      if (this.screen === 'subject') this.go('start');
+      else if (this.screen === 'lesson') this.go(this.subject ? 'subject' : 'start');
       else if (this.screen === 'exercise' || this.screen === 'exresult') this.go('exercises');
       else this.go('lesson');
+    },
+    openSubject(f) {
+      this.subject = f;
+      this.go('subject');
+    },
+    pinCountOfSubject(f) {
+      return f.lessons.reduce((n, l) => n + this.pinCountOf(l), 0);
+    },
+    get lang() {
+      return (this.lesson && this.lesson.lang) || (this.subject && this.subject.lang) || 'en-GB';
     },
     openLesson(lesson) {
       this.lesson = lesson;
@@ -130,6 +147,7 @@ export function vokabeltrainer() {
     },
     get subtitle() {
       if (!this.lesson) return '';
+      if (this.screen === 'lesson') return this.subject ? this.subject.name : '';
       if (['cards', 'quiz', 'gap'].includes(this.screen)) return `${this.lesson.name} · ${this.sessionLabel}`;
       if (['done', 'medal', 'list', 'pins', 'exercises', 'exercise', 'exresult'].includes(this.screen)) return this.lesson.name;
       return '';
@@ -141,7 +159,7 @@ export function vokabeltrainer() {
     },
     get title() {
       if (this.screen === 'exercise' || this.screen === 'exresult') return this.exercise?.title || 'Übung';
-      const t = { exercises: this.exSet === 'probe' ? 'Fit für die Klassenarbeit' : 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
+      const t = { subject: this.subject?.name || '', exercises: this.exSet === 'probe' ? 'Fit für die Klassenarbeit' : 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
       return this.screen === 'lesson' ? this.lesson?.name : t[this.screen] || '';
     },
 
@@ -203,7 +221,7 @@ export function vokabeltrainer() {
       if (!word) return;
       try {
         const u = new SpeechSynthesisUtterance(speakText(word.en));
-        u.lang = 'en-GB';
+        u.lang = this.lang;
         u.rate = 0.85;
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(u);
@@ -505,7 +523,7 @@ export function vokabeltrainer() {
     speakText(text) {
       try {
         const u = new SpeechSynthesisUtterance(speakableText(text));
-        u.lang = 'en-GB';
+        u.lang = this.lang;
         u.rate = 0.85;
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(u);
@@ -521,7 +539,7 @@ export function vokabeltrainer() {
       if (!word || !word.gap) return;
       try {
         const u = new SpeechSynthesisUtterance(word.example);
-        u.lang = 'en-GB';
+        u.lang = this.lang;
         u.rate = 0.85;
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(u);

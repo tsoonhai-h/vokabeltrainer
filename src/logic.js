@@ -20,11 +20,29 @@ export function normalizeLesson(id, raw) {
     id,
     name: raw.name || id,
     emoji: raw.emoji || '📘',
+    lang: raw.sprache || '',
     reward: typeof raw.belohnung === 'string' ? { bild: '🏆', text: raw.belohnung } : (raw.belohnung || null),
     words,
     exercises: normalizeExercises(raw.uebungen),
     testExercises: normalizeExercises(raw.probearbeit),
   };
+}
+
+/**
+ * lektionen.json lesen: Fächer mit ihren Lektionen.
+ * Das alte Format ({ lektionen: [...] }) wird als Fach „Englisch“ gelesen.
+ */
+export function normalizeIndex(index) {
+  const raw = index && Array.isArray(index.faecher)
+    ? index.faecher
+    : [{ id: 'englisch', name: 'Englisch', emoji: '🇬🇧', sprache: 'en-GB', lektionen: (index && index.lektionen) || [] }];
+  return raw.filter((f) => f && f.id).map((f) => ({
+    id: f.id,
+    name: f.name || f.id,
+    emoji: f.emoji || '📚',
+    lang: f.sprache || 'en-GB',
+    entries: (Array.isArray(f.lektionen) ? f.lektionen : []).filter((e) => e && e.id && e.datei),
+  }));
 }
 
 /** Übungen aus der Lektionsdatei (Regeln, Auswahl, freie Aufgaben). */
