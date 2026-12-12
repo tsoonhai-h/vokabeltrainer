@@ -4,7 +4,7 @@ import {
   toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
   recordExerciseResult, SCORED_TYPES, typedMatches, normalizeIndex,
 } from './logic.js';
-import { staffSvg, noteIndex, NOTE_NAMES } from './staff.js';
+import { staffSvg, noteIndex, NOTE_NAMES, labelSvg } from './staff.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
 
@@ -421,12 +421,18 @@ export function vokabeltrainer() {
       return this.exPicked !== null && this.exCurrent && noteIndex(this.exPicked) === noteIndex(this.exCurrent.answer);
     },
     get exMarker() {
-      // Punkt auf der Zeichnung für die aktuelle Frage
+      // Beschriftungslinie auf der Zeichnung für die aktuelle Frage
       const d = this.exercise && this.exercise.drawing;
       const it = this.exCurrent;
-      if (!d || !it || !it.point || !d.points[it.point]) return null;
-      const [x, y] = d.points[it.point];
-      return { left: `${x}%`, top: `${y}%` };
+      if (!d || !it || !it.point || !d.points[it.point]) return '';
+      const p = d.points[it.point];
+      if (p.length < 4) return '';
+      let state = 'open';
+      if (this.exPicked !== null) {
+        const right = this.exercise.type === 'schreiben' ? this.exTypedRight : this.exFill.every((f) => f && f.right);
+        state = right ? 'right' : 'wrong';
+      }
+      return labelSvg(d.view, p, this.exPicked === null ? '' : it.point, state);
     },
     // ---------- Wörterkasten
     get exBank() {

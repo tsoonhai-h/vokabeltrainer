@@ -65,7 +65,7 @@ function withCommon(ex, u) {
     ...ex,
     section: u.abschnitt || '',
     fixed: !!u.fest,
-    drawing: z ? { file: z.datei, points: z.punkte || {} } : null,
+    drawing: z ? { file: z.datei, view: z.ansicht || '0 0 100 100', points: z.punkte || {} } : null,
   };
 }
 

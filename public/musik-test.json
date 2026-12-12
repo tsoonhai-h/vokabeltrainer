@@ -10,33 +10,46 @@
       "titel": "Trompete beschriften",
       "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
       "typ": "wortkasten",
-      "hinweis": "Welches Teil zeigt der orange Punkt? Tippe den Namen im Wörterkasten an.",
+      "hinweis": "Wie heißt das Teil, auf das die Linie zeigt? Tippe den Namen im Wörterkasten an.",
       "zeichnung": {
-        "datei": "musik/trompete.svg?v=a36b4b0f",
+        "datei": "musik/trompete.svg?v=60d91dd7",
+        "ansicht": "0 -50 800 390",
         "punkte": {
           "Mundstück": [
-            5.0,
-            56.3
+            40,
+            166,
+            30,
+            314
           ],
           "Mundrohr": [
-            22.5,
-            56.3
-          ],
-          "Ventilknöpfe": [
-            53.8,
-            9.6
+            190,
+            166,
+            190,
+            314
           ],
           "Ventile": [
-            53.8,
-            50.4
+            430,
+            150,
+            430,
+            314
           ],
           "Stimmzug": [
-            79.6,
-            76.7
+            637,
+            221,
+            650,
+            314
+          ],
+          "Ventilknöpfe": [
+            430,
+            40,
+            430,
+            0
           ],
           "Schallbecher": [
-            86.2,
-            35.6
+            690,
+            110,
+            700,
+            0
           ]
         }
       },
@@ -134,33 +147,46 @@
       "titel": "Trompete beschriften – ohne Hilfe",
       "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
       "typ": "schreiben",
-      "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das der orange Punkt zeigt.",
+      "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das die Linie zeigt.",
       "zeichnung": {
-        "datei": "musik/trompete.svg?v=a36b4b0f",
+        "datei": "musik/trompete.svg?v=60d91dd7",
+        "ansicht": "0 -50 800 390",
         "punkte": {
           "Mundstück": [
-            5.0,
-            56.3
+            40,
+            166,
+            30,
+            314
           ],
           "Mundrohr": [
-            22.5,
-            56.3
-          ],
-          "Ventilknöpfe": [
-            53.8,
-            9.6
+            190,
+            166,
+            190,
+            314
           ],
           "Ventile": [
-            53.8,
-            50.4
+            430,
+            150,
+            430,
+            314
           ],
           "Stimmzug": [
-            79.6,
-            76.7
+            637,
+            221,
+            650,
+            314
+          ],
+          "Ventilknöpfe": [
+            430,
+            40,
+            430,
+            0
           ],
           "Schallbecher": [
-            86.2,
-            35.6
+            690,
+            110,
+            700,
+            0
           ]
         }
       },
@@ -248,45 +274,64 @@
       "titel": "Geige beschriften",
       "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
       "typ": "wortkasten",
-      "hinweis": "Welches Teil zeigt der orange Punkt? Tippe den Namen im Wörterkasten an.",
+      "hinweis": "Wie heißt das Teil, auf das die Linie zeigt? Tippe den Namen im Wörterkasten an.",
       "zeichnung": {
-        "datei": "musik/geige.svg?v=760023ce",
+        "datei": "musik/geige.svg?v=75fb943b",
+        "ansicht": "-205 0 730 780",
         "punkte": {
           "Schnecke": [
-            50.0,
-            6.2
+            160,
+            48,
+            0,
+            48
           ],
           "Wirbel": [
-            33.1,
-            13.1
+            98,
+            102,
+            0,
+            150
           ],
           "Griffbrett": [
-            50.0,
-            30.8
-          ],
-          "Saiten": [
-            50.0,
-            70.8
-          ],
-          "Steg": [
-            50.0,
-            78.2
-          ],
-          "F-Loch": [
-            64.7,
-            76.4
+            160,
+            240,
+            0,
+            240
           ],
           "Resonanzkörper": [
-            31.2,
-            48.7
-          ],
-          "Saitenhalter": [
-            50.0,
-            88.5
+            96,
+            380,
+            0,
+            380
           ],
           "Kinnhalter": [
-            30.6,
-            91.8
+            98,
+            716,
+            0,
+            744
+          ],
+          "Saiten": [
+            160,
+            552,
+            320,
+            500
+          ],
+          "F-Loch": [
+            207,
+            596,
+            320,
+            566
+          ],
+          "Steg": [
+            160,
+            612,
+            320,
+            626
+          ],
+          "Saitenhalter": [
+            160,
+            690,
+            320,
+            700
           ]
         }
       },
@@ -426,45 +471,64 @@
       "titel": "Geige beschriften – ohne Hilfe",
       "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
       "typ": "schreiben",
-      "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das der orange Punkt zeigt.",
+      "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das die Linie zeigt.",
       "zeichnung": {
-        "datei": "musik/geige.svg?v=760023ce",
+        "datei": "musik/geige.svg?v=75fb943b",
+        "ansicht": "-205 0 730 780",
         "punkte": {
           "Schnecke": [
-            50.0,
-            6.2
+            160,
+            48,
+            0,
+            48
           ],
           "Wirbel": [
-            33.1,
-            13.1
+            98,
+            102,
+            0,
+            150
           ],
           "Griffbrett": [
-            50.0,
-            30.8
-          ],
-          "Saiten": [
-            50.0,
-            70.8
-          ],
-          "Steg": [
-            50.0,
-            78.2
-          ],
-          "F-Loch": [
-            64.7,
-            76.4
+            160,
+            240,
+            0,
+            240
           ],
           "Resonanzkörper": [
-            31.2,
-            48.7
-          ],
-          "Saitenhalter": [
-            50.0,
-            88.5
+            96,
+            380,
+            0,
+            380
           ],
           "Kinnhalter": [
-            30.6,
-            91.8
+            98,
+            716,
+            0,
+            744
+          ],
+          "Saiten": [
+            160,
+            552,
+            320,
+            500
+          ],
+          "F-Loch": [
+            207,
+            596,
+            320,
+            566
+          ],
+          "Steg": [
+            160,
+            612,
+            320,
+            626
+          ],
+          "Saitenhalter": [
+            160,
+            690,
+            320,
+            700
           ]
         }
       },

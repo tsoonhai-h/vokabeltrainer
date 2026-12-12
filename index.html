@@ -465,9 +465,8 @@
     <template x-if="exercise.drawing && exMarker">
       <div class="rounded-[28px] bg-white p-3 shadow-[0_6px_20px_rgba(23,32,51,0.06)]">
         <div class="relative mx-auto w-fit">
-          <img :src="exercise.drawing.file" alt="" class="block h-auto max-h-[40vh] w-auto max-w-full">
-          <span class="absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-lg font-black text-white ring-4 ring-white"
-            :class="exPicked === null ? 'bg-warm animate-pulse' : 'bg-brand'" :style="exMarker" x-text="exPicked === null ? '?' : '✓'"></span>
+          <img :src="exercise.drawing.file" alt="" class="block h-auto max-h-[46vh] w-auto max-w-full">
+          <div class="pointer-events-none absolute inset-0" x-html="exMarker"></div>
         </div>
       </div>
     </template>

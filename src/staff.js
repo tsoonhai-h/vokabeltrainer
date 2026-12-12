@@ -66,3 +66,37 @@ export function staffSvg({ notes = [], slots = 0, pick = null, clef = true, cent
   });
   return s + '</svg>';
 }
+
+/**
+ * Beschriftungslinie über einer Zeichnung: Punkt am Teil, Linie nach außen, Strich mit „?“ oder dem Namen.
+ * pt = [x, y, lx, ly] in Einheiten der Zeichnung (view = viewBox). Die Linie endet am Ende des Strichs,
+ * damit sie die Schrift nicht kreuzt.
+ */
+export function labelSvg(view, pt, text, state) {
+  const [x, y, lx, ly] = pt;
+  const [vx, , vw] = view.split(/\s+/).map(Number);
+  const color = state === 'right' ? '#2459D6' : '#C2560C';
+  const word = text || '?';
+  const side = lx <= x - 40 ? 'left' : lx >= x + 40 ? 'right' : 'vertical';
+  let x1;
+  let x2;
+  if (side === 'left') { x1 = vx + 4; x2 = lx; }
+  else if (side === 'right') { x1 = lx; x2 = vx + vw - 4; }
+  else {
+    const len = Math.max(110, word.length * 19);
+    // Strich zur Bildmitte hin ausrichten, damit er nicht aus dem Bild ragt
+    if (lx > vx + vw / 2) { x1 = lx - len; x2 = lx; } else { x1 = lx; x2 = lx + len; }
+    x1 = Math.max(vx + 4, x1); x2 = Math.min(vx + vw - 4, x2);
+  }
+  const len = x2 - x1;
+  const fs = Math.min(text ? 30 : 40, (len - 6) / (word.length * 0.56));
+  const tx = side === 'left' ? x2 - 4 : side === 'right' ? x1 + 4 : (x1 + x2) / 2;
+  const anchor = side === 'left' ? 'end' : side === 'right' ? 'start' : 'middle';
+  return `<svg viewBox="${view}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M${x} ${y} L${lx} ${ly}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<path d="M${x} ${y} L${lx} ${ly}" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="${x1}" y1="${ly}" x2="${x2}" y2="${ly}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+<circle cx="${x}" cy="${y}" r="9" fill="${color}" stroke="#fff" stroke-width="3.5"/>
+<text x="${tx}" y="${ly - 8}" font-size="${fs.toFixed(1)}" font-weight="900" text-anchor="${anchor}" fill="${color}" font-family="Nunito, sans-serif">${word}</text>
+</svg>`;
+}
