@@ -4,6 +4,7 @@ import {
   toggleSelected, selectionRange, gapOptions, splitExample, speakableText,
   recordExerciseResult, SCORED_TYPES, typedMatches, normalizeIndex,
 } from './logic.js';
+import { staffSvg, noteIndex, NOTE_NAMES } from './staff.js';
 
 const STORAGE_KEY = 'vokabeltrainer:v1';
 
@@ -62,6 +63,7 @@ export function vokabeltrainer() {
     exBase: null, // ganze Übung, wenn nur die falschen geübt werden
     exLast: null, // Ergebnis für den Ergebnis-Bildschirm
     exTyped: '', // Schreiben: was eingetippt wurde
+    exDraft: null, // Noten setzen: angetippte Stelle (noch nicht geprüft)
     exFill: [], // Wörterkasten: [{ picked, right }] je Lücke der aktuellen Frage
     exGone: [], // Wörterkasten: schon richtig benutzte Wörter
     zSel: null, // Verbinden: gewähltes Wort links
@@ -159,7 +161,7 @@ export function vokabeltrainer() {
     },
     get title() {
       if (this.screen === 'exercise' || this.screen === 'exresult') return this.exercise?.title || 'Übung';
-      const t = { subject: this.subject?.name || '', exercises: this.exSet === 'probe' ? 'Fit für die Klassenarbeit' : 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
+      const t = { subject: this.subject?.name || '', exercises: this.exSet === 'probe' ? (this.lesson?.testTitle || 'Fit für die Klassenarbeit') : 'Übungen', cards: 'Karteikarten', quiz: 'Quiz', gap: 'Lückensatz', done: 'Fertig', medal: 'Orden', list: `Alle ${this.lesson?.words.length || ''} Wörter`, pins: 'Nochmal üben' };
       return this.screen === 'lesson' ? this.lesson?.name : t[this.screen] || '';
     },
 
@@ -347,7 +349,8 @@ export function vokabeltrainer() {
       this.exTyped = '';
       this.exFill = this.exCurrent && this.exCurrent.gaps ? this.exCurrent.gaps.map(() => null) : [];
       const it = this.exCurrent;
-      this.exOptions = it && it.options.length ? shuffle(it.options) : [];
+      this.exOptions = it && it.options.length ? (this.exercise.fixed ? [...it.options] : shuffle(it.options)) : [];
+      this.exDraft = null;
     },
     get exPromptParts() {
       const p = this.exCurrent ? this.exCurrent.prompt : '';
@@ -368,7 +371,7 @@ export function vokabeltrainer() {
     exCheckTyped() {
       if (this.exPicked !== null || !this.exTyped.trim()) return;
       const it = this.exCurrent;
-      const right = typedMatches(this.exTyped, it.answer);
+      const right = typedMatches(this.exTyped, it.answer, it.alts);
       this.exPicked = this.exTyped.trim();
       this.exReveal = true;
       if (right) this.exScore += 1;
@@ -376,7 +379,54 @@ export function vokabeltrainer() {
       if (it.sentences[0]) this.speakText(it.sentences[0].en);
     },
     get exTypedRight() {
-      return this.exPicked !== null && typedMatches(this.exPicked, this.exCurrent.answer);
+      return this.exPicked !== null && typedMatches(this.exPicked, this.exCurrent.answer, this.exCurrent.alts);
+    },
+    // ---------- Noten und Zeichnungen
+    get exStaff() {
+      const it = this.exCurrent;
+      if (!it || !it.notes || !it.notes.length) return '';
+      const slots = Math.max(3, it.notes.length);
+      return staffSvg({ notes: it.notes.map((i) => ({ i, value: it.value })), slots, center: true });
+    },
+    get exSetStaff() {
+      // Notenzeile zum Antippen (Noten aufschreiben)
+      const it = this.exCurrent;
+      if (!it) return '';
+      const notes = [];
+      if (this.exPicked === null) {
+        if (this.exDraft !== null) notes.push({ i: this.exDraft, color: '#2459D6' });
+      } else {
+        const right = noteIndex(it.answer);
+        const picked = noteIndex(this.exPicked);
+        if (picked === right) notes.push({ i: right, color: '#2459D6' });
+        else notes.push({ i: picked, color: '#C2560C' }, { i: right, color: '#2459D6' });
+      }
+      return staffSvg({ notes, slots: 2, center: true, pick: this.exPicked === null ? { from: 0, to: 7 } : null });
+    },
+    exStaffTap(e) {
+      if (this.exPicked !== null) return;
+      const t = e.target.closest('[data-note]');
+      if (t) this.exDraft = Number(t.dataset.note);
+    },
+    exCheckNote() {
+      if (this.exPicked !== null || this.exDraft === null) return;
+      const it = this.exCurrent;
+      const right = this.exDraft === noteIndex(it.answer);
+      this.exPicked = NOTE_NAMES[this.exDraft];
+      this.exReveal = true;
+      if (right) this.exScore += 1;
+      this.exAnswers.push({ idx: it.idx, right, item: it, picked: this.exPicked });
+    },
+    get exNoteRight() {
+      return this.exPicked !== null && this.exCurrent && noteIndex(this.exPicked) === noteIndex(this.exCurrent.answer);
+    },
+    get exMarker() {
+      // Punkt auf der Zeichnung für die aktuelle Frage
+      const d = this.exercise && this.exercise.drawing;
+      const it = this.exCurrent;
+      if (!d || !it || !it.point || !d.points[it.point]) return null;
+      const [x, y] = d.points[it.point];
+      return { left: `${x}%`, top: `${y}%` };
     },
     // ---------- Wörterkasten
     get exBank() {
@@ -394,11 +444,21 @@ export function vokabeltrainer() {
       parts.forEach((t, i) => { if (t) out.push({ text: t }); if (i < parts.length - 1) out.push({ gap: i }); });
       return out;
     },
+    exGapAnswer(gi) {
+      // richtige Lösung für eine Lücke; bei beliebiger Reihenfolge das Wort, das noch fehlt
+      const it = this.exCurrent;
+      if (!it.anyOrder) return it.gaps[gi];
+      const used = this.exFill.filter((f) => f && f.right).map((f) => f.picked);
+      const rest = it.gaps.filter((g) => !used.includes(g));
+      const wrongBefore = this.exFill.slice(0, gi).filter((f) => f && !f.right).length;
+      return rest[wrongBefore] || it.gaps[gi];
+    },
     bankPick(w) {
       const gi = this.exGapIndex;
       if (gi < 0 || this.exPicked !== null) return;
       const it = this.exCurrent;
-      const right = w === it.gaps[gi];
+      const used = this.exFill.filter((f) => f && f.right).map((f) => f.picked);
+      const right = it.anyOrder ? it.gaps.includes(w) && !used.includes(w) : w === it.gaps[gi];
       this.exFill = this.exFill.map((f, i) => (i === gi ? { picked: w, right } : f));
       if (this.exFill.includes(null)) return;
       // alle Lücken gefüllt → Frage auswerten

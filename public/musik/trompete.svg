@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 640 230" width="640" height="230">
+  <g fill="none" stroke="#B8860B" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stimmzug (U-Bogen unten links) -->
+    <path d="M292 206 L150 206 C112 206 112 252 150 252 L292 252" stroke-width="14"/>
+    <path d="M292 206 L150 206 C112 206 112 252 150 252 L292 252" stroke="#F2D27A" stroke-width="6"/>
+    <!-- Rohr von den Ventilen zum Schallbecher -->
+    <path d="M400 150 L486 150" stroke-width="14"/>
+    <path d="M400 150 L486 150" stroke="#F2D27A" stroke-width="6"/>
+    <path d="M400 230 L470 230 C500 230 500 180 470 176 L420 176" stroke-width="12"/>
+    <path d="M400 230 L470 230 C500 230 500 180 470 176 L420 176" stroke="#F2D27A" stroke-width="5"/>
+    <!-- Mundrohr -->
+    <path d="M58 150 L292 150" stroke-width="12"/>
+    <path d="M58 150 L292 150" stroke="#F2D27A" stroke-width="5"/>
+  </g>
+  <!-- Schallbecher -->
+  <path d="M484 143 C540 140 580 110 612 52 L620 52 L620 248 L612 248 C580 190 540 160 484 157 Z" fill="#E8B830" stroke="#8A6508" stroke-width="3"/>
+  <ellipse cx="616" cy="150" rx="10" ry="98" fill="#C9961A" stroke="#8A6508" stroke-width="3"/>
+  <!-- Mundstück -->
+  <path d="M18 132 C30 132 34 142 44 146 L62 146 L62 154 L44 154 C34 158 30 168 18 168 Z" fill="#D9D9D9" stroke="#6B6B6B" stroke-width="3"/>
+  <!-- Ventile -->
+  <g fill="#E8B830" stroke="#8A6508" stroke-width="3">
+    <rect x="290" y="112" width="30" height="128" rx="6"/>
+    <rect x="330" y="112" width="30" height="128" rx="6"/>
+    <rect x="370" y="112" width="30" height="128" rx="6"/>
+  </g>
+  <g fill="#C9961A"><rect x="290" y="226" width="30" height="14" rx="4"/><rect x="330" y="226" width="30" height="14" rx="4"/><rect x="370" y="226" width="30" height="14" rx="4"/></g>
+  <!-- Ventilknöpfe -->
+  <g fill="#D9D9D9" stroke="#6B6B6B" stroke-width="3">
+    <rect x="301" y="80" width="8" height="32"/><rect x="341" y="80" width="8" height="32"/><rect x="381" y="80" width="8" height="32"/>
+    <ellipse cx="305" cy="76" rx="16" ry="7"/><ellipse cx="345" cy="76" rx="16" ry="7"/><ellipse cx="385" cy="76" rx="16" ry="7"/>
+  </g>
+</svg>

@@ -190,3 +190,37 @@ test('Fächer: neues und altes Format von lektionen.json', async () => {
   assert.equal(old[0].name, 'Englisch');
   assert.equal(old[0].lang, 'en-GB');
 });
+
+test('Musiktest: Aufgaben nach der Checkliste', async () => {
+  const { existsSync } = await import('node:fs');
+  const { noteIndex, staffSvg } = await import('../src/staff.js');
+  const raw = JSON.parse(readFileSync(new URL('../public/musik-test.json', import.meta.url)));
+  const l = normalizeLesson('musik-test', raw);
+  assert.equal(l.words.length, 0);
+  assert.equal(l.testTitle, 'Fit für den Musiktest');
+  assert.equal(l.testExercises.length, raw.probearbeit.length, 'keine Aufgabe verloren');
+  for (const u of l.testExercises) {
+    const r = raw.probearbeit.find((x) => x.id === u.id);
+    assert.equal(u.items.length, r.aufgaben.length, `${u.id}: keine Frage verloren`);
+    assert.ok(u.section, `${u.id}: Abschnitt fehlt`);
+    if (u.drawing) {
+      assert.ok(existsSync(new URL(`../public/${u.drawing.file}`, import.meta.url)));
+      for (const it of u.items) assert.ok(u.drawing.points[it.point], `${u.id}: Punkt ${it.point}`);
+    }
+    for (const it of u.items) {
+      if (r.aufgaben.some((a) => a.noten)) assert.ok(it.notes.length || !r.aufgaben[u.items.indexOf(it)].noten, `${u.id}: Noten nicht lesbar`);
+      if (u.type === 'noten-setzen') assert.ok(noteIndex(it.answer) >= 0);
+    }
+  }
+  const lesen = l.testExercises.find((u) => u.id === 'mu-noten-lesen');
+  assert.ok(lesen.fixed);
+  assert.deepEqual(lesen.items[0].notes, [0]);
+  assert.equal(noteIndex("c''"), 7);
+  assert.equal(noteIndex("g'"), 4);
+  assert.match(staffSvg({ notes: [{ i: 0 }], pick: { from: 0, to: 7 } }), /data-note="7"/);
+  const schreiben = l.testExercises.find((u) => u.id === 'mu-ge-schreiben');
+  const { typedMatches } = await import('../src/logic.js');
+  const floch = schreiben.items.find((it) => it.answer === 'F-Loch');
+  assert.ok(typedMatches('f loch', floch.answer, floch.alts));
+  assert.ok(typedMatches('Resonanzkörper', 'Resonanzkörper'));
+});

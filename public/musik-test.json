@@ -1,0 +1,1532 @@
+{
+  "name": "Musiktest",
+  "emoji": "🎺",
+  "sprache": "de-DE",
+  "probearbeitTitel": "Fit für den Musiktest",
+  "woerter": [],
+  "probearbeit": [
+    {
+      "id": "mu-tr-kasten",
+      "titel": "Trompete beschriften",
+      "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
+      "typ": "wortkasten",
+      "hinweis": "Welches Teil zeigt der orange Punkt? Tippe den Namen im Wörterkasten an.",
+      "zeichnung": {
+        "datei": "musik/trompete.svg",
+        "punkte": {
+          "Mundstück": [
+            4.7,
+            47.8
+          ],
+          "Mundrohr": [
+            28.1,
+            47.8
+          ],
+          "Ventilknöpfe": [
+            53.9,
+            15.7
+          ],
+          "Ventile": [
+            53.9,
+            63.0
+          ],
+          "Stimmzug": [
+            19.4,
+            82.2
+          ],
+          "Schallbecher": [
+            89.1,
+            47.8
+          ]
+        }
+      },
+      "woerter": [
+        "Mundrohr",
+        "Mundstück",
+        "Schallbecher",
+        "Stimmzug",
+        "Ventile",
+        "Ventilknöpfe"
+      ],
+      "aufgaben": [
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Stimmzug"
+          ],
+          "punkt": "Stimmzug",
+          "saetze": [
+            {
+              "en": "Mit dem Stimmzug stimmt man die Trompete.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Mundstück"
+          ],
+          "punkt": "Mundstück",
+          "saetze": [
+            {
+              "en": "Hier setze ich die Lippen an. Meine Lippen schwingen am Mundstück.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Schallbecher"
+          ],
+          "punkt": "Schallbecher",
+          "saetze": [
+            {
+              "en": "Aus dem Schallbecher tritt der Ton aus.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Ventile"
+          ],
+          "punkt": "Ventile",
+          "saetze": [
+            {
+              "en": "Die Ventile machen den Weg der Luft länger. So klingt der Ton tiefer.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Mundrohr"
+          ],
+          "punkt": "Mundrohr",
+          "saetze": [
+            {
+              "en": "Durch das Mundrohr geht die Luft vom Mundstück zu den Ventilen.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Ventilknöpfe"
+          ],
+          "punkt": "Ventilknöpfe",
+          "saetze": [
+            {
+              "en": "Auf die Ventilknöpfe drücke ich mit den Fingern.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-tr-schreiben",
+      "titel": "Trompete beschriften – ohne Hilfe",
+      "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
+      "typ": "schreiben",
+      "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das der orange Punkt zeigt.",
+      "zeichnung": {
+        "datei": "musik/trompete.svg",
+        "punkte": {
+          "Mundstück": [
+            4.7,
+            47.8
+          ],
+          "Mundrohr": [
+            28.1,
+            47.8
+          ],
+          "Ventilknöpfe": [
+            53.9,
+            15.7
+          ],
+          "Ventile": [
+            53.9,
+            63.0
+          ],
+          "Stimmzug": [
+            19.4,
+            82.2
+          ],
+          "Schallbecher": [
+            89.1,
+            47.8
+          ]
+        }
+      },
+      "aufgaben": [
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Mundstück",
+          "alternativen": [],
+          "punkt": "Mundstück",
+          "saetze": [
+            {
+              "en": "Hier setze ich die Lippen an. Meine Lippen schwingen am Mundstück.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Mundrohr",
+          "alternativen": [],
+          "punkt": "Mundrohr",
+          "saetze": [
+            {
+              "en": "Durch das Mundrohr geht die Luft vom Mundstück zu den Ventilen.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Ventilknöpfe",
+          "alternativen": [
+            "Ventilknopf"
+          ],
+          "punkt": "Ventilknöpfe",
+          "saetze": [
+            {
+              "en": "Auf die Ventilknöpfe drücke ich mit den Fingern.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Ventile",
+          "alternativen": [
+            "Ventil"
+          ],
+          "punkt": "Ventile",
+          "saetze": [
+            {
+              "en": "Die Ventile machen den Weg der Luft länger. So klingt der Ton tiefer.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Stimmzug",
+          "alternativen": [],
+          "punkt": "Stimmzug",
+          "saetze": [
+            {
+              "en": "Mit dem Stimmzug stimmt man die Trompete.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Schallbecher",
+          "alternativen": [],
+          "punkt": "Schallbecher",
+          "saetze": [
+            {
+              "en": "Aus dem Schallbecher tritt der Ton aus.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-ge-kasten",
+      "titel": "Geige beschriften",
+      "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
+      "typ": "wortkasten",
+      "hinweis": "Welches Teil zeigt der orange Punkt? Tippe den Namen im Wörterkasten an.",
+      "zeichnung": {
+        "datei": "musik/geige.svg",
+        "punkte": {
+          "Schnecke": [
+            50.0,
+            6.2
+          ],
+          "Wirbel": [
+            36.7,
+            11.9
+          ],
+          "Griffbrett": [
+            50.0,
+            29.7
+          ],
+          "Saiten": [
+            50.0,
+            64.1
+          ],
+          "Steg": [
+            50.0,
+            71.6
+          ],
+          "F-Loch": [
+            65.7,
+            68.8
+          ],
+          "Resonanzkörper": [
+            27.3,
+            46.9
+          ],
+          "Saitenhalter": [
+            50.0,
+            85.2
+          ],
+          "Kinnhalter": [
+            30.7,
+            93.1
+          ]
+        }
+      },
+      "woerter": [
+        "F-Loch",
+        "Griffbrett",
+        "Kinnhalter",
+        "Resonanzkörper",
+        "Saiten",
+        "Saitenhalter",
+        "Schnecke",
+        "Steg",
+        "Wirbel"
+      ],
+      "aufgaben": [
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Saiten"
+          ],
+          "punkt": "Saiten",
+          "saetze": [
+            {
+              "en": "Die Saiten schwingen, wenn man sie streicht oder zupft.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Resonanzkörper"
+          ],
+          "punkt": "Resonanzkörper",
+          "saetze": [
+            {
+              "en": "Der Resonanzkörper schwingt mit und macht den Klang lauter.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "F-Loch"
+          ],
+          "punkt": "F-Loch",
+          "saetze": [
+            {
+              "en": "Durch die F-Löcher kommt der Klang aus dem Resonanzkörper.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Saitenhalter"
+          ],
+          "punkt": "Saitenhalter",
+          "saetze": [
+            {
+              "en": "Am Saitenhalter sind die Saiten unten befestigt.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Schnecke"
+          ],
+          "punkt": "Schnecke",
+          "saetze": [
+            {
+              "en": "Die Schnecke ist das geschwungene Ende ganz oben.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Steg"
+          ],
+          "punkt": "Steg",
+          "saetze": [
+            {
+              "en": "Der Steg überträgt die Schwingung der Saiten auf den Resonanzkörper.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Griffbrett"
+          ],
+          "punkt": "Griffbrett",
+          "saetze": [
+            {
+              "en": "Auf das Griffbrett drückt man die Saiten mit den Fingern.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Kinnhalter"
+          ],
+          "punkt": "Kinnhalter",
+          "saetze": [
+            {
+              "en": "Auf den Kinnhalter legt man das Kinn.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "luecken": [
+            "Wirbel"
+          ],
+          "punkt": "Wirbel",
+          "saetze": [
+            {
+              "en": "Mit den Wirbeln spannt man die Saiten und stimmt die Geige.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-ge-schreiben",
+      "titel": "Geige beschriften – ohne Hilfe",
+      "abschnitt": "Ich kann die Teile von Trompete und Geige beschriften.",
+      "typ": "schreiben",
+      "hinweis": "Jetzt ohne Hilfe, wie im Test: Schreib den Namen des Teils, auf das der orange Punkt zeigt.",
+      "zeichnung": {
+        "datei": "musik/geige.svg",
+        "punkte": {
+          "Schnecke": [
+            50.0,
+            6.2
+          ],
+          "Wirbel": [
+            36.7,
+            11.9
+          ],
+          "Griffbrett": [
+            50.0,
+            29.7
+          ],
+          "Saiten": [
+            50.0,
+            64.1
+          ],
+          "Steg": [
+            50.0,
+            71.6
+          ],
+          "F-Loch": [
+            65.7,
+            68.8
+          ],
+          "Resonanzkörper": [
+            27.3,
+            46.9
+          ],
+          "Saitenhalter": [
+            50.0,
+            85.2
+          ],
+          "Kinnhalter": [
+            30.7,
+            93.1
+          ]
+        }
+      },
+      "aufgaben": [
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Schnecke",
+          "alternativen": [],
+          "punkt": "Schnecke",
+          "saetze": [
+            {
+              "en": "Die Schnecke ist das geschwungene Ende ganz oben.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Wirbel",
+          "alternativen": [],
+          "punkt": "Wirbel",
+          "saetze": [
+            {
+              "en": "Mit den Wirbeln spannt man die Saiten und stimmt die Geige.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Griffbrett",
+          "alternativen": [],
+          "punkt": "Griffbrett",
+          "saetze": [
+            {
+              "en": "Auf das Griffbrett drückt man die Saiten mit den Fingern.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Saiten",
+          "alternativen": [
+            "Saite"
+          ],
+          "punkt": "Saiten",
+          "saetze": [
+            {
+              "en": "Die Saiten schwingen, wenn man sie streicht oder zupft.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Steg",
+          "alternativen": [],
+          "punkt": "Steg",
+          "saetze": [
+            {
+              "en": "Der Steg überträgt die Schwingung der Saiten auf den Resonanzkörper.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "F-Loch",
+          "alternativen": [
+            "F Loch",
+            "FLoch",
+            "F-Löcher"
+          ],
+          "punkt": "F-Loch",
+          "saetze": [
+            {
+              "en": "Durch die F-Löcher kommt der Klang aus dem Resonanzkörper.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Resonanzkörper",
+          "alternativen": [],
+          "punkt": "Resonanzkörper",
+          "saetze": [
+            {
+              "en": "Der Resonanzkörper schwingt mit und macht den Klang lauter.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Saitenhalter",
+          "alternativen": [],
+          "punkt": "Saitenhalter",
+          "saetze": [
+            {
+              "en": "Am Saitenhalter sind die Saiten unten befestigt.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Das ist ____.",
+          "richtig": "Kinnhalter",
+          "alternativen": [],
+          "punkt": "Kinnhalter",
+          "saetze": [
+            {
+              "en": "Auf den Kinnhalter legt man das Kinn.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-ton-trompete",
+      "titel": "So entsteht der Ton bei der Trompete",
+      "abschnitt": "Ich kann erklären, wie bei beiden Instrumenten ein Ton entsteht.",
+      "typ": "wortkasten",
+      "hinweis": "Setze die Wörter ein. Zwei Wörter brauchst du nicht.",
+      "woerter": [
+        "Lippen",
+        "Mundstück",
+        "Luft",
+        "Rohr",
+        "Schallbecher",
+        "Saite",
+        "Steg"
+      ],
+      "aufgaben": [
+        {
+          "frage": "Beim Blasen schwingen meine ____ am ____.",
+          "luecken": [
+            "Lippen",
+            "Mundstück"
+          ],
+          "saetze": [
+            {
+              "en": "Beim Blasen schwingen meine Lippen am Mundstück.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Dadurch schwingt die ____ im ____.",
+          "luecken": [
+            "Luft",
+            "Rohr"
+          ],
+          "saetze": [
+            {
+              "en": "Dadurch schwingt die Luft im Rohr.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Der Ton tritt aus dem ____ aus.",
+          "luecken": [
+            "Schallbecher"
+          ],
+          "saetze": [
+            {
+              "en": "Der Ton tritt aus dem Schallbecher aus.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-ton-geige",
+      "titel": "So entsteht der Ton bei der Geige",
+      "abschnitt": "Ich kann erklären, wie bei beiden Instrumenten ein Ton entsteht.",
+      "typ": "wortkasten",
+      "hinweis": "Setze die Wörter ein. Zwei Wörter brauchst du nicht.",
+      "woerter": [
+        "streiche",
+        "zupfe",
+        "Steg",
+        "Resonanzkörper",
+        "mit",
+        "Lippen",
+        "Schallbecher"
+      ],
+      "aufgaben": [
+        {
+          "frage": "Wenn ich eine Saite ____ oder ____, schwingt sie.",
+          "luecken": [
+            "streiche",
+            "zupfe"
+          ],
+          "saetze": [
+            {
+              "en": "Wenn ich eine Saite streiche oder zupfe, schwingt sie.",
+              "de": ""
+            }
+          ],
+          "beliebig": true
+        },
+        {
+          "frage": "Der ____ überträgt die Schwingung auf den ____.",
+          "luecken": [
+            "Steg",
+            "Resonanzkörper"
+          ],
+          "saetze": [
+            {
+              "en": "Der Steg überträgt die Schwingung auf den Resonanzkörper.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Er schwingt ____.",
+          "luecken": [
+            "mit"
+          ],
+          "saetze": [
+            {
+              "en": "Er schwingt mit.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-wissen",
+      "titel": "Fragen zu Trompete und Geige",
+      "abschnitt": "Ich kann erklären, wie bei beiden Instrumenten ein Ton entsteht.",
+      "typ": "auswahl",
+      "hinweis": "Von deinen Arbeitsblättern. Wähle die richtige Antwort.",
+      "aufgaben": [
+        {
+          "frage": "Was schwingt bei der Trompete zuerst?",
+          "optionen": [
+            "die Lippen",
+            "eine Saite",
+            "der Steg",
+            "der Schallbecher"
+          ],
+          "richtig": "die Lippen",
+          "saetze": [
+            {
+              "en": "Bei der Trompete schwingen zuerst die Lippen am Mundstück.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Was machen die Ventile, wenn man sie drückt?",
+          "optionen": [
+            "Sie machen den Weg der Luft länger.",
+            "Sie machen die Trompete lauter.",
+            "Sie lassen die Luft heraus.",
+            "Sie spannen die Lippen."
+          ],
+          "richtig": "Sie machen den Weg der Luft länger.",
+          "saetze": [
+            {
+              "en": "Die Ventile machen den Weg der Luft länger. Dann klingt der Ton tiefer.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Die Trompete hat nur drei Ventile. Wie schafft sie trotzdem viele Töne?",
+          "optionen": [
+            "Mit den Ventilen und mit der Spannung der Lippen",
+            "Nur mit den Ventilen",
+            "Mit dem Stimmzug",
+            "Mit dem Schallbecher"
+          ],
+          "richtig": "Mit den Ventilen und mit der Spannung der Lippen",
+          "saetze": [
+            {
+              "en": "Man spannt die Lippen mehr oder weniger an und drückt dazu die Ventile. So entstehen viele verschiedene Töne.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wo hört man oft Trompeten?",
+          "optionen": [
+            "Jazz, Filmmusik und Fanfaren",
+            "Nur in der Kirche",
+            "Nur in der Disco",
+            "Nirgends mehr"
+          ],
+          "richtig": "Jazz, Filmmusik und Fanfaren",
+          "saetze": [
+            {
+              "en": "Trompeten hört man zum Beispiel im Jazz, in Filmmusik wie Star Wars und bei Fanfaren.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Was muss passieren, damit eine Saite schwingen kann?",
+          "optionen": [
+            "Sie muss gespannt sein.",
+            "Sie muss nass sein.",
+            "Sie muss lose sein.",
+            "Sie muss aus Holz sein."
+          ],
+          "richtig": "Sie muss gespannt sein.",
+          "saetze": [
+            {
+              "en": "Eine Saite muss gespannt sein, damit sie schwingen kann.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Welche Aufgabe hat der Korpus der Geige?",
+          "optionen": [
+            "Er verstärkt den Klang (Resonanzkörper).",
+            "Er hält die Saiten oben fest.",
+            "Er macht den Ton höher.",
+            "Er schützt die Geige beim Tragen."
+          ],
+          "richtig": "Er verstärkt den Klang (Resonanzkörper).",
+          "saetze": [
+            {
+              "en": "Der Korpus ist der Resonanzkörper. Er schwingt mit und verstärkt den Klang.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie wird die Schwingung der Saiten übertragen?",
+          "optionen": [
+            "über den Steg in den Resonanzkörper",
+            "über den Wirbel in die Schnecke",
+            "über das Griffbrett in den Kinnhalter",
+            "über den Bogen in die Hand"
+          ],
+          "richtig": "über den Steg in den Resonanzkörper",
+          "saetze": [
+            {
+              "en": "Der Steg überträgt die Schwingung der Saiten in den Resonanzkörper.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Woraus waren Geigensaiten früher?",
+          "optionen": [
+            "aus Darm",
+            "aus Plastik",
+            "aus Holz",
+            "aus Glas"
+          ],
+          "richtig": "aus Darm",
+          "saetze": [
+            {
+              "en": "Früher waren Geigensaiten aus Darm, heute meist aus Metall.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt es, wenn man die Saiten zupft?",
+          "optionen": [
+            "Pizzicato",
+            "Forte",
+            "Staccato",
+            "Crescendo"
+          ],
+          "richtig": "Pizzicato",
+          "saetze": [
+            {
+              "en": "Wenn man die Saiten mit den Fingern zupft, heißt das Pizzicato. Sonst streicht man mit dem Bogen.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Warum spielen im Orchester mehrere Geigen?",
+          "optionen": [
+            "Der Klang wird lauter und voller.",
+            "Weil eine Geige zu leise gestimmt ist.",
+            "Damit jede Geige einen Ton spielt.",
+            "Weil Geigen schnell kaputtgehen."
+          ],
+          "richtig": "Der Klang wird lauter und voller.",
+          "saetze": [
+            {
+              "en": "Mehrere Geigen zusammen klingen lauter und voller.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-noten-lesen",
+      "titel": "Noten lesen",
+      "abschnitt": "Ich kann Noten im Violinschlüssel lesen.",
+      "typ": "auswahl",
+      "fest": true,
+      "hinweis": "Wie heißt die Note? Achte auf die Oktavlage: c′ (unten, mit Hilfslinie) oder c″ (oben).",
+      "aufgaben": [
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "c′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "c′",
+          "saetze": [
+            {
+              "en": "Das ist c′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "g′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "g′",
+          "saetze": [
+            {
+              "en": "Das ist g′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "c″",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "c″",
+          "saetze": [
+            {
+              "en": "Das ist c″.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "d′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "d′",
+          "saetze": [
+            {
+              "en": "Das ist d′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "a′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "a′",
+          "saetze": [
+            {
+              "en": "Das ist a′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "f′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "f′",
+          "saetze": [
+            {
+              "en": "Das ist f′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "h′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "h′",
+          "saetze": [
+            {
+              "en": "Das ist h′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "e′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "e′",
+          "saetze": [
+            {
+              "en": "Das ist e′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "g′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "g′",
+          "saetze": [
+            {
+              "en": "Das ist g′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "c″",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "c″",
+          "saetze": [
+            {
+              "en": "Das ist c″.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "a′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "a′",
+          "saetze": [
+            {
+              "en": "Das ist a′.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie heißt diese Note?",
+          "noten": "d′",
+          "optionen": [
+            "c′",
+            "d′",
+            "e′",
+            "f′",
+            "g′",
+            "a′",
+            "h′",
+            "c″"
+          ],
+          "richtig": "d′",
+          "saetze": [
+            {
+              "en": "Das ist d′.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-noten-woerter",
+      "titel": "Wörter aus Noten",
+      "abschnitt": "Ich kann Noten im Violinschlüssel lesen.",
+      "typ": "auswahl",
+      "hinweis": "Lies die Noten. Welches Wort ergeben sie?",
+      "aufgaben": [
+        {
+          "frage": "Welches Wort steht hier?",
+          "noten": "a′ f′ f′ e′",
+          "optionen": [
+            "AFFE",
+            "DACH",
+            "CAFFE",
+            "CHEF"
+          ],
+          "richtig": "AFFE",
+          "saetze": [
+            {
+              "en": "AFFE: a′ f′ f′ e′",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Welches Wort steht hier?",
+          "noten": "d′ a′ c″ h′",
+          "optionen": [
+            "DACH",
+            "CHEF",
+            "CAFFE",
+            "AFFE"
+          ],
+          "richtig": "DACH",
+          "saetze": [
+            {
+              "en": "DACH: d′ a′ c″ h′",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Welches Wort steht hier?",
+          "noten": "c′ h′ e′ f′",
+          "optionen": [
+            "CHEF",
+            "CAFFE",
+            "DACH",
+            "AFFE"
+          ],
+          "richtig": "CHEF",
+          "saetze": [
+            {
+              "en": "CHEF: c′ h′ e′ f′",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Welches Wort steht hier?",
+          "noten": "c′ a′ f′ f′ e′",
+          "optionen": [
+            "CAFFE",
+            "DACH",
+            "CHEF",
+            "AFFE"
+          ],
+          "richtig": "CAFFE",
+          "saetze": [
+            {
+              "en": "CAFFE: c′ a′ f′ f′ e′",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Welches Wort steht hier?",
+          "noten": "f′ e′ e′",
+          "optionen": [
+            "FEE",
+            "DACH",
+            "CHEF",
+            "AFFE"
+          ],
+          "richtig": "FEE",
+          "saetze": [
+            {
+              "en": "FEE: f′ e′ e′",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Welches Wort steht hier?",
+          "noten": "a′ c″ h′",
+          "optionen": [
+            "ACH",
+            "AFFE",
+            "DACH",
+            "CHEF"
+          ],
+          "richtig": "ACH",
+          "saetze": [
+            {
+              "en": "ACH: a′ c″ h′",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-tonleiter",
+      "titel": "Die C-Dur-Tonleiter",
+      "abschnitt": "Ich kann Noten im Violinschlüssel lesen.",
+      "typ": "wortkasten",
+      "hinweis": "Fülle die Lücken der C-Dur-Tonleiter. Zwei Töne brauchst du nicht.",
+      "woerter": [
+        "E",
+        "A",
+        "H",
+        "B",
+        "D"
+      ],
+      "aufgaben": [
+        {
+          "frage": "C  D  ____  F  G  ____  ____  C",
+          "luecken": [
+            "E",
+            "A",
+            "H"
+          ],
+          "saetze": [
+            {
+              "en": "C, D, E, F, G, A, H, C",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-noten-setzen",
+      "titel": "Noten aufschreiben",
+      "abschnitt": "Ich kann Noten im Violinschlüssel aufschreiben.",
+      "typ": "noten-setzen",
+      "hinweis": "Tippe auf die Linie oder den Zwischenraum, wo die Note hingehört.",
+      "aufgaben": [
+        {
+          "frage": "Setze die Note f′.",
+          "richtig": "f′",
+          "saetze": [
+            {
+              "en": "So steht f′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note h′.",
+          "richtig": "h′",
+          "saetze": [
+            {
+              "en": "So steht h′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note c′.",
+          "richtig": "c′",
+          "saetze": [
+            {
+              "en": "So steht c′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note e′.",
+          "richtig": "e′",
+          "saetze": [
+            {
+              "en": "So steht e′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note c″.",
+          "richtig": "c″",
+          "saetze": [
+            {
+              "en": "So steht c″ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note g′.",
+          "richtig": "g′",
+          "saetze": [
+            {
+              "en": "So steht g′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note d′.",
+          "richtig": "d′",
+          "saetze": [
+            {
+              "en": "So steht d′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note a′.",
+          "richtig": "a′",
+          "saetze": [
+            {
+              "en": "So steht a′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note f′.",
+          "richtig": "f′",
+          "saetze": [
+            {
+              "en": "So steht f′ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Setze die Note c″.",
+          "richtig": "c″",
+          "saetze": [
+            {
+              "en": "So steht c″ im Violinschlüssel.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mu-notenwerte",
+      "titel": "Notenwerte",
+      "abschnitt": "Extra: Notenwerte",
+      "typ": "auswahl",
+      "hinweis": "Vom Blatt „Notenwerte“: Ganze, Halbe, Viertel, Achtel.",
+      "aufgaben": [
+        {
+          "frage": "Wie heißt dieser Notenwert?",
+          "optionen": [
+            "Ganze",
+            "Halbe",
+            "Viertel",
+            "Achtel"
+          ],
+          "richtig": "Viertel",
+          "saetze": [
+            {
+              "en": "Eine Viertelnote hat einen ausgemalten Kopf und einen Hals. Sie dauert 1 Schlag.",
+              "de": ""
+            }
+          ],
+          "noten": "g′",
+          "wert": "q"
+        },
+        {
+          "frage": "Wie viele Schläge dauert diese Note?",
+          "optionen": [
+            "4",
+            "2",
+            "1",
+            "½"
+          ],
+          "richtig": "4",
+          "saetze": [
+            {
+              "en": "Eine ganze Note dauert 4 Schläge.",
+              "de": ""
+            }
+          ],
+          "noten": "a′",
+          "wert": "w"
+        },
+        {
+          "frage": "Wie heißt dieser Notenwert?",
+          "optionen": [
+            "Ganze",
+            "Halbe",
+            "Viertel",
+            "Achtel"
+          ],
+          "richtig": "Achtel",
+          "saetze": [
+            {
+              "en": "Eine Achtelnote hat ein Fähnchen. Sie dauert einen halben Schlag.",
+              "de": ""
+            }
+          ],
+          "noten": "f′",
+          "wert": "e"
+        },
+        {
+          "frage": "Wie viele Schläge dauert diese Note?",
+          "optionen": [
+            "4",
+            "2",
+            "1",
+            "½"
+          ],
+          "richtig": "2",
+          "saetze": [
+            {
+              "en": "Eine halbe Note hat einen hohlen Kopf und einen Hals. Sie dauert 2 Schläge.",
+              "de": ""
+            }
+          ],
+          "noten": "e′",
+          "wert": "h"
+        },
+        {
+          "frage": "Wie heißt dieser Notenwert?",
+          "optionen": [
+            "Ganze",
+            "Halbe",
+            "Viertel",
+            "Achtel"
+          ],
+          "richtig": "Halbe",
+          "saetze": [
+            {
+              "en": "Eine halbe Note hat einen hohlen Kopf und einen Hals. Sie dauert 2 Schläge.",
+              "de": ""
+            }
+          ],
+          "noten": "c″",
+          "wert": "h"
+        },
+        {
+          "frage": "Wie viele Schläge dauert diese Note?",
+          "optionen": [
+            "4",
+            "2",
+            "1",
+            "½"
+          ],
+          "richtig": "½",
+          "saetze": [
+            {
+              "en": "Eine Achtelnote dauert einen halben Schlag.",
+              "de": ""
+            }
+          ],
+          "noten": "c″",
+          "wert": "e"
+        },
+        {
+          "frage": "Was kommt bei der Achtelnote dazu?",
+          "optionen": [
+            "ein Fähnchen",
+            "ein Hals",
+            "ein hohler Kopf",
+            "ein Punkt"
+          ],
+          "richtig": "ein Fähnchen",
+          "saetze": [
+            {
+              "en": "Bei der Achtelnote kommt ein Fähnchen dazu.",
+              "de": ""
+            }
+          ]
+        },
+        {
+          "frage": "Wie spricht man die Viertelnote?",
+          "optionen": [
+            "Ta",
+            "Ti",
+            "Tao",
+            "Taoao"
+          ],
+          "richtig": "Ta",
+          "saetze": [
+            {
+              "en": "Ganze: Taoao, Halbe: Tao, Viertel: Ta, Achtel: Ti.",
+              "de": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

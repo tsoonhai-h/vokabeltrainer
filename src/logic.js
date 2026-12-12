@@ -1,4 +1,5 @@
 // Reine Lernlogik ohne DOM und ohne Alpine – damit sie sich mit `npm test` prüfen lässt.
+import { noteIndex } from './staff.js';
 
 export const PART_SIZE = 8;
 
@@ -21,6 +22,7 @@ export function normalizeLesson(id, raw) {
     name: raw.name || id,
     emoji: raw.emoji || '📘',
     lang: raw.sprache || '',
+    testTitle: raw.probearbeitTitel || 'Fit für die Klassenarbeit',
     reward: typeof raw.belohnung === 'string' ? { bild: '🏆', text: raw.belohnung } : (raw.belohnung || null),
     words,
     exercises: normalizeExercises(raw.uebungen),
@@ -49,17 +51,40 @@ export function normalizeIndex(index) {
 export function normalizeExercises(list) {
   if (!Array.isArray(list)) return [];
   const pair = (s) => ({ en: String(s.en || ''), de: String(s.de || '') });
-  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext', 'wortkasten', 'zuordnen', 'schreiben'].includes(u.typ)).map((u) => normalizeOne(u, pair))
+  return list.filter((u) => u && u.id && ['regel', 'auswahl', 'freitext', 'wortkasten', 'zuordnen', 'schreiben', 'noten-setzen'].includes(u.typ)).map((u) => withCommon(normalizeOne(u, pair), u))
     .filter((u) => u.type === 'regel' ? u.rules.some((x) => x.examples.length) : u.items.length > 0);
 }
 
 /** Übungsarten, bei denen richtig/falsch gezählt wird. */
-export const SCORED_TYPES = ['auswahl', 'wortkasten', 'zuordnen', 'schreiben'];
+export const SCORED_TYPES = ['auswahl', 'wortkasten', 'zuordnen', 'schreiben', 'noten-setzen'];
+
+/** Felder, die alle Übungsarten haben können (Abschnitt, Zeichnung, feste Reihenfolge). */
+function withCommon(ex, u) {
+  const z = u.zeichnung && u.zeichnung.datei ? u.zeichnung : null;
+  return {
+    ...ex,
+    section: u.abschnitt || '',
+    fixed: !!u.fest,
+    drawing: z ? { file: z.datei, points: z.punkte || {} } : null,
+  };
+}
+
+/** Zusatzfelder einer Frage: Noten, Notenwert, Punkt auf der Zeichnung, andere richtige Schreibweisen. */
+function itemExtras(a) {
+  const notes = String(a.noten || '').split(/\s+/).filter(Boolean).map(noteIndex);
+  return {
+    notes: notes.every((i) => i >= 0) ? notes : [],
+    value: ['w', 'h', 'q', 'e'].includes(a.wert) ? a.wert : 'q',
+    point: a.punkt || '',
+    alts: Array.isArray(a.alternativen) ? a.alternativen : [],
+    anyOrder: !!a.beliebig, // Lücken dürfen in beliebiger Reihenfolge gefüllt werden
+  };
+}
 
 /** Geschriebene Antwort prüfen: Groß/klein, Leerzeichen und Satzzeichen am Ende egal. */
-export function typedMatches(typed, answer) {
+export function typedMatches(typed, answer, alts = []) {
   const n = (x) => String(x || '').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?,;:]+$/, '').trim();
-  return n(typed) !== '' && n(typed) === n(answer);
+  return n(typed) !== '' && [answer, ...alts].some((x) => n(typed) === n(x));
 }
 
 function normalizeOne(u, pair) {
@@ -80,7 +105,7 @@ function normalizeOne(u, pair) {
       rules: [], bank,
       items: (u.aufgaben || []).map((a) => {
         const gaps = Array.isArray(a.luecken) ? a.luecken : [];
-        return { prompt: a.frage || '', gaps, answer: gaps.join(' … '), word: a.wort || '', image: a.bild || '', points: [], options: [], sentences: (a.saetze || []).map(pair) };
+        return { prompt: a.frage || '', gaps, answer: gaps.join(' … '), word: a.wort || '', image: a.bild || '', points: [], options: [], sentences: (a.saetze || []).map(pair), ...itemExtras(a) };
       }).filter((a) => a.gaps.length && a.gaps.every((g) => bank.includes(g)) && a.prompt.split('____').length - 1 === a.gaps.length),
     };
   }
@@ -102,13 +127,16 @@ function normalizeOne(u, pair) {
       options: Array.isArray(a.optionen) ? a.optionen : [],
       answer: a.richtig || '',
       sentences: (a.saetze || []).map(pair),
-    })).filter((a) => (u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2)) && (u.typ !== 'schreiben' || a.answer)),
+      ...itemExtras(a),
+    })).filter((a) => (u.typ !== 'auswahl' || (a.options.includes(a.answer) && a.options.length >= 2))
+      && (u.typ !== 'schreiben' || a.answer)
+      && (u.typ !== 'noten-setzen' || noteIndex(a.answer) >= 0)),
   };
 }
 
 /** Text für die Sprachausgabe aufbereiten (Pfeile und Striche als Pause). */
 export function speakableText(text) {
-  return String(text).replace(/[→↔|]/g, ', ').replace(/ – /g, ', ').replace(/_{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+  return String(text).replace(/\b([a-h])″/g, 'zweigestrichenes $1').replace(/\b([a-h])′/g, 'eingestrichenes $1').replace(/[→↔|]/g, ', ').replace(/ – /g, ', ').replace(/_{2,}/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 /** Wörter in Teile zu je PART_SIZE aufteilen. */

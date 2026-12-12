@@ -77,7 +77,7 @@
             </template>
           </span>
           <span class="flex flex-wrap items-center gap-1.5 text-sm font-bold text-muted">
-            <span x-text="`${l.words.length} Wörter`"></span>
+            <span x-text="l.words.length ? `${l.words.length} Wörter` : `${l.testExercises.length + l.exercises.length} Aufgaben`"></span>
             <template x-if="pinCountOf(l) > 0">
               <span class="flex items-center gap-1 text-warm-dark">·
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="#C2560C" stroke="#C2560C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
@@ -95,6 +95,8 @@
   <!-- ===== Lektion ===== -->
   <template x-if="lesson">
   <section x-show="screen === 'lesson'" class="flex flex-col gap-4 px-6 pt-4 pb-6">
+    <template x-if="lesson.words.length">
+    <div class="flex flex-col gap-4">
     <div class="flex flex-col gap-3 rounded-3xl bg-brand p-5 text-white">
       <div>
         <p class="text-[15px] font-bold text-brand-pale" x-text="selectionTitle"></p>
@@ -158,6 +160,8 @@
         <span class="block h-2 bg-warm" :style="{ width: `${Math.round(progress.pins.length / lesson.words.length * 100)}%` }"></span>
       </span>
     </button>
+    </div>
+    </template>
 
     <template x-if="lesson.exercises.length">
       <button type="button" @click="openSet('uebungen')" class="flex items-center gap-3 rounded-2xl bg-white p-4 text-left">
@@ -171,14 +175,14 @@
       <button type="button" @click="openSet('probe')" class="flex items-center gap-3 rounded-2xl border-2 border-warm-line bg-warm-soft p-4 text-left">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2560C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
         <span class="flex flex-1 flex-col">
-          <span class="text-[17px] font-extrabold text-warm-dark">Fit für die Klassenarbeit</span>
+          <span class="text-[17px] font-extrabold text-warm-dark" x-text="lesson.testTitle"></span>
           <span class="text-sm font-bold text-muted">Aufgaben ganz richtig</span>
         </span>
         <span class="text-[15px] font-extrabold text-warm-dark" x-text="`${perfectCountOf(lesson.testExercises)} von ${lesson.testExercises.length}`"></span>
       </button>
     </template>
 
-    <button type="button" @click="go('list')" class="h-13 rounded-2xl border-2 border-brand bg-white text-base font-extrabold text-brand">Alle Wörter</button>
+    <button type="button" x-show="lesson.words.length" @click="go('list')" class="h-13 rounded-2xl border-2 border-brand bg-white text-base font-extrabold text-brand">Alle Wörter</button>
   </section>
   </template>
 
@@ -362,6 +366,15 @@
       <p class="rounded-2xl bg-brand-soft px-4 py-3 text-[15px] font-extrabold text-brand-dark" x-text="exResult"></p>
     </template>
     <template x-for="(u, ui) in exercises" :key="u.id">
+      <div class="contents">
+      <template x-if="u.section && (ui === 0 || exercises[ui - 1].section !== u.section)">
+        <p class="mt-2 flex items-start gap-2 text-[15px] leading-snug font-black text-ink">
+          <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border-2"
+            :class="exercises.filter((x) => x.section === u.section).every((x) => exListState(x)) ? 'border-brand bg-brand text-white' : 'border-muted'"
+            x-text="exercises.filter((x) => x.section === u.section).every((x) => exListState(x)) ? '✓' : ''"></span>
+          <span x-text="u.section"></span>
+        </p>
+      </template>
       <button type="button" @click="openExercise(u)" class="flex items-center gap-3 rounded-2xl bg-white p-4 text-left">
         <span class="flex size-9 shrink-0 items-center justify-center rounded-full text-[15px] font-black"
           :class="exListState(u) ? 'bg-brand text-white' : (exSet === 'probe' ? 'bg-warm-soft text-warm' : 'bg-brand-soft text-brand')" x-text="exListState(u) ? '✓' : ui + 1"></span>
@@ -380,6 +393,7 @@
         </span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </button>
+      </div>
     </template>
   </section>
   </template>
@@ -447,6 +461,17 @@
       </div>
     </template>
 
+    <!-- Zeichnung mit Punkt (z. B. Teile der Geige) -->
+    <template x-if="exercise.drawing && exMarker">
+      <div class="rounded-[28px] bg-white p-3 shadow-[0_6px_20px_rgba(23,32,51,0.06)]">
+        <div class="relative mx-auto w-fit">
+          <img :src="exercise.drawing.file" alt="" class="block h-auto max-h-[40vh] w-auto max-w-full">
+          <span class="absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-lg font-black text-white ring-4 ring-white"
+            :class="exPicked === null ? 'bg-warm animate-pulse' : 'bg-brand'" :style="exMarker" x-text="exPicked === null ? '?' : '✓'"></span>
+        </div>
+      </div>
+    </template>
+
     <!-- Regeln -->
     <template x-if="exercise.type === 'regel'">
       <div class="flex flex-col gap-2.5">
@@ -475,6 +500,9 @@
           <template x-if="exCurrent.image">
             <p class="text-center text-[64px] leading-none" x-text="exCurrent.image" aria-hidden="true"></p>
           </template>
+          <template x-if="exStaff">
+            <div class="w-full" x-html="exStaff"></div>
+          </template>
           <p class="text-[22px] leading-snug font-extrabold">
             <span x-text="exPromptParts.pre"></span><template x-if="exPromptParts.gap"><span class="mx-0.5 inline-block min-w-16 border-b-[3px] border-brand align-baseline">&nbsp;</span></template><span x-text="exPromptParts.post"></span>
           </p>
@@ -482,10 +510,11 @@
             <p class="text-[15px] font-bold text-muted">Wort: <span class="font-black text-ink" x-text="exCurrent.word"></span></p>
           </template>
         </div>
-        <div class="flex flex-col gap-2.5">
+        <div :class="exercise.fixed ? 'grid grid-cols-4 gap-2' : 'flex flex-col gap-2.5'">
           <template x-for="o in exOptions" :key="o">
             <button type="button" @click="exPick(o)"
-              class="min-h-14 rounded-2xl border-[3px] px-4 py-2 text-left text-[17px] font-extrabold"
+              class="min-h-14 rounded-2xl border-[3px] px-4 py-2 text-[17px] font-extrabold"
+              :style="exercise.fixed ? 'text-align:center;font-size:20px;padding:0' : 'text-align:left'"
               :class="{
                 'border-line bg-white': exState(o) === 'idle',
                 'border-brand bg-brand-soft': exState(o) === 'right',
@@ -506,6 +535,37 @@
             </div>
           </div>
         </template>
+            <button type="button" @click="exNext()" class="h-14 rounded-2xl bg-brand text-lg font-black text-white" x-text="exIsLast ? 'Fertig' : 'Weiter'"></button>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <!-- Noten aufschreiben -->
+    <template x-if="exercise.type === 'noten-setzen' && exCurrent">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-2 rounded-[28px] bg-white p-4 shadow-[0_6px_20px_rgba(23,32,51,0.06)]">
+          <p class="text-center text-[22px] font-extrabold" x-text="exCurrent.prompt"></p>
+          <div class="mx-auto w-full max-w-[320px] select-none" @click="exStaffTap($event)" x-html="exSetStaff"></div>
+          <p x-show="exPicked === null" class="text-center text-[15px] font-bold text-muted" x-text="exDraft === null ? 'Tippe in die Notenzeile.' : `Gesetzt auf ${['c′','d′','e′','f′','g′','a′','h′','c″'][exDraft]} – passt das?`"></p>
+        </div>
+        <template x-if="exPicked === null">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" @click="exDraft = exDraft === null ? 4 : Math.min(7, exDraft + 1)" class="h-13 rounded-2xl border-2 border-brand bg-white text-base font-extrabold text-brand">▲ höher</button>
+            <button type="button" @click="exDraft = exDraft === null ? 4 : Math.max(0, exDraft - 1)" class="h-13 rounded-2xl border-2 border-brand bg-white text-base font-extrabold text-brand">▼ tiefer</button>
+            <button type="button" @click="exCheckNote()" :disabled="exDraft === null" class="col-span-2 h-14 rounded-2xl bg-brand text-lg font-black text-white disabled:opacity-40">Prüfen</button>
+          </div>
+        </template>
+        <template x-if="exPicked !== null">
+          <div class="flex flex-col gap-2.5">
+            <p class="text-center text-base font-extrabold" :class="exNoteRight ? 'text-brand-dark' : 'text-warm-dark'"
+              x-text="exNoteRight ? 'Super, richtig!' : `Du hast ${exPicked} gesetzt. Blau ist ${exCurrent.answer}.`"></p>
+            <template x-for="(s, si) in exCurrent.sentences" :key="si">
+              <div class="flex items-start gap-2.5 rounded-2xl bg-white px-3 py-2.5">
+                <button type="button" @click.stop="speakText(s.en)" aria-label="Vorlesen" class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+                <p class="min-w-0 flex-1 text-[16px] leading-snug font-extrabold" x-text="s.en"></p>
+              </div>
+            </template>
             <button type="button" @click="exNext()" class="h-14 rounded-2xl bg-brand text-lg font-black text-white" x-text="exIsLast ? 'Fertig' : 'Weiter'"></button>
           </div>
         </template>
@@ -566,7 +626,7 @@
                     :class="!exFill[pc.gap] ? (pc.gap === exGapIndex ? 'border-brand bg-brand-soft' : 'border-line') : (exFill[pc.gap].right ? 'border-brand text-brand-dark' : 'border-warm text-warm-dark')">
                     <template x-if="!exFill[pc.gap]"><span>&nbsp;</span></template>
                     <template x-if="exFill[pc.gap] && exFill[pc.gap].right"><span x-text="exFill[pc.gap].picked"></span></template>
-                    <template x-if="exFill[pc.gap] && !exFill[pc.gap].right"><span><s x-text="exFill[pc.gap].picked"></s> <span class="text-brand-dark" x-show="exPicked !== null" x-text="exCurrent.gaps[pc.gap]"></span></span></template>
+                    <template x-if="exFill[pc.gap] && !exFill[pc.gap].right"><span><s x-text="exFill[pc.gap].picked"></s> <span class="text-brand-dark" x-show="exPicked !== null" x-text="exGapAnswer(pc.gap)"></span></span></template>
                   </span>
                 </template>
               </span>

@@ -6,9 +6,18 @@
       "emoji": "🇬🇧",
       "sprache": "en-GB",
       "lektionen": [
-        { "id": "lektion-3", "datei": "lektion-3.json" },
-        { "id": "seite-248", "datei": "seite-248.json" },
-        { "id": "lektion-1", "datei": "lektion-1.json" }
+        {
+          "id": "lektion-3",
+          "datei": "lektion-3.json"
+        },
+        {
+          "id": "seite-248",
+          "datei": "seite-248.json"
+        },
+        {
+          "id": "lektion-1",
+          "datei": "lektion-1.json"
+        }
       ]
     },
     {
@@ -16,7 +25,12 @@
       "name": "Musik",
       "emoji": "🎵",
       "sprache": "de-DE",
-      "lektionen": []
+      "lektionen": [
+        {
+          "id": "musik-test",
+          "datei": "musik-test.json"
+        }
+      ]
     }
   ]
 }
